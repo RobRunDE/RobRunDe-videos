@@ -5,10 +5,37 @@
     "metrics_updated_at": null,
     "published_total": 0,
     "new_since_last": 0,
-    "totals_7d": {"posts": 0, "views": 0, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": null, "watch_time_min": 0, "avg_watch_time_s": 0},
-    "totals_30d": {"posts": 0, "views": 0, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": null, "watch_time_min": 0, "avg_watch_time_s": 0},
+    "totals_7d": {
+      "posts": 0,
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": null,
+      "watch_time_min": 0,
+      "avg_watch_time_s": 0
+    },
+    "totals_30d": {
+      "posts": 0,
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": null,
+      "watch_time_min": 0,
+      "avg_watch_time_s": 0
+    },
     "followers": null,
-    "queue": {"scheduled": 0, "drafts": 1, "draft_ids": ["6b055dfb93742f90a4dec257"], "queue_until": null},
+    "queue": {
+      "scheduled": 0,
+      "drafts": 1,
+      "draft_ids": [
+        "6b055dfb93742f90a4dec257"
+      ],
+      "queue_until": null
+    },
     "videos": [],
     "notes": "Noch keine veröffentlichten Videos. Saves und Follower liefert Buffer nicht. 1 Entwurf (ROB_RUN_3_FEHLER_ARM_v04) ohne Termin."
   },
@@ -18,14 +45,199 @@
     "metrics_updated_at": "2026-11-25T08:37:40.619Z",
     "published_total": 2,
     "new_since_last": 2,
-    "totals_7d": {"posts": 1, "views": 2, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": null, "watch_time_min": 0.73, "avg_watch_time_s": 7.4},
-    "totals_30d": {"posts": 1, "views": 2, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": null, "watch_time_min": 0.73, "avg_watch_time_s": 7.4},
+    "totals_7d": {
+      "posts": 1,
+      "views": 2,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": null,
+      "watch_time_min": 0.73,
+      "avg_watch_time_s": 7.4
+    },
+    "totals_30d": {
+      "posts": 1,
+      "views": 2,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": null,
+      "watch_time_min": 0.73,
+      "avg_watch_time_s": 7.4
+    },
     "followers": null,
-    "queue": {"scheduled": 4, "drafts": 1, "draft_ids": ["6b055dfb93742f90a4dec257"], "pending_approval": 0, "queue_until": "2026-11-29T18:00:00+01:00"},
+    "queue": {
+      "scheduled": 4,
+      "drafts": 1,
+      "draft_ids": [
+        "6b055dfb93742f90a4dec257"
+      ],
+      "pending_approval": 0,
+      "queue_until": "2026-11-29T18:00:00+01:00"
+    },
     "videos": [
-      {"slug": "PATCH_17NOV", "post_id": "6b05e5202db23f32428d886f", "sent_at": "2026-11-24T19:46:47Z", "duration_s": 29.0, "views": 2, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": null, "avg_watch_time_s": 7.4, "metrics_updated_at": "2026-11-25T08:37:40.619Z"},
-      {"slug": "GELD_WASCHEN", "post_id": "6b05e5206111797095d100d2", "sent_at": "2026-11-25T17:11:08Z", "duration_s": 25.9, "views": 0, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": null, "avg_watch_time_s": 0, "metrics_updated_at": null, "note": "erst ~1,5 h online, Metriken noch nicht abgerufen"}
+      {
+        "slug": "PATCH_17NOV",
+        "post_id": "6b05e5202db23f32428d886f",
+        "sent_at": "2026-11-24T19:46:47Z",
+        "duration_s": 29.0,
+        "views": 2,
+        "reach": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": null,
+        "avg_watch_time_s": 7.4,
+        "metrics_updated_at": "2026-11-25T08:37:40.619Z"
+      },
+      {
+        "slug": "GELD_WASCHEN",
+        "post_id": "6b05e5206111797095d100d2",
+        "sent_at": "2026-11-25T17:11:08Z",
+        "duration_s": 25.9,
+        "views": 0,
+        "reach": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": null,
+        "avg_watch_time_s": 0,
+        "metrics_updated_at": null,
+        "note": "erst ~1,5 h online, Metriken noch nicht abgerufen"
+      }
     ],
     "notes": "Aggregat zählt nur PATCH_17NOV (GELD_WASCHEN noch ohne Metrik-Update). Ø Watchtime 7,4 s von 29 s (~25 %). Saves/Follower liefert Buffer nicht. Entwurf ROB_RUN_3_FEHLER_ARM_v04 weiterhin ohne Termin/Freigabe-Eintrag."
+  },
+  {
+    "date": "2026-11-28T18:36:33+01:00",
+    "source": "Buffer (Org: My organization, TikTok @robrun_de)",
+    "metrics_updated_at": "2026-11-28T05:40:35.165Z",
+    "published_total": 6,
+    "new_since_last": 4,
+    "totals_7d": {
+      "posts": 4,
+      "views": 990,
+      "reach": 830,
+      "likes": 8,
+      "comments": 0,
+      "shares": 2,
+      "saves": null,
+      "watch_time_min": 142.12,
+      "avg_watch_time_s": 8.15,
+      "engagement_rate_pct": 1.01
+    },
+    "totals_30d": {
+      "posts": 4,
+      "views": 990,
+      "reach": 830,
+      "likes": 8,
+      "comments": 0,
+      "shares": 2,
+      "saves": null,
+      "watch_time_min": 142.12,
+      "avg_watch_time_s": 8.15,
+      "engagement_rate_pct": 1.01
+    },
+    "followers": null,
+    "queue": {
+      "scheduled": 4,
+      "drafts": 1,
+      "draft_ids": [
+        "6b055dfb93742f90a4dec257"
+      ],
+      "pending_approval": 0,
+      "queue_until": "2026-11-29T21:07:00+01:00"
+    },
+    "videos": [
+      {
+        "slug": "PATCH_17NOV",
+        "post_id": "6b05e5202db23f32428d886f",
+        "sent_at": "2026-11-24T19:46:47Z",
+        "duration_s": 29.0,
+        "views": 3,
+        "reach": 1,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": null,
+        "avg_watch_time_s": 5.18,
+        "metrics_updated_at": "2026-11-28T05:40:35.165Z"
+      },
+      {
+        "slug": "GELD_WASCHEN",
+        "post_id": "6b05e5206111797095d100d2",
+        "sent_at": "2026-11-25T17:11:08Z",
+        "duration_s": 25.9,
+        "views": 1,
+        "reach": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": null,
+        "avg_watch_time_s": 9.8,
+        "metrics_updated_at": "2026-11-28T05:40:35.165Z"
+      },
+      {
+        "slug": "FRISCHER_SERVER",
+        "post_id": "6b05e5214148285e965e0cce",
+        "sent_at": "2026-11-26T17:07:07Z",
+        "duration_s": 26.0,
+        "views": 922,
+        "reach": 829,
+        "likes": 8,
+        "comments": 0,
+        "shares": 2,
+        "saves": null,
+        "avg_watch_time_s": 7.52,
+        "metrics_updated_at": "2026-11-28T05:40:35.165Z"
+      },
+      {
+        "slug": "MYTHOS_BANKGELD",
+        "post_id": "6b05e5224148285e965e0d9b",
+        "sent_at": "2026-11-27T17:06:36Z",
+        "duration_s": 26.1,
+        "views": 64,
+        "reach": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": null,
+        "avg_watch_time_s": 10.1,
+        "metrics_updated_at": "2026-11-28T05:40:35.165Z"
+      },
+      {
+        "slug": "SCHLUESSEL_33",
+        "post_id": "6b0a36c623fb5b77000ecd10",
+        "sent_at": "2026-11-28T14:59:44Z",
+        "duration_s": 18.9,
+        "views": 0,
+        "reach": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": null,
+        "avg_watch_time_s": 0,
+        "metrics_updated_at": null,
+        "note": "heute veröffentlicht, noch kein Metrik-Update"
+      },
+      {
+        "slug": "VERLUST_RANKING",
+        "post_id": "6b05e523d8711eba6d942be6",
+        "sent_at": "2026-11-28T17:06:36Z",
+        "duration_s": 27.9,
+        "views": 0,
+        "reach": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": null,
+        "avg_watch_time_s": 0,
+        "metrics_updated_at": null,
+        "note": "heute veröffentlicht, noch kein Metrik-Update"
+      }
+    ],
+    "notes": "Aggregat (Stand 28.11. 05:40 UTC) zählt 4 Posts; die beiden heutigen (SCHLUESSEL_33, VERLUST_RANKING) noch ohne Metriken. FRISCHER_SERVER = 93 % aller Views. Ø Watchtime 8,15 s (~30 % bei ~27 s). Saves/Follower liefert Buffer nicht."
   }
 ]
