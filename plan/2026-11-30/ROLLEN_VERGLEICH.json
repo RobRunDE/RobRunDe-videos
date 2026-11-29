@@ -1,0 +1,116 @@
+{
+ "slug": "ROLLEN_VERGLEICH",
+ "version": 1,
+ "theme": "white",
+ "layout": "compact",
+ "music": "m07_lofi",
+ "hook": {
+  "lines": [
+   "3 ROLLEN.",
+   "NUR EINE VERLIERT NICHTS"
+  ],
+  "accent": [
+   "NICHTS"
+  ]
+ },
+ "keywords": {
+  "ZIVILIST": "green",
+  "KRIMINELLER": "red",
+  "COP": "accent",
+  "NICHTS": "green",
+  "ALLES": "red",
+  "DIENSTAUSRÜSTUNG": "accent",
+  "LOOTY": "accent",
+  "BAY": "accent"
+ },
+ "cta_title": "WELCHE ROLLE?",
+ "cta_button": "FOLGEN",
+ "cta_prompt": "ZIVI, RÄUBER ODER COP?",
+ "beats": [
+  {
+   "text": "Drei Rollen in ROB RUN. Und nur eine verliert beim Tod gar nichts.",
+   "shots": [
+    {
+     "clip": "raw/m2_hotel_flucht_duo_p2.mp4",
+     "in": 24.5,
+     "zoom": 1.08,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Als Krimineller ist alles weg, was in der Tasche ist, plus deine Ausrüstung. Respawn nur in Lennys Motel.",
+   "shots": [
+    {
+     "clip": "raw/m3_fahrt_strand_tausch_p2.mp4",
+     "in": 60.0,
+     "zoom": 1.1,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "header": "KRIMINELLER",
+   "chip": {
+    "text": "TASCHE + AUSRÜSTUNG WEG",
+    "kind": "bad",
+    "at": 1.0
+   }
+  },
+  {
+   "text": "Als Cop verlierst du nur die Dienstausrüstung. Deine eigenen Sachen bleiben.",
+   "shots": [
+    {
+     "clip": "raw/m2_hotel_flucht_duo_p1.mp4",
+     "in": 64.0
+    }
+   ],
+   "header": "COP",
+   "chip": {
+    "text": "NUR DIENSTAUSRÜSTUNG",
+    "kind": "info",
+    "at": 1.0
+   }
+  },
+  {
+   "text": "Und als Zivilist verlierst du in der Stadt: nichts.",
+   "shots": [
+    {
+     "clip": "raw/m3_fahrt_strand_tausch_p1.mp4",
+     "in": 4.0
+    }
+   ],
+   "header": "ZIVILIST",
+   "stamp": {
+    "text": "0 VERLUST",
+    "at": 1.6
+   },
+   "pause_after": 0.6
+  },
+  {
+   "text": "Aber Achtung: Außerhalb von Looty Bay gibt's keine Polizei. Wer dich dort erwischt, nimmt alles.",
+   "shots": [
+    {
+     "clip": "raw/m2_hotel_flucht_duo_p2.mp4",
+     "in": 10.5
+    }
+   ],
+   "chip": {
+    "text": "DRAUSSEN: ALLES WEG",
+    "kind": "bad",
+    "at": 1.4
+   },
+   "header": "ACHTUNG"
+  },
+  {
+   "text": "Also: Was spielst du? Zivi, Räuber oder Cop? Schreib's in die Kommentare.",
+   "shots": [
+    {
+     "clip": "raw/m3_fahrt_strand_tausch_p1.mp4",
+     "in": 30.0
+    }
+   ],
+   "cta": true
+  }
+ ]
+}

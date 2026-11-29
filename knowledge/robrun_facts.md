@@ -113,3 +113,21 @@ Texte von robrun.info nie wörtlich übernehmen, nur Fakten in eigenen Worten.
 - ✅ Hehler-Vans sind auf der Karte mit Dollar-Zeichen markiert. — boostroom.com; gamerblurb.com
 - ⚠️ Solo startet auf Bekanntheit 4 (Dev-Q&A 13.11. laut boostroom) – widerspricht RRI („Duo Stufe 2“) → nicht verwenden.
 - ⚠️ Goldbarren ~52.000 $ (Community-Guides) — nur boostroom → nicht verwenden.
+
+### Nachtrag Recherche 2026-11-29 (geprüft 29.11.2026)
+Kürzel: TS = timesaver.gg/blog/rob-run-cop-guide · MOB = mobalytics.gg/gamebase/guides/rob-run-how-to-play-cop · BR = boostroom.com/blog/rob-run-police-guide-how-to-become-a-cop-earn-rewards-and-patrol · GPM = gamingpromax.com/rob-run-how-to-become-a-cop/ · KG = keengamer.com/articles/guides/rob-run-beginners-guide-best-tips-for-a-perfect-start/ · GPT = gamingpromax.com/rob-run-beginners-tips-and-tricks/
+- ✅ Cop werden: auf der Polizeiwache in Looty Bay anmelden, nur wenn ein Platz frei ist (Steam-Patch 20.11.: Spiel prüft freien Cop-Platz). — TS; MOB; BR; GPM; Steam-News 20.11.
+- ✅ Anmelden nur als Zivilist; als Krimineller erst Looty Bay verlassen. Rolle wird bei jedem Betreten neu gewählt. — TS; BR; GPM
+- ✅ Cops bekommen kostenlose Dienstausrüstung und einen Streifenwagen. — TS; BR; GPM
+- ✅ Festnahme bringt mehr Geld als ein Kill. — TS; BR; GPM
+- ✅ Sirene + Aufforderung zum Aufgeben bringt einen Bonus. — TS; BR; GPM
+- ✅ Verstärkungsrufe (Backup) annehmen: bessere Ausrüstung + zeitweiser Lohn-Bonus (Höhe nicht verwenden). — TS; BR; GPM
+- ✅ Lohn sammelt sich während der Schicht und wird am Schichtende ausgezahlt. — TS; MOB; GPM
+- ✅ Cop stirbt: nur Dienstausrüstung weg, persönliche Items bleiben. — TS; BR; GPM
+- ✅ Respawn wird nach jedem weiteren Tod länger. — TS; MOB; BR; GPM
+- ✅ Cops verdienen absichtlich weniger als Kriminelle. — TS; BR; GPM
+- ⚠️ Lohnbeträge (Festnahme 9–15k, Kill 2k), max. 4 Cops/Stadt, Kill an Aufgegebenen = 0 $ — nur TS/GPM, beide aus robrun.info → nicht verwenden.
+- ✅ Maske erst aufsetzen, wenn Ziel und Fluchtweg ausgekundschaftet sind; Fluchtauto in Fluchtrichtung parken, Route vor dem Raub planen. — KG; GPT
+- ✅ Tod außerhalb von Looty Bay (Wüste/Siedlungen): Inventar und Ausrüstung weg. — KG; GPT; metaforge.app (s. o.)
+- ✅ Kostenloses Mietauto am Parkterminal, wenn du kein aktives Fahrzeug hast. — KG; GPT
+- ✅ Häufige Anfängerfehler: ohne Fluchtplan rauben, sofort teure Waffen kaufen, alles Geld mit in den nächsten Run nehmen. — KG; GPT
