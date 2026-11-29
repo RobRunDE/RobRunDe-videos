@@ -137,9 +137,8 @@
   "used_in": [
    "JUWELIER_AUTO",
    "CHEATER_WELLE",
-   "COP_REGELN@20.0",
-   "RAUB_CHECKLISTE@37.0",
-   "RAUB_CHECKLISTE@47.0"
+   "COP_REGELN",
+   "RAUB_CHECKLISTE"
   ],
   "voices_removed": true,
   "voice_db": -29.5
@@ -221,7 +220,7 @@
   "used_in": [
    "JUWELIER_AUTO",
    "DREI_IRRTUEMER",
-   "RAUB_CHECKLISTE@66.0"
+   "RAUB_CHECKLISTE"
   ],
   "voices_removed": true,
   "voice_db": -36.7
@@ -305,9 +304,8 @@
   "used_in": [
    "CHEATER_WELLE",
    "DREI_IRRTUEMER",
-   "COP_REGELN@2.0",
-   "COP_REGELN@61.0",
-   "ROLLEN_VERGLEICH@64.0"
+   "COP_REGELN",
+   "ROLLEN_VERGLEICH"
   ],
   "voices_removed": true,
   "voice_db": -34.1
@@ -410,10 +408,8 @@
   "used_in": [
    "CHEATER_WELLE",
    "DREI_IRRTUEMER",
-   "COP_REGELN@2.5",
-   "COP_REGELN@28.0",
-   "ROLLEN_VERGLEICH@24.5",
-   "ROLLEN_VERGLEICH@10.5"
+   "COP_REGELN",
+   "ROLLEN_VERGLEICH"
   ],
   "voices_removed": true,
   "voice_db": -35.6
@@ -508,8 +504,8 @@
   ],
   "used_in": [
    "CHEATER_WELLE",
-   "COP_REGELN@1.0",
-   "RAUB_CHECKLISTE@80.0"
+   "COP_REGELN",
+   "RAUB_CHECKLISTE"
   ],
   "voices_removed": true,
   "voice_db": -33.9
@@ -559,9 +555,8 @@
    }
   ],
   "used_in": [
-   "RAUB_CHECKLISTE@24.0",
-   "ROLLEN_VERGLEICH@4.0",
-   "ROLLEN_VERGLEICH@30.0"
+   "RAUB_CHECKLISTE",
+   "ROLLEN_VERGLEICH"
   ]
  },
  "m3_fahrt_strand_tausch_p2.mp4": {
@@ -618,8 +613,8 @@
    }
   ],
   "used_in": [
-   "RAUB_CHECKLISTE@10.0",
-   "ROLLEN_VERGLEICH@60.0"
+   "RAUB_CHECKLISTE",
+   "ROLLEN_VERGLEICH"
   ]
  },
  "m3_fahrt_strand_tausch_p3.mp4": {
