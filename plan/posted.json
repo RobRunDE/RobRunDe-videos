@@ -97,5 +97,41 @@
   "music": "m02_verspielt",
   "voice": "elevenlabs",
   "version": 2
+ },
+ {
+  "date": "2026-11-30T15:58:00+01:00",
+  "slug": "COP_REGELN",
+  "post_id": "6b0be76616ff01c0e50ee662",
+  "format": "Pro-Tipps (Regeln)",
+  "hook": "HÖR AUF, ALS COP ZU SCHIESSEN",
+  "theme": "pink",
+  "layout": "tall",
+  "music": "m09_episch",
+  "voice": "piper",
+  "version": 1
+ },
+ {
+  "date": "2026-11-30T18:04:00+01:00",
+  "slug": "RAUB_CHECKLISTE",
+  "post_id": "6b0be76716ff01c0e50ee697",
+  "format": "Checkliste",
+  "hook": "DEIN RAUB SCHEITERT VOR DEM START",
+  "theme": "lime",
+  "layout": "standard",
+  "music": "m06_spannung",
+  "voice": "piper",
+  "version": 1
+ },
+ {
+  "date": "2026-11-30T21:07:00+01:00",
+  "slug": "ROLLEN_VERGLEICH",
+  "post_id": "6b0be76816ff01c0e50ee6c0",
+  "format": "Vergleich",
+  "hook": "3 ROLLEN. NUR EINE VERLIERT NICHTS",
+  "theme": "white",
+  "layout": "compact",
+  "music": "m07_lofi",
+  "voice": "piper",
+  "version": 1
  }
 ]
