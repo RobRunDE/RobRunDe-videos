@@ -71,6 +71,7 @@ Seit 28.11.2026: `approval.required: false` – der Betreiber hat entschieden, d
 - „STATUS“ → kurze Übersicht der Queue (nur robrun_de).
 - **Statistik-Updates** (Mi/Sa) gehen per Telegram raus (`send`).
 - **Posting-Meldung (veröffentlicht):** macht die geplante Aufgabe „Posting-Meldung (beide Kanäle)“ aus dem Repo RobRunDE/alltagsmythen-videos (`pipeline/notify_posted.py`, `plan/notified.json`) – dort nichts ändern und **keine eigene Veröffentlichungs-Meldung bauen** (sonst doppelt). Die Info-Nachricht beim Einplanen bleibt.
+- **Upload-Check** (seit 30.11.2026): geplante Aufgaben um 16:13, 18:19 und 21:22 prüfen 15 Min. nach jedem Slot, ob der robrun_de-Post korrekt online ist (sent, TikTok-Link, Video-Asset, Dauer, Caption), beheben Fehler selbst und protokollieren in `plan/upload_checks.md`. Meldung nur bei Fehlern.
 - `plan/feedback.md` vor jeder Planung lesen – Betreiber-Feedback hat Vorrang vor eigenen Ideen.
 
 ## Musik & Soundeffekte (gemeinsame Bibliothek)
