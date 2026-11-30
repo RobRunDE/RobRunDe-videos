@@ -131,3 +131,16 @@ Kürzel: TS = timesaver.gg/blog/rob-run-cop-guide · MOB = mobalytics.gg/gamebas
 - ✅ Tod außerhalb von Looty Bay (Wüste/Siedlungen): Inventar und Ausrüstung weg. — KG; GPT; metaforge.app (s. o.)
 - ✅ Kostenloses Mietauto am Parkterminal, wenn du kein aktives Fahrzeug hast. — KG; GPT
 - ✅ Häufige Anfängerfehler: ohne Fluchtplan rauben, sofort teure Waffen kaufen, alles Geld mit in den nächsten Run nehmen. — KG; GPT
+
+### Nachtrag Recherche 2026-11-30 (geprüft 30.11.2026)
+Kürzel: KGM = keengamer.com/articles/guides/rob-run-best-ways-to-farm-money-fast/ (10.11.) · BRM = boostroom.com/blog/rob-run-money-making-guide-best-ways-to-earn-cash-fast (17.11.) · MOBN = mobalytics.gg/gamebase/guides/rob-run-new-player-tips (7.11.) · U4N11 = u4n.com/news/rob-run-november-11-update-cops-cash-and-progression.html · TSR = timesaver.gg/blog/rob-run-roadmap (zitiert Kefir-Q&As 13.11./20.11., Stand 27.11.) · GBR = gamerblurb.com/articles/rob-run-can-you-repair-weapons-guns · GBP = gamerblurb.com/articles/rob-run-max-party-size-explained
+- Keine neuen offiziellen Patches seit 23.11. gefunden (Suche 30.11.; TSR/timesaver-maintenance ohne neue Einträge).
+- ✅ Mülltonnen (Dumpster) = einfachstes frühes Bargeld, kein Fahrzeug nötig; ein Update hat das Bargeld darin erhöht. — KGM; BRM; MOBN; U4N11
+- ✅ Bekanntheit-Bonus beim Hehler: +10/+20/+35/+50 % (Stufe 2–5). — KGM; RRI (zwei unabhängige Quellen → Status ✅)
+- ✅ Bargeld zwischen den Runs bei Lenny (Cash Stash) lagern, sonst ist es beim Tod weg. — MOBN; BRM; gamerblurb (s. o.)
+- ✅ Waffen können aktuell NICHT repariert werden; Reparatur ist laut Kefir (Q&A 13.11.) geplant, ohne Datum. — GBR; TSR
+- ✅ Ausrüstung nutzt sich bei jedem Tod ab (Kefir-Q&A 13.11.). — TSR; robrun-wiki.com (vorher ⚠️, jetzt zwei Quellen)
+- ✅ Gruppe max. 3 Spieler; Kefir plant „vorerst“ keine Vergrößerung. — TSR (Kefir 13.11.); GBP; BRM
+- ✅ Kefir prüft einen Test mit eigenem Matchmaking für Solo-Spieler (Q&A 20.11.). — nur TSR → ⚠️ nicht verwenden
+- ⚠️ Action Camera als Geldquelle — nur KGM. Preise Rüstung 9.000 $ — nur MOBN. Cop-Lohn 12–17k/Festnahme — nur powerupgaming. → nicht verwenden.
+- ✅ Basis-Geschäfte (Farmen, Labore, Schmuggel) Einnahmen erhöht. — KGM; U4N11; (s. o. robrun.info/timesaver)

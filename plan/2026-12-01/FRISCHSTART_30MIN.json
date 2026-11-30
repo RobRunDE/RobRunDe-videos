@@ -1,0 +1,119 @@
+{
+ "slug": "FRISCHSTART_30MIN",
+ "version": 1,
+ "theme": "cyan",
+ "layout": "tall",
+ "music": "m01_energisch",
+ "hook": {
+  "lines": [
+   "30 MINUTEN LANG",
+   "NUR PISTOLEN-COPS"
+  ],
+  "accent": [
+   "PISTOLEN-COPS"
+  ]
+ },
+ "keywords": {
+  "PISTOLEN": "accent",
+  "18": "accent",
+  "FRISCHER": "green",
+  "FEDERAL": "red",
+  "RAID": "red",
+  "WEG": "red"
+ },
+ "cta_title": "SCHICK DAS DEINEM SQUAD",
+ "cta_button": "FOLGEN",
+ "cta_prompt": "WER STARTET HEUTE MIT?",
+ "beats": [
+  {
+   "text": "Auf einem frischen Server haben Cops 30 Minuten lang nur Pistolen. Nutz das.",
+   "shots": [
+    {
+     "clip": "raw/m2_hotel_flucht_duo_p1.mp4",
+     "in": 63.0
+    }
+   ],
+   "chip": {
+    "text": "FRISCHER SERVER",
+    "kind": "info",
+    "at": 2.0
+   }
+  },
+  {
+   "text": "In Europa geht jeden Tag mindestens ein frischer Server auf. Um 18 Uhr deutscher Zeit.",
+   "header": "18:00 UHR",
+   "shots": [
+    {
+     "clip": "raw/m3_fahrt_strand_tausch_p1.mp4",
+     "in": 2.0
+    }
+   ],
+   "chip": {
+    "text": "EU: 18:00 UHR",
+    "kind": "good",
+    "at": 1.5
+   }
+  },
+  {
+   "text": "Danach rüsten die Cops auf. Bessere Ausrüstung kommt mit dem Alter des Servers.",
+   "header": "AB MINUTE 30",
+   "shots": [
+    {
+     "clip": "raw/m2_hotel_flucht_duo_p1.mp4",
+     "in": 20.0,
+     "zoom": 1.1,
+     "fx": 0.55,
+     "fy": 0.5
+    }
+   ],
+   "stamp": {
+    "text": "COPS RÜSTEN AUF",
+    "at": 1.2
+   }
+  },
+  {
+   "text": "Keine Waffe? In der Stadt spawnen jetzt mehr Waffen, und die Basis-Pistole ist billiger.",
+   "header": "DEIN START",
+   "shots": [
+    {
+     "clip": "raw/m1_juwelier_duo_p2.mp4",
+     "in": 0.0,
+     "zoom": 1.08,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "chip": {
+    "text": "MEHR WAFFEN-SPAWNS",
+    "kind": "good",
+    "at": 1.4
+   }
+  },
+  {
+   "text": "Und vergiss nicht: Nach sieben Tagen kommt der Federal Raid. Dann ist alles weg, sogar das Bankgeld.",
+   "header": "TAG 7",
+   "shots": [
+    {
+     "clip": "raw/m2_hotel_flucht_duo_p1.mp4",
+     "in": 74.0
+    }
+   ],
+   "chip": {
+    "text": "FEDERAL RAID = ALLES WEG",
+    "kind": "bad",
+    "at": 2.2
+   },
+   "pause_after": 0.5
+  },
+  {
+   "text": "Schick das deinem Squad. Wer startet heute um 18 Uhr mit?",
+   "shots": [
+    {
+     "clip": "raw/m3_fahrt_strand_tausch_p2.mp4",
+     "in": 13.0
+    }
+   ],
+   "cta": true
+  }
+ ]
+}

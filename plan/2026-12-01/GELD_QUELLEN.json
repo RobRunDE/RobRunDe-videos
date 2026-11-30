@@ -1,0 +1,138 @@
+{
+ "slug": "GELD_QUELLEN",
+ "version": 1,
+ "theme": "yellow",
+ "layout": "compact",
+ "music": "m08_wissenschaft",
+ "hook": {
+  "lines": [
+   "4 WEGE ZU GELD",
+   "VON SICHER BIS WILD"
+  ],
+  "accent": [
+   "WILD"
+  ]
+ },
+ "keywords": {
+  "SICHER": "green",
+  "RISIKO": "red",
+  "RAIDER": "red",
+  "ALARM": "red",
+  "50": "gold",
+  "LENNY": "accent",
+  "MÜLLTONNEN": "accent"
+ },
+ "cta_title": "WELCHE NUTZT DU?",
+ "cta_button": "FOLGEN",
+ "cta_prompt": "1, 2, 3 ODER 4?",
+ "beats": [
+  {
+   "text": "4 Wege zu Geld in ROB RUN. Von sicher bis richtig wild.",
+   "shots": [
+    {
+     "clip": "raw/w1_garage_lager.mp4",
+     "in": 110.0,
+     "zoom": 1.12,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "item": {
+    "id": "cash_1",
+    "label": "Bargeld",
+    "sub": "Wertsache",
+    "at": 1.0
+   }
+  },
+  {
+   "text": "Nummer 1, Cop-Schicht. Ausrüstung und Streifenwagen gibt's gratis. Dafür verdienen Cops absichtlich weniger.",
+   "header": "1 · SICHER",
+   "progress": [
+    1,
+    4
+   ],
+   "shots": [
+    {
+     "clip": "raw/m2_hotel_flucht_duo_p2.mp4",
+     "in": 0.0
+    }
+   ],
+   "chip": {
+    "text": "WENIG RISIKO, WENIG LOHN",
+    "kind": "info",
+    "at": 2.0
+   }
+  },
+  {
+   "text": "Nummer 2, Mülltonnen. Kein Auto nötig, und seit einem Update liegt dort mehr Bargeld.",
+   "header": "2 · LEICHT",
+   "progress": [
+    2,
+    4
+   ],
+   "shots": [
+    {
+     "clip": "raw/m3_fahrt_strand_tausch_p3.mp4",
+     "in": 22.0
+    }
+   ],
+   "chip": {
+    "text": "MEHR CASH IM MÜLL",
+    "kind": "good",
+    "at": 1.6
+   }
+  },
+  {
+   "text": "Nummer 3, Farmen und Labore in deiner Basis. Die Einnahmen wurden stark erhöht. Aber eine reiche Basis lockt Raider an.",
+   "header": "3 · PASSIV",
+   "progress": [
+    3,
+    4
+   ],
+   "shots": [
+    {
+     "clip": "raw/w1_garage_lager.mp4",
+     "in": 128.0
+    }
+   ],
+   "stamp": {
+    "text": "RAIDER",
+    "at": 3.6
+   }
+  },
+  {
+   "text": "Nummer 4, Läden ausrauben. Verkäufer in Schach halten, sonst Alarm. Mit hoher Bekanntheit zahlt der Hehler bis zu 50 Prozent mehr.",
+   "header": "4 · WILD",
+   "progress": [
+    4,
+    4
+   ],
+   "shots": [
+    {
+     "clip": "raw/m1_juwelier_duo_p1.mp4",
+     "in": 37.0
+    },
+    {
+     "clip": "raw/m1_juwelier_duo_p2.mp4",
+     "in": 64.0
+    }
+   ],
+   "chip": {
+    "text": "BIS +50 % BEIM HEHLER",
+    "kind": "good",
+    "at": 4.2
+   },
+   "pause_after": 0.4
+  },
+  {
+   "text": "Egal welcher Weg: Bargeld bei Lenny lagern. Welche Nummer nutzt du?",
+   "shots": [
+    {
+     "clip": "raw/m1_juwelier_duo_p2.mp4",
+     "in": 16.0
+    }
+   ],
+   "cta": true
+  }
+ ]
+}
