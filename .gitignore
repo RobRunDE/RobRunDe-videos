@@ -3,3 +3,4 @@ work/
 *.part.mp4
 __pycache__/
 official/
+archive/robrun/pipeline/voices/

@@ -1,0 +1,68 @@
+# Themen-Backlog – Was wenn?
+
+Regeln: keine Themen zu Hungern/Diäten, Selbstverletzung, Drogen; nichts, was zu gefährlichem Nachmachen verleitet. Gesundheitsthemen → Hinweis „Bitte nicht ausprobieren“.
+Spalte „Quellen-Basis“ = wo die Fakten belegt werden (bei Produktion je Aussage 2 Quellen konkret in `knowledge/facts.md`).
+Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
+
+## Körper & Alltag
+| # | Was wenn … | Hauptobjekt | Quellen-Basis | Status |
+|---|---|---|---|---|
+| 1 | du 5 Tage deine Hände nicht wäschst? | Hand + Keime | RKI/BZgA (infektionsschutz.de), CDC Handwashing, WHO | als erstes Video vorgesehen |
+| 2 | du 3 Tage deine Zähne nicht putzt? | Zahn + Belag | Bundeszahnärztekammer, NHS, Zahnmedizin-Unis | offen |
+| 3 | du einen Kaugummi verschluckst? | Kaugummi im Magen | Mayo Clinic, NHS, Gastroenterologie-Fachquellen | offen |
+| 4 | du eine Woche jeden Tag um 5 Uhr aufstehst? | Wecker | DGSM (Schlafmedizin), NIH, Sleep Foundation | offen |
+| 5 | du 10.000 Schritte am Tag gehst? | Schuhe/Schrittzähler | WHO Bewegungsempfehlungen, Lancet-Metastudie (Schritte) | offen |
+| 6 | du einen Monat nur Wasser statt Softdrinks trinkst? | Glas/Flasche (markenlos) | DGE, WHO Zucker-Empfehlung | offen |
+| 7 | du eine Woche kein Handy benutzt? | Handy (markenlos) | Studien zu Bildschirmzeit (Unis), DAK-Studie, APA | offen |
+| 8 | du nie wieder blinzeln würdest? | Auge | Augenärzte-Verband (BVA), AAO | offen |
+| 9 | du 24 Stunden nicht schläfst? | Bett/Uhr | DGSM, NIH, CDC Sleep | offen |
+| 10 | du dein Kissen nie wäschst? | Kissen + Milben | DAAB (Allergie), Unis zu Hausstaubmilben | offen |
+| 11 | du deine Zahnbürste nie wechselst? | Zahnbürste | Bundeszahnärztekammer, ADA | offen |
+| 12 | du jeden Tag 3 Liter Wasser trinkst? | Wasserglas | DGE, NHS | offen |
+| 13 | du dein Handy nie sauber machst? | Handy-Bildschirm + Keime | Uni-Studien Keime auf Handys, Verbraucherzentrale | offen |
+| 14 | du dich 1 Woche nur im Dunkeln aufhältst? | Glühbirne | Chronobiologie (Charité, NIH) | offen |
+| 15 | du einen Tag lang nicht redest? | Mund/Sprechblase | Stimmärzte (DGPP), Unis | offen |
+| 16 | du jeden Tag kalt duschst? | Dusche | Studien Uni Amsterdam/PLOS ONE, Kliniken | offen |
+| 17 | du 1 Woche nur noch flüsterst? | Kehlkopf | DGPP, HNO-Fachgesellschaft | offen |
+| 18 | du nie wieder Sonnencreme benutzt? | Sonne/Haut | Deutsche Krebshilfe, BfS | offen |
+| 19 | du eine Stunde lang Kopfstand machst? | Kopf/Blut | Physiologie-Lehrbücher, Kliniken (nur erklären, Warnung) | offen |
+| 20 | du dir 1 Monat die Haare nicht wäschst? | Haare | Dermatologen (DDG), AAD | offen |
+| 21 | du Schnee isst? | Schneeflocke | Umweltbundesamt, Uni-Studien zu Schnee-Partikeln | offen |
+| 22 | du jeden Tag nur 4 Stunden schläfst? | Batterie-Anzeige | DGSM, NIH | offen |
+| 23 | du nie wieder Zucker isst (ohne Diät-Fokus: Geschmack & Zähne)? | Zuckerwürfel | DGE, Bundeszahnärztekammer | prüfen (Diät-Nähe) |
+
+## Erde, Weltall & Natur
+| # | Was wenn … | Hauptobjekt | Quellen-Basis | Status |
+|---|---|---|---|---|
+| 24 | die Erde aufhört, sich zu drehen? | Erdkugel | NASA, ESA, Physik-Unis | offen |
+| 25 | alle Insekten verschwinden? | Biene | NABU, UBA, Studien (Krefeld-Studie) | offen |
+| 26 | der Mond verschwindet? | Mond | NASA, ESA | offen |
+| 27 | die Sonne 1 Minute ausgeht? | Sonne | NASA (8 Minuten Licht-Laufzeit), ESA | offen |
+| 28 | es einen Tag lang nicht regnet – weltweit? | Wolke | DWD, WMO | offen |
+| 29 | alle Menschen gleichzeitig springen? | Menschenmenge (anonym) | Physik-Unis, Scientific American | offen |
+| 30 | du durch die Erde ein Loch bohrst und springst? | Tunnel | Physik-Unis, American Journal of Physics | offen |
+| 31 | die Erde doppelt so schnell rotiert? | Tagesuhr | NASA, Physik-Unis | offen |
+| 32 | es keine Bäume mehr gibt? | Baum | UBA, FAO, Thünen-Institut | offen |
+| 33 | alle Vulkane gleichzeitig ausbrechen? | Vulkan | USGS, GFZ Potsdam | offen |
+| 34 | die Meere verdunsten? | Welle | NOAA, Ozeanografie-Institute (GEOMAR) | offen |
+| 35 | du im Weltall ohne Anzug wärst? | Astronauten-Helm | NASA, ESA | offen |
+| 36 | ein Tag auf der Erde 48 Stunden hätte? | Uhr | Chronobiologie, NASA | offen |
+| 37 | alle Ameisen der Welt auf einer Waage stehen? | Ameise | PNAS-Studie 2022, Unis | offen |
+| 38 | die Antarktis komplett schmilzt? | Eisberg | IPCC, AWI | offen |
+| 39 | es nie wieder Nacht wird? | Mond/Sonne | Chronobiologie, Ökologie-Quellen (Lichtverschmutzung) | offen |
+
+## Tiere & Technik
+| # | Was wenn … | Hauptobjekt | Quellen-Basis | Status |
+|---|---|---|---|---|
+| 40 | Katzen so groß wie Tiger wären? | Katze | Zoologie-Quellen, Unis | offen |
+| 41 | das Internet einen Tag ausfällt? | WLAN-Symbol | BSI, Bundesnetzagentur | offen |
+| 42 | alle Kühe der Welt verschwinden? | Kuh | FAO, UBA | offen |
+| 43 | Bienen nie wieder stechen könnten? | Biene | NABU, Imker-Verband | offen |
+| 44 | ein Hai aufhört zu schwimmen? | Hai | Meeresbiologie (GEOMAR), NOAA | offen |
+| 45 | du einen Monat kein Geld ausgibst? | Sparschwein | Verbraucherzentrale, Studien zu Konsum | offen |
+| 46 | du jeden Tag 1 Stunde Lesen statt Scrollen machst? | Buch | Stiftung Lesen, Uni-Studien | offen |
+| 47 | Strom für eine Woche ausfällt? | Glühbirne | BBK (Bevölkerungsschutz), TAB-Bericht Bundestag | offen |
+| 48 | du in ein schwarzes Loch fällst? | Schwarzes Loch | NASA, ESA, MPI | offen |
+
+## Verworfen (nicht produzieren)
+- Fasten/„eine Woche nichts essen“ (Diät/Hungern), Energydrinks-Challenges, Luft anhalten, Schlafentzug als Challenge-Aufruf.
