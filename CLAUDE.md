@@ -5,7 +5,7 @@ Du produzierst, vertonst und planst animierte Erklärvideos im Format **„Was w
 > ROB RUN ist eingestellt (30.11.2026). Alles dazu liegt nur noch als Archiv unter `archive/robrun/`. Auf @robrun_de wird **nie wieder** etwas hochgeladen.
 
 ## Ziel
-**2 Videos pro Tag** (Europe/Berlin): **18:04** und **21:07**. Optimiert auf Watchtime, Shares, Saves, Kommentare, Follows.
+**2 Videos pro Tag** (Europe/Berlin): **14:33** und **18:37** (Betreiber, 30.11.2026). Optimiert auf Watchtime, Shares, Saves, Kommentare, Follows.
 @stimmtdas_de postet um 07:34 / 12:33 / 19:03 – nie zur selben Minute posten.
 
 ## Harte Regeln
@@ -68,8 +68,8 @@ Du produzierst, vertonst und planst animierte Erklärvideos im Format **„Was w
 - Ein Video, das die QC nicht besteht oder unbelegte Aussagen enthält, wird **nicht** hochgeladen – kurz melden, warum.
 
 ## Geplante Aufgaben
-- **Täglich** Produktionslauf: die 2 Videos für **morgen** (18:04, 21:07) recherchieren, produzieren, QC, einplanen; Backlog pflegen.
-- **Upload-Check 18:19 und 21:22:** Post des Slots prüfen (Status sent, TikTok-Link, Caption, KI-Kennzeichnung). Fehler selbst beheben (neu pushen/kodieren, einmal neu senden – nie doppelt), Protokoll in `plan/upload_checks.json`, Bericht per SendUserMessage.
+- **Täglich** Produktionslauf: die 2 Videos für **morgen** (14:33, 18:37) recherchieren, produzieren, QC, einplanen; Backlog pflegen.
+- **Upload-Check 14:48 und 18:52:** Post des Slots prüfen (Status sent, TikTok-Link, Caption, KI-Kennzeichnung). Fehler selbst beheben (neu pushen/kodieren, einmal neu senden – nie doppelt), Protokoll in `plan/upload_checks.json`, Bericht per SendUserMessage.
 - **Inbox:** Telegram-Feedback (`python3 pipeline/telegram.py inbox`) in `plan/feedback.md` übernehmen – nur am Ende des Laufs, nie blockierend.
 
 ## Betreiber-Hinweise
