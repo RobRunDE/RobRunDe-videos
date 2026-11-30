@@ -133,5 +133,38 @@
   "music": "m07_lofi",
   "voice": "piper",
   "version": 1
+ },
+ {
+  "date": "2026-12-01T15:58:00+01:00",
+  "slug": "WAFFEN_VERSCHLEISS",
+  "post_id": "6b0d392f39c644af429b4dc6",
+  "format": "Geht das? / Wusstest du + Tipps",
+  "hook": "WAFFE REPARIEREN? GEHT NICHT.",
+  "theme": "orange",
+  "layout": "standard",
+  "music": "m04_ernst",
+  "voice": "piper"
+ },
+ {
+  "date": "2026-12-01T18:04:00+01:00",
+  "slug": "FRISCHSTART_30MIN",
+  "post_id": "6b0d39305f81e331a9916650",
+  "format": "Timeline (frischer Server)",
+  "hook": "30 MINUTEN LANG NUR PISTOLEN-COPS",
+  "theme": "cyan",
+  "layout": "tall",
+  "music": "m01_energisch",
+  "voice": "piper"
+ },
+ {
+  "date": "2026-12-01T21:07:00+01:00",
+  "slug": "GELD_QUELLEN",
+  "post_id": "6b0d393115035160ec1837c4",
+  "format": "Ranking",
+  "hook": "4 WEGE ZU GELD – VON SICHER BIS WILD",
+  "theme": "yellow",
+  "layout": "compact",
+  "music": "m08_wissenschaft",
+  "voice": "piper"
  }
 ]

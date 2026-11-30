@@ -66,7 +66,9 @@
     "quality": "B"
    }
   ],
-  "used_in": [],
+  "used_in": [
+   "GELD_QUELLEN"
+  ],
   "voices_removed": true,
   "voice_db": -91.0
  },
@@ -138,7 +140,8 @@
    "JUWELIER_AUTO",
    "CHEATER_WELLE",
    "COP_REGELN",
-   "RAUB_CHECKLISTE"
+   "RAUB_CHECKLISTE",
+   "GELD_QUELLEN"
   ],
   "voices_removed": true,
   "voice_db": -29.5
@@ -220,7 +223,9 @@
   "used_in": [
    "JUWELIER_AUTO",
    "DREI_IRRTUEMER",
-   "RAUB_CHECKLISTE"
+   "RAUB_CHECKLISTE",
+   "FRISCHSTART_30MIN",
+   "GELD_QUELLEN"
   ],
   "voices_removed": true,
   "voice_db": -36.7
@@ -305,7 +310,8 @@
    "CHEATER_WELLE",
    "DREI_IRRTUEMER",
    "COP_REGELN",
-   "ROLLEN_VERGLEICH"
+   "ROLLEN_VERGLEICH",
+   "FRISCHSTART_30MIN"
   ],
   "voices_removed": true,
   "voice_db": -34.1
@@ -409,7 +415,9 @@
    "CHEATER_WELLE",
    "DREI_IRRTUEMER",
    "COP_REGELN",
-   "ROLLEN_VERGLEICH"
+   "ROLLEN_VERGLEICH",
+   "GELD_QUELLEN",
+   "WAFFEN_VERSCHLEISS"
   ],
   "voices_removed": true,
   "voice_db": -35.6
@@ -505,7 +513,8 @@
   "used_in": [
    "CHEATER_WELLE",
    "COP_REGELN",
-   "RAUB_CHECKLISTE"
+   "RAUB_CHECKLISTE",
+   "WAFFEN_VERSCHLEISS"
   ],
   "voices_removed": true,
   "voice_db": -33.9
@@ -556,7 +565,9 @@
   ],
   "used_in": [
    "RAUB_CHECKLISTE",
-   "ROLLEN_VERGLEICH"
+   "ROLLEN_VERGLEICH",
+   "FRISCHSTART_30MIN",
+   "WAFFEN_VERSCHLEISS"
   ]
  },
  "m3_fahrt_strand_tausch_p2.mp4": {
@@ -614,7 +625,8 @@
   ],
   "used_in": [
    "RAUB_CHECKLISTE",
-   "ROLLEN_VERGLEICH"
+   "ROLLEN_VERGLEICH",
+   "FRISCHSTART_30MIN"
   ]
  },
  "m3_fahrt_strand_tausch_p3.mp4": {
@@ -659,6 +671,10 @@
     "what": "Rest/Karte – meiden",
     "quality": "D"
    }
+  ],
+  "used_in": [
+   "GELD_QUELLEN",
+   "WAFFEN_VERSCHLEISS"
   ]
  }
 }
