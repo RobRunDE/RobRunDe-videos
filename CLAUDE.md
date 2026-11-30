@@ -24,9 +24,12 @@ Der tägliche Lauf (9:38) baut die 3 Videos für **morgen** aus dem Gameplay-Arc
    In derselben Organisation läuft **@stimmtdas_de** (ID `6b09e2268541f09ecbc72994`, Repo RobRunDE/alltagsmythen-videos, Slots 07:34/12:33/19:03): diesen Kanal und seine Posts **nie** anfassen, nie bearbeiten, nie löschen. Dessen Telegram-Bot (`MYTHEN_TELEGRAM_BOT_TOKEN`) nie verwenden.
 9. **ElevenLabs-Kontingent (Creator-Tarif seit 28.11.2026, 138.738 Credits/Monat, nächste Auffüllung 28.12.2026) wird mit @stimmtdas_de geteilt:** Skripte knapp (≈ 25–35 s, ~400–550 Zeichen). Richtwert robrun: max. ~1.700 Zeichen/Tag (~50.000/Monat). Meldet ElevenLabs ein erschöpftes Kontingent: auf Piper ausweichen (macht `tts.py` automatisch) und per Telegram melden.
 
+10. **Telegram hält nie den Lauf auf.** Wird ein Telegram-Befehl abgelehnt oder schlägt er fehl (oder fehlen `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID`), ohne Telegram weitermachen: Videos trotzdem bauen und einplanen, den Bericht dann per SendUserMessage geben. **Telegram-Schritte immer erst am Ende des Laufs** (Feedback-Abholen am Anfang ist ein reiner Lesezugriff – schlägt er fehl, einfach weiter). Die Telegram-Nachrichten an den eigenen Bot und Chat des Betreibers (Berichte, Video-Info, Feedback-Inbox) hat der Betreiber ausdrücklich bestellt.
+11. **Fehlende Umgebungsvariablen** (`ELEVENLABS_API_KEY`, `TELEGRAM_*`) immer im Bericht ganz oben melden – Werte nie ausgeben.
+
 ## Tages-Ablauf (Schritt für Schritt, täglich 9:38 für die 3 Slots von morgen)
 0. **Setup:** `bash pipeline/setup.sh` (installiert Piper-Ersatzstimme, OpenCV usw.). Der ElevenLabs-Schlüssel kommt aus der Umgebungsvariable `ELEVENLABS_API_KEY` (oder `~/.elevenlabs_key`); Wert nie ausgeben. **Den Schlüssel niemals ins Repo, in Commits, Specs oder Berichte schreiben – das Repo ist öffentlich.**
-0b. **Feedback abholen:** `python3 pipeline/telegram.py inbox` – Nachrichten des Betreibers als Feedback in `plan/feedback.md` übernehmen (Datum + Wunsch), Regeln ggf. anpassen, kurz per Telegram bestätigen.
+0b. **Feedback abholen (nur lesen, darf fehlschlagen):** `python3 pipeline/telegram.py inbox` – Nachrichten des Betreibers als Feedback in `plan/feedback.md` übernehmen (Datum + Wunsch), Regeln ggf. anpassen, kurz per Telegram bestätigen.
 1. **Lernen aus Zahlen:** Buffer → `list_posts` (TikTok-Kanal, gesendete Posts, `includeMetrics`) bzw. `get_aggregated_post_metrics`.
    Notiere in `plan/learnings.md`: welche Formate/Hooks/Themen gut liefen (Views, Likes, Kommentare, Shares), was schwach war. Nutze das für die nächsten Videos (Statistik hinkt ~24 h nach).
 1b. **Wünsche des Betreibers (Dashboard):** Mit den Artifact-Datenbank-Tools (`db_list`, falls verfügbar; per ToolSearch „db_list“ suchen) die Sammlung `wishes` des Dashboards lesen: slug `1262dd7f-9021-4917-b768-243ffdf7cb34`. Offene Wünsche (`status: "offen"`) haben Vorrang bei der Themen- und Formatwahl. Nach der Umsetzung mit `db_write` (op `merge`, `ifVersion` aus dem Lesen) `status: "erledigt"` setzen. Follower-Verlauf steht in `followers` (vom Betreiber eingetragen) – für Learnings nutzen. Sind die Tools nicht verfügbar: im Bericht erwähnen.
@@ -55,7 +58,7 @@ Der tägliche Lauf (9:38) baut die 3 Videos für **morgen** aus dem Gameplay-Arc
      `metadata.tiktok.title` = Titel, `metadata.tiktok.isAiGenerated: true` (die Stimme ist KI), `text` = Caption + Hashtags.
    - Eintrag in `plan/posted.json` (Datum, Slug, Post-ID, Format, Hook, Theme) und `used_in` in `index/clips.json`. Committen & pushen.
    - Übergang: Liegt schon ein älterer robrun_de-Post (z. B. alter 18:00-Termin) innerhalb von 30 Min. um einen Slot, diesen Slot an dem Tag auslassen.
-   - Danach jedes eingeplante Video zur Info per Telegram schicken: `python3 pipeline/telegram.py video <mp4> "<b>Datum, Uhrzeit</b>\n<Titel>"` (ohne Slug → keine Buttons).
+   - Ganz am Ende des Laufs (nach Commit/Push und Buffer) jedes eingeplante Video zur Info per Telegram schicken – schlägt das fehl: weiter, Regel 10: `python3 pipeline/telegram.py video <mp4> "<b>Datum, Uhrzeit</b>\n<Titel>"` (ohne Slug → keine Buttons).
 8. **Bericht:** Kurze Zusammenfassung per Telegram (`telegram.py send`) und SendUserMessage: die 3 Videos von morgen (Uhrzeit, Titel, Hook, Musiktrack), Quellen der Fakten, ElevenLabs oder Piper, Probleme (v. a. fehlendes Rohmaterial).
 
 ## Telegram (Info & Feedback – keine Freigabe mehr)
