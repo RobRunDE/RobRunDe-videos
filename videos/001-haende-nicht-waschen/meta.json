@@ -1,0 +1,13 @@
+{
+  "id": "001-haende-nicht-waschen",
+  "title": "Was wenn du 5 Tage deine Hände nicht wäschst?",
+  "duration_s": 65.0,
+  "hook_col": "RED",
+  "hook_bg": "BG_SUN",
+  "main_object": "Hand + Keime",
+  "verdict": "UNANGENEHM",
+  "caption": "Was wenn du 5 Tage deine Hände nicht wäschst? 🧼🦠 Ab Tag 3 wird's eklig – und das Gemeinste kommt am Schluss. Wie oft am Tag wäschst du deine Hände? #waswenn #wusstestdu #fakten #lernenmittiktok #alltagswissen #händewaschen #hygiene",
+  "status": "rendered",
+  "slot": null,
+  "buffer_post_id": null
+}

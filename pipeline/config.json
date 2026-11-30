@@ -1,12 +1,18 @@
 {
-  "channel": {"name": "Was wenn?", "handle": "waswenn_de"},
+  "channel": {
+    "name": "Was wenn?",
+    "handle": "waswenn_de"
+  },
   "engine": "elevenlabs",
   "elevenlabs": {
-    "voice_id": "VOICE_TBD",
-    "voice_candidates": {"Ben": "aTTiK3YzK3dXETpuDE2h", "Ela": "NE7AIW5DoJ7lUosXV2KR"},
+    "voice_id": "XcorKvP1KdIM2TL5vtZ1",
     "model_id": "eleven_v3",
     "endpoint": "with-timestamps",
-    "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "speed": 1.0}
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "speed": 1.0
+    }
   },
   "buffer": {
     "organization_id": "6b0556fca46aa1f543e2ac00",
@@ -15,7 +21,27 @@
     "timezone": "Europe/Berlin"
   },
   "raw_url_base": "https://raw.githubusercontent.com/RobRunDE/RobRunDe-videos/main/",
-  "approval": {"required": false},
-  "schedule": {"slots": ["18:04", "21:07"], "upload_checks": ["18:19", "21:22"], "avoid": ["07:34", "12:33", "19:03"]},
-  "telegram": {"token_env": "TELEGRAM_BOT_TOKEN", "chat_env": "TELEGRAM_CHAT_ID", "blocking": false}
+  "approval": {
+    "required": false
+  },
+  "schedule": {
+    "slots": [
+      "18:04",
+      "21:07"
+    ],
+    "upload_checks": [
+      "18:19",
+      "21:22"
+    ],
+    "avoid": [
+      "07:34",
+      "12:33",
+      "19:03"
+    ]
+  },
+  "telegram": {
+    "token_env": "TELEGRAM_BOT_TOKEN",
+    "chat_env": "TELEGRAM_CHAT_ID",
+    "blocking": false
+  }
 }

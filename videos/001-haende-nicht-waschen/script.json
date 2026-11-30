@@ -1,0 +1,47 @@
+{
+  "id": "001-haende-nicht-waschen",
+  "model": "eleven_v3",
+  "mood": "verspielt",
+  "segments": [
+    {
+      "scene": "hook",
+      "text": "[excited] Was passiert eigentlich, wenn du fünf Tage deine Hände nicht wäschst? Ab Tag drei wird's richtig eklig."
+    },
+    {
+      "scene": "tag1",
+      "text": "Tag eins. Klo, Türklinke, Handy. Ein einziges Gramm Kot kann bis zu eine Billion Keime enthalten. Ohne Seife bleibt einiges an dir hängen."
+    },
+    {
+      "scene": "tag2",
+      "text": "Tag zwei. In einer Studie fassten sich Leute dreiundzwanzig Mal pro Stunde ins Gesicht. Fast die Hälfte an Mund, Nase oder Augen."
+    },
+    {
+      "scene": "tag3",
+      "text": "[mischievously] Tag drei. Unter deinen Nägeln sitzen besonders viele Keime. Und genau da wird's am schwersten sauber."
+    },
+    {
+      "scene": "loop",
+      "text": "Aber das Gemeinste kommt erst noch."
+    },
+    {
+      "scene": "tag5",
+      "text": "Tag vier und fünf. Schätzungen zufolge laufen bis zu achtzig Prozent aller Infektionen über die Hände. Wer regelmäßig wäscht, erkältet sich bis zu einundzwanzig Prozent seltener."
+    },
+    {
+      "scene": "twist",
+      "text": "Die Wendung: Deine Hände verfaulen nicht. Auf deiner Haut leben sogar nützliche Bakterien. Das Problem sind fremde Keime, die du überall verteilst."
+    },
+    {
+      "scene": "tipp",
+      "text": "Also: zwanzig Sekunden mit Seife, auch unter den Nägeln. Und bitte nicht ausprobieren."
+    },
+    {
+      "scene": "urteil",
+      "text": "Urteil: Unangenehm. Für dich und jeden, dem du die Hand gibst."
+    },
+    {
+      "scene": "cta",
+      "text": "Was soll ich als Nächstes testen? Schreib's in die Kommentare!"
+    }
+  ]
+}

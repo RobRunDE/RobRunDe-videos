@@ -22,7 +22,7 @@ def main(folder):
     vs.update(s.get("voice_settings", {}))
     body = json.dumps({"text": text, "model_id": model, "voice_settings": vs}).encode()
     r = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{el['voice_id']}/with-timestamps?output_format=mp3_44100_128",
-                               data=body, headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"})
+                               data=body, headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json", "User-Agent": "curl/8.5.0"})
     d = json.load(urllib.request.urlopen(r, timeout=180))
     open(os.path.join(folder, "vo.mp3"), "wb").write(base64.b64decode(d["audio_base64"]))
     al = d.get("normalized_alignment") or d["alignment"]

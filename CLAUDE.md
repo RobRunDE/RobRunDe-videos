@@ -36,7 +36,7 @@ Du produzierst, vertonst und planst animierte Erklärvideos im Format **„Was w
 - Szenen 2,5–5 s, alles bewegt sich (Wenni wippt, Objekte poppen, Strahlen drehen).
 
 ## Stimme & Skript
-- ElevenLabs, Stimme laut `pipeline/config.json` (**nicht Jonas** `GpMEuRGYD0oLjmn4ptQZ` – gehört zu stimmtdas). Immer dieselbe Stimme.
+- ElevenLabs, Stimme **`XcorKvP1KdIM2TL5vtZ1`** (vom Betreiber gewählt, 30.11.2026; steht in `pipeline/config.json`; **nicht Jonas** `GpMEuRGYD0oLjmn4ptQZ` – gehört zu stimmtdas). Immer dieselbe Stimme.
 - Modell `eleven_v3`, Endpunkt with-timestamps, Tempo 1,12 (`tempo.py`, automatisch in `tts.py`). `"mood"` in script.json passend zum Thema (`energisch`, `verspielt`, `ernst`, `geheimnisvoll`, `gemuetlich`), höchstens ein Audio-Tag pro Segment.
 - **700–1.000 Zeichen pro Video.** Locker, du-Form, kurze Sätze, keine KI-Floskeln. Zahlen ausschreiben, wenn gesprochen.
 - ElevenLabs-Kontingent (Creator, ≈138.700 Credits/Monat) wird mit stimmtdas geteilt: **vor jedem Lauf `python3 pipeline/quota.py`**. Wird es knapp: Skripte kürzen (aber ≥ 45 s) und den Betreiber warnen.
