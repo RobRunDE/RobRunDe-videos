@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "zeit": "2026-12-01T18:52:00+01:00",
+    "post_id": "6b0ef1ab72f2be03056e9e6e",
+    "slot": "2026-12-01T18:37:00+01:00",
+    "video": "002-erde-hoert-auf-zu-drehen",
+    "ok": true,
+    "fehler": null,
+    "behebung": null,
+    "details": "sent 18:38:47 (+1:47 min), TikTok-Link vorhanden, 1 Video-Asset 50,1 s = Repo 50,1 s, H.264/yuv420p/AAC 1080x1920, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
+    "tiktok_url": "https://tiktok.com/@waswenn_de/video/7714391068413922593"
+  }
+]
