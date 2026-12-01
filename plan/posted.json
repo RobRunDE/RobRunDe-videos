@@ -6,5 +6,12 @@
     "title": "Was wenn du 5 Tage deine Hände nicht wäschst?",
     "tiktok_url": "https://tiktok.com/@waswenn_de/video/7714047548188626209",
     "status": "sent"
+  },
+  {
+    "id": "002-erde-hoert-auf-zu-drehen",
+    "slot": "2026-12-01T18:37:00+01:00",
+    "buffer_post_id": "6b0ef1ab72f2be03056e9e6e",
+    "title": "Was wenn die Erde aufhört, sich zu drehen?",
+    "status": "scheduled"
   }
 ]
