@@ -7,7 +7,7 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 ## Körper & Alltag
 | # | Was wenn … | Hauptobjekt | Quellen-Basis | Status |
 |---|---|---|---|---|
-| 1 | du 5 Tage deine Hände nicht wäschst? | Hand + Keime | RKI/BZgA (infektionsschutz.de), CDC Handwashing, WHO | als erstes Video vorgesehen |
+| 1 | du 5 Tage deine Hände nicht wäschst? | Hand + Keime | RKI/BZgA (infektionsschutz.de), CDC Handwashing, WHO | produziert (001) |
 | 2 | du 3 Tage deine Zähne nicht putzt? | Zahn + Belag | Bundeszahnärztekammer, NHS, Zahnmedizin-Unis | offen |
 | 3 | du einen Kaugummi verschluckst? | Kaugummi im Magen | Mayo Clinic, NHS, Gastroenterologie-Fachquellen | offen |
 | 4 | du eine Woche jeden Tag um 5 Uhr aufstehst? | Wecker | DGSM (Schlafmedizin), NIH, Sleep Foundation | offen |
@@ -34,7 +34,7 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 ## Erde, Weltall & Natur
 | # | Was wenn … | Hauptobjekt | Quellen-Basis | Status |
 |---|---|---|---|---|
-| 24 | die Erde aufhört, sich zu drehen? | Erdkugel | NASA, ESA, Physik-Unis | offen |
+| 24 | die Erde aufhört, sich zu drehen? | Erdkugel | NASA, ESA, Physik-Unis | produziert (002) |
 | 25 | alle Insekten verschwinden? | Biene | NABU, UBA, Studien (Krefeld-Studie) | offen |
 | 26 | der Mond verschwindet? | Mond | NASA, ESA | offen |
 | 27 | die Sonne 1 Minute ausgeht? | Sonne | NASA (8 Minuten Licht-Laufzeit), ESA | offen |

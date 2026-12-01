@@ -1,0 +1,16 @@
+{
+  "id": "002-erde-hoert-auf-zu-drehen",
+  "model": "eleven_v3",
+  "mood": "geheimnisvoll",
+  "segments": [
+    {"scene": "hook", "text": "[curious] Was passiert eigentlich, wenn die Erde plötzlich aufhört, sich zu drehen? Spoiler: Festhalten reicht nicht."},
+    {"scene": "speed", "text": "Am Äquator rast du gerade mit rund tausendsechshundertsiebzig Kilometern pro Stunde durchs All. Du merkst es nur nicht, weil alles mitfliegt."},
+    {"scene": "stop", "text": "Stoppt die Erde, fliegt die Luft einfach weiter. Die Winde wären etwa viermal so schnell wie der stärkste je gemessene Sturm."},
+    {"scene": "loop", "text": "[whispers] Und das ist erst der Anfang."},
+    {"scene": "meer", "text": "Die Ozeane wandern zu den Polen. Übrig bleibt ein riesiger Kontinent rund um den Äquator."},
+    {"scene": "tag", "text": "Und ein Tag dauert plötzlich ein ganzes Jahr. Ein halbes Jahr Sonne, ein halbes Jahr Nacht."},
+    {"scene": "twist", "text": "Die gute Nachricht: Das passiert nicht. Der Mond bremst die Erde zwar, aber nur um etwa zwei Millisekunden pro Jahrhundert."},
+    {"scene": "urteil", "text": "Urteil: Gefährlich. Zum Glück nur in der Theorie."},
+    {"scene": "cta", "text": "Teil das mit jemandem, der immer alles wissen will. Und: Was soll ich als Nächstes testen?"}
+  ]
+}

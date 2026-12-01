@@ -143,3 +143,84 @@ def comment_icon(c, x, y, s, t=0.0):
     for i in range(3):
         c.arc(-40 + i * 40, -5 + math.sin(t * 6 + i) * 6, 11, 0, 2 * math.pi); fill(c, NAVY)
     c.restore()
+
+
+# ---------- Weltall / Erde (ab Video 002) ----------
+OCEAN = "#3FA7F5"; LAND = "#5CCB6B"; LAND_D = "#3FA552"; DESERT = "#E8C46A"
+_CONTS = [(-0.55, -0.35, 0.32, 0.22), (-0.2, 0.15, 0.25, 0.38), (0.35, -0.3, 0.38, 0.2), (0.5, 0.25, 0.2, 0.18),
+          (0.95, -0.1, 0.3, 0.3), (1.35, 0.3, 0.22, 0.16), (1.7, -0.35, 0.28, 0.18)]
+
+
+def globe(c, x, y, r, rot=0.0, water=0.0, night=0.0, face=None, t=0.0):
+    """Erdkugel. rot = Drehwinkel (Kontinente wandern seitlich), water 0..1 = Ozeane zu den Polen
+    (Äquator wird trocken), night 0..1 = rechte Hälfte dunkel, face = Wenni-artiges Gesicht ('froh'|'schock')."""
+    c.save(); c.translate(x, y); _lj(c)
+    c.arc(r * .06, r * .08, r, 0, 2 * math.pi); fill(c, NAVY)
+    c.save(); c.arc(0, 0, r, 0, 2 * math.pi); c.clip()
+    c.rectangle(-r, -r, 2 * r, 2 * r); fill(c, OCEAN if water < 1 else OCEAN)
+    if water > 0:  # Land-Gürtel am Äquator wächst
+        bw = r * (0.25 + 1.05 * ease_out(clamp(water)))
+        c.rectangle(-r, -bw / 2, 2 * r, bw); fill(c, DESERT)
+        c.rectangle(-r, -bw / 2, 2 * r, bw * 0.18); fill(c, LAND_D)
+    for (cx, cy, w, h) in _CONTS:
+        px = ((cx + rot) % 2.4) - 1.2
+        c.save(); c.translate(px * r, cy * r); c.scale(w * r, h * r); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+        fill_keep(c, LAND); stroke(c, NAVY, max(3, r * .025))
+    c.save(); c.translate(0, -r * .92); c.scale(r * .7, r * .16); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); fill(c, WHITE)
+    c.save(); c.translate(0, r * .92); c.scale(r * .7, r * .16); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); fill(c, WHITE)
+    if night > 0:
+        c.rectangle(0, -r, r, 2 * r); fill(c, (0.07, 0.05, 0.2, 0.62 * clamp(night)))
+    c.restore()
+    # Glanz + Kontur
+    c.arc(-r * .35, -r * .35, r * .25, math.pi * 1.0, math.pi * 1.5); stroke(c, (1, 1, 1, .6), r * .06)
+    c.arc(0, 0, r, 0, 2 * math.pi); stroke(c, NAVY, max(8, r * .05))
+    if face:
+        for sx in (-1, 1):
+            if face == "froh":
+                c.arc(sx * r * .28, -r * .05, r * .09, math.pi * 1.1, math.pi * 1.9); stroke(c, NAVY, r * .04)
+            else:
+                c.arc(sx * r * .28, -r * .08, r * .12, 0, 2 * math.pi); fill_keep(c, WHITE); stroke(c, NAVY, r * .03)
+                c.arc(sx * r * .28, -r * .05, r * .055, 0, 2 * math.pi); fill(c, NAVY)
+        if face == "froh":
+            c.arc(0, r * .15, r * .18, 0.1 * math.pi, .9 * math.pi); stroke(c, NAVY, r * .04)
+        else:
+            c.save(); c.translate(0, r * .28); c.scale(.8, 1.1); c.arc(0, 0, r * .1, 0, 2 * math.pi); c.restore(); fill(c, NAVY)
+    c.restore()
+
+
+def moon(c, x, y, r, t=0.0):
+    c.save(); c.translate(x, y); _lj(c)
+    c.arc(r * .08, r * .1, r, 0, 2 * math.pi); fill(c, NAVY)
+    c.arc(0, 0, r, 0, 2 * math.pi); fill_keep(c, "#E9E6F5"); stroke(c, NAVY, max(6, r * .07))
+    for cx, cy, cr in ((-.35, -.2, .22), (.3, .25, .17), (.15, -.45, .12), (-.2, .45, .1)):
+        c.arc(cx * r, cy * r, cr * r, 0, 2 * math.pi); fill_keep(c, "#C9C3E0"); stroke(c, NAVY, max(3, r * .03))
+    c.restore()
+
+
+def sun(c, x, y, r, t=0.0):
+    c.save(); c.translate(x, y); c.rotate(t * .4); _lj(c)
+    burst(c, 0, 0, r * 1.45, 12, 0.72); fill_keep(c, ORA); stroke(c, NAVY, max(6, r * .06))
+    c.arc(0, 0, r, 0, 2 * math.pi); fill_keep(c, SUN); stroke(c, NAVY, max(6, r * .07))
+    c.restore()
+
+
+def wind_lines(c, x0, x1, ys, t, speed=1.0, col=WHITE, w=14):
+    """Fliegende Wind-Streifen von links nach rechts."""
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i, y in enumerate(ys):
+        ph = (t * speed * 1.4 + i * 0.37) % 1
+        xa = x0 + (x1 - x0) * ph; L = 160 + 60 * (i % 3)
+        c.move_to(xa - L, y); c.curve_to(xa - L * .5, y - 12, xa - L * .2, y + 12, xa, y)
+        stroke(c, NAVY, w + 8); c.move_to(xa - L, y); c.curve_to(xa - L * .5, y - 12, xa - L * .2, y + 12, xa, y); stroke(c, col, w)
+
+
+def calendar(c, x, y, s, top="1 TAG", big="365", sub="TAGE LANG"):
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    panel(c, -170, -190, 340, 380, WHITE, r=30, ow=10, dy=12)
+    rrect(c, -170, -190, 340, 100, 30); fill_keep(c, RED); stroke(c, NAVY, 10)
+    for sx in (-1, 1):
+        rrect(c, sx * 90 - 12, -220, 24, 60, 12); fill_keep(c, WHITE); stroke(c, NAVY, 8)
+    ctext(c, top, 0, -140, 56, WHITE, out=None, comic=True, drop=False)
+    ctext(c, big, 0, 10, 140, NAVY, out=None, comic=True, drop=False)
+    ctext(c, sub, 0, 120, 44, BLUE, out=None, drop=False)
+    c.restore()
