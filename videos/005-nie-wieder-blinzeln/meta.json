@@ -7,9 +7,10 @@
   "verdict": "GEFÄHRLICH",
   "mood": "ernst",
   "caption": "Was wenn du nie wieder blinzeln würdest? 👁️ Nach 10–30 Sekunden reißt der Tränenfilm auf – bitte nicht ausprobieren! Wie oft blinzelst du am Handy? #waswenn #wusstestdu #fakten #lernenmittiktok #augen #blinzeln",
-  "status": "rendered",
+  "status": "scheduled",
   "slot": "2026-12-10T14:33:00+01:00",
   "tts": "elevenlabs-connector",
   "duration_s": 55.0,
-  "musik": "m04_ernst"
+  "musik": "m04_ernst",
+  "buffer_post_id": "6b188380935b6cbd932fdee3"
 }

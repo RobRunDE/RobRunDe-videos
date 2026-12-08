@@ -7,9 +7,10 @@
   "verdict": "HARMLOS",
   "mood": "geheimnisvoll",
   "caption": "Was wenn die Sonne für eine Minute ausgeht? ☀️🌑 Über 8 Minuten merkst du gar nichts – dann wird's gruselig. Was soll ich als Nächstes testen? #waswenn #wusstestdu #wissenschaft #fakten #funfacts #weltall #sonne",
-  "status": "rendered",
+  "status": "scheduled",
   "slot": "2026-12-10T18:37:00+01:00",
   "tts": "elevenlabs-connector",
   "duration_s": 56.4,
-  "musik": "m06_spannung"
+  "musik": "m06_spannung",
+  "buffer_post_id": "6b1883816176b6b86416129b"
 }

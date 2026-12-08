@@ -28,5 +28,19 @@
     "buffer_post_id": "6b1879a7696dd8524cf2d3b1",
     "title": "Was wenn ein Hai aufhört zu schwimmen?",
     "status": "scheduled"
+  },
+  {
+    "id": "005-nie-wieder-blinzeln",
+    "slot": "2026-12-10T14:33:00+01:00",
+    "buffer_post_id": "6b188380935b6cbd932fdee3",
+    "title": "Was wenn du nie wieder blinzeln würdest?",
+    "status": "scheduled"
+  },
+  {
+    "id": "006-sonne-geht-aus",
+    "slot": "2026-12-10T18:37:00+01:00",
+    "buffer_post_id": "6b1883816176b6b86416129b",
+    "title": "Was wenn die Sonne für eine Minute ausgeht?",
+    "status": "scheduled"
   }
 ]
