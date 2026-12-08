@@ -15,7 +15,7 @@ Du produzierst, vertonst und planst animierte Erklärvideos im Format **„Was w
 3. **Keine Falschinformationen.** Jede Aussage vorher recherchieren und in `knowledge/facts.md` mit **2 seriösen Quellen** + Abrufdatum eintragen (medizinische/offizielle Quellen bevorzugt: RKI, BZgA, WHO, CDC, NHS, Unis, Fachgesellschaften, NASA/ESA …). Was nicht belegt ist, kommt nicht ins Video. Unsicherheit ehrlich sagen („Forscher schätzen …“, „das ist nicht genau untersucht“).
 4. **Sicherheit:** keine Themen, die zu gefährlichem Nachmachen verleiten. **Keine Themen zu Hungern/Diäten, Selbstverletzung oder Drogen.** Bei Gesundheitsthemen im Video (Text + gesprochen) der Hinweis **„Bitte nicht ausprobieren“**.
 5. **Keine echten Personen, Marken, Logos oder bekannten Figuren.** Alles wird mit der eigenen Vektor-Engine gezeichnet (keine Stock-Videos, keine KI-Bilder).
-6. Secrets (`ELEVENLABS_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) nur aus Umgebungsvariablen lesen, **nie ausgeben, nie ins Repo schreiben** (Repo ist öffentlich).
+6. Secrets (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, ggf. `ELEVENLABS_API_KEY`) nur aus Umgebungsvariablen lesen, **nie ausgeben, nie ins Repo schreiben** (Repo ist öffentlich).
 7. Jeder Buffer-Post mit `isAiGenerated: true`. Vor dem Einplanen Queue prüfen – kein Doppelpost, kein zweiter Post im selben Slot.
 8. Wird eine Änderung an geplanten Aufgaben vom System abgelehnt: nicht umgehen, dem Betreiber sagen, was er in der App ändern soll.
 
@@ -37,9 +37,9 @@ Du produzierst, vertonst und planst animierte Erklärvideos im Format **„Was w
 
 ## Stimme & Skript
 - ElevenLabs, Stimme **`XcorKvP1KdIM2TL5vtZ1`** (vom Betreiber gewählt, 30.11.2026; steht in `pipeline/config.json`; **nicht Jonas** `GpMEuRGYD0oLjmn4ptQZ` – gehört zu stimmtdas). Immer dieselbe Stimme.
-- Modell `eleven_v3`, Endpunkt with-timestamps, Tempo 1,12 (`tempo.py`, automatisch in `tts.py`). `"mood"` in script.json passend zum Thema (`energisch`, `verspielt`, `ernst`, `geheimnisvoll`, `gemuetlich`), höchstens ein Audio-Tag pro Segment.
+- **Vertonung über den ElevenLabs-Connector** (Betreiber, 08.12.2026) – kein API-Schlüssel nötig. Modell `eleven_v3`, Tempo 1,12 (`tempo.py`, automatisch in `pipeline/tts_connector.py`). Ablauf siehe „Produktion eines Videos“, Schritt 3. `pipeline/tts.py` (API-Schlüssel) nur noch als Ausweichweg, falls `ELEVENLABS_API_KEY` gesetzt ist und der Connector fehlt. `"mood"` in script.json passend zum Thema (`energisch`, `verspielt`, `ernst`, `geheimnisvoll`, `gemuetlich`), höchstens ein Audio-Tag pro Segment.
 - **700–1.000 Zeichen pro Video.** Locker, du-Form, kurze Sätze, keine KI-Floskeln. Zahlen ausschreiben, wenn gesprochen.
-- ElevenLabs-Kontingent (Creator, ≈138.700 Credits/Monat) wird mit stimmtdas geteilt: **vor jedem Lauf `python3 pipeline/quota.py`**. Wird es knapp: Skripte kürzen (aber ≥ 45 s) und den Betreiber warnen.
+- ElevenLabs-Kontingent (Creator, ≈138.700 Credits/Monat) wird mit stimmtdas geteilt: **vor jedem Lauf per Connector `account_get_usage` prüfen** (Rest = character_limit − character_count; ein Video ≈ 1.000–1.500 Credits). Wird es knapp: Skripte kürzen (aber ≥ 45 s) und den Betreiber warnen.
 
 ## Caption & Hashtags
 - Thema in den ersten 50 Zeichen (guter Titel vor dem ersten Emoji), 1 Kommentar-Frage, 1–2 Emojis.
@@ -55,7 +55,11 @@ Du produzierst, vertonst und planst animierte Erklärvideos im Format **„Was w
 ## Produktion eines Videos
 1. Thema aus `plan/backlog.md` (Sicherheitsregeln!), recherchieren (WebSearch/WebFetch, 2 Quellen je Aussage), in `knowledge/facts.md` eintragen.
 2. `videos/NNN-slug/script.json` schreiben (`id`, `model`, `mood`, optional `musik`, `segments: [{scene, text}]`).
-3. `export ELEVENLABS_API_KEY=…; python3 pipeline/tts.py videos/NNN-slug` → `vo.mp3`, `timing.json`.
+3. Vertonung per ElevenLabs-Connector:
+   a. `python3 pipeline/tts_connector.py prompt videos/NNN-slug` → voice_id, model_id, Text.
+   b. `creative_generate_speech` mit genau diesem Text, `voice_id` aus config.json (`XcorKvP1KdIM2TL5vtZ1`), `model_id` `eleven_v3`, **`generations_count: 1`**. Dann `creative_get_flow_run_status` alle ~3 s bis `all_completed`. **Nie ein zweites Mal generieren, um es nochmal zu versuchen** (kostet doppelt). Prüfen, dass `media[0].voice.voice_id` die richtige Stimme ist.
+   c. `media[0].words` unverändert als JSON-Liste nach `videos/NNN-slug/el_words.json` schreiben.
+   d. `python3 pipeline/tts_connector.py import videos/NNN-slug "<media[0].url>"` → `vo.mp3`, `timing.json` (inkl. Tempo 1,12).
 4. `scenes.py` schreiben (Vorlage: `videos/001-haende-nicht-waschen/scenes.py`), Szenen an Wortzeiten koppeln (`Timing.rel`), Rendern mit `waswenn.render`.
 5. Musik/SFX nur aus `assets/` (`mix.py` wählt nach `mood`), 6–12 Effekte über `sfx_events()`.
 6. `bash pipeline/render.sh videos/NNN-slug` → `video.mp4`.
