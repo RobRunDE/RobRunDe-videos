@@ -14,7 +14,7 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 5 | du 10.000 Schritte am Tag gehst? | Schuhe/Schrittzähler | WHO Bewegungsempfehlungen, Lancet-Metastudie (Schritte) | offen |
 | 6 | du einen Monat nur Wasser statt Softdrinks trinkst? | Glas/Flasche (markenlos) | DGE, WHO Zucker-Empfehlung | offen |
 | 7 | du eine Woche kein Handy benutzt? | Handy (markenlos) | Studien zu Bildschirmzeit (Unis), DAK-Studie, APA | offen |
-| 8 | du nie wieder blinzeln würdest? | Auge | Augenärzte-Verband (BVA), AAO | offen |
+| 8 | du nie wieder blinzeln würdest? | Auge | Augenärzte-Verband (BVA), AAO | produziert (005) |
 | 9 | du 24 Stunden nicht schläfst? | Bett/Uhr | DGSM, NIH, CDC Sleep | offen |
 | 10 | du dein Kissen nie wäschst? | Kissen + Milben | DAAB (Allergie), Unis zu Hausstaubmilben | offen |
 | 11 | du deine Zahnbürste nie wechselst? | Zahnbürste | Bundeszahnärztekammer, ADA | offen |
@@ -37,7 +37,7 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 24 | die Erde aufhört, sich zu drehen? | Erdkugel | NASA, ESA, Physik-Unis | produziert (002) |
 | 25 | alle Insekten verschwinden? | Biene | NABU, UBA, Studien (Krefeld-Studie) | offen |
 | 26 | der Mond verschwindet? | Mond | NASA, ESA | offen |
-| 27 | die Sonne 1 Minute ausgeht? | Sonne | NASA (8 Minuten Licht-Laufzeit), ESA | offen |
+| 27 | die Sonne 1 Minute ausgeht? | Sonne | NASA (8 Minuten Licht-Laufzeit), ESA | produziert (006) |
 | 28 | es einen Tag lang nicht regnet – weltweit? | Wolke | DWD, WMO | offen |
 | 29 | alle Menschen gleichzeitig springen? | Menschenmenge (anonym) | Physik-Unis, Scientific American | offen |
 | 30 | du durch die Erde ein Loch bohrst und springst? | Tunnel | Physik-Unis, American Journal of Physics | offen |
@@ -67,6 +67,9 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 50 | Faultiere schnell wären? | Faultier | Zoologie (Unis), Smithsonian Zoo | offen |
 | 51 | Pinguine fliegen könnten? | Pinguin | AWI, Zoologie-Unis | offen |
 | 52 | du einen Tag lang nur rückwärts gehst? | Fußspuren | Sportmedizin-Unis, Physiotherapie-Verbände | offen |
+| 53 | der Mond doppelt so nah wäre? | Mond + Gezeiten | NASA, ESA, Ozeanografie (NOAA) | offen |
+| 54 | du ein Jahr auf dem Mars lebst? | Mars | NASA, ESA, DLR | offen |
+| 55 | du nie wieder gähnen könntest? | Gähnender Mund | Unis (Gähn-Forschung), Scientific American | offen |
 
 ## Verworfen (nicht produzieren)
 - Fasten/„eine Woche nichts essen“ (Diät/Hungern), Energydrinks-Challenges, Luft anhalten, Schlafentzug als Challenge-Aufruf.

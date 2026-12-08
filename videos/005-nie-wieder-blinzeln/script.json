@@ -1,0 +1,43 @@
+{
+  "id": "005-nie-wieder-blinzeln",
+  "model": "eleven_v3",
+  "mood": "ernst",
+  "segments": [
+    {
+      "scene": "hook",
+      "text": "[curious] Was passiert eigentlich, wenn du nie wieder blinzeln würdest? Klingt harmlos. Ist es aber nicht."
+    },
+    {
+      "scene": "zahl",
+      "text": "Normal blinzelst du etwa fünfzehn bis zwanzig Mal pro Minute. Das sind über vierzehntausend Mal am Tag."
+    },
+    {
+      "scene": "wischer",
+      "text": "Dein Augenlid ist wie ein Scheibenwischer. Es verteilt den Tränenfilm und wischt Staub und Schmutz weg."
+    },
+    {
+      "scene": "sek10",
+      "text": "Ohne Blinzeln reißt der Tränenfilm auf. Nach zehn bis dreißig Sekunden entstehen die ersten trockenen Stellen."
+    },
+    {
+      "scene": "loop",
+      "text": "[whispers] Und das ist erst der Anfang."
+    },
+    {
+      "scene": "gefahr",
+      "text": "Bleibt das Auge dauerhaft offen, trocknet die Hornhaut aus. Es brennt, es entstehen Wunden, Keime haben leichtes Spiel. Im schlimmsten Fall bleiben Narben, und du siehst schlechter."
+    },
+    {
+      "scene": "twist",
+      "text": "Das gibt es echt: Bei manchen Gesichtslähmungen schließt das Lid nicht mehr. Ärzte schützen das Auge dann mit künstlichen Tränen, Salbe und Pflaster. Und am Bildschirm blinzelst du bis zu zwei Drittel seltener. Also zwischendurch bewusst blinzeln."
+    },
+    {
+      "scene": "urteil",
+      "text": "Urteil: Gefährlich. Bitte nicht ausprobieren."
+    },
+    {
+      "scene": "cta",
+      "text": "Teil das mit jemandem, der nie vom Handy hochschaut."
+    }
+  ]
+}

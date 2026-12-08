@@ -1,0 +1,15 @@
+{
+  "id": "006-sonne-geht-aus",
+  "title": "Was wenn die Sonne für eine Minute ausgeht?",
+  "hook_col": "BLUE",
+  "hook_bg": "BG_NAVY",
+  "main_object": "Sonne (dunkel) + Erde",
+  "verdict": "HARMLOS",
+  "mood": "geheimnisvoll",
+  "caption": "Was wenn die Sonne für eine Minute ausgeht? ☀️🌑 Über 8 Minuten merkst du gar nichts – dann wird's gruselig. Was soll ich als Nächstes testen? #waswenn #wusstestdu #wissenschaft #fakten #funfacts #weltall #sonne",
+  "status": "rendered",
+  "slot": "2026-12-10T18:37:00+01:00",
+  "tts": "elevenlabs-connector",
+  "duration_s": 56.4,
+  "musik": "m06_spannung"
+}

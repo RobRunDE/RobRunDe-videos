@@ -1,0 +1,16 @@
+{
+  "id": "006-sonne-geht-aus",
+  "model": "eleven_v3",
+  "mood": "geheimnisvoll",
+  "segments": [
+    {"scene": "hook", "text": "[mysterious] Was passiert eigentlich, wenn die Sonne für eine Minute ausgeht? Einfach aus. Wie eine Lampe."},
+    {"scene": "nichts", "text": "Das Verrückte: Erst mal merkst du gar nichts. Sonnenlicht braucht ungefähr acht Minuten und zwanzig Sekunden bis zu uns."},
+    {"scene": "dunkel", "text": "Dann wird es auf der Tagseite schlagartig dunkel. Und auch der Mond geht aus. Er leuchtet nicht selbst, er spiegelt nur Sonnenlicht. Genau wie die Planeten."},
+    {"scene": "loop", "text": "[whispers] Aber eins bleibt am Himmel."},
+    {"scene": "sterne", "text": "Die Sterne! Die leuchten ja selbst. Mitten am Tag siehst du plötzlich den Sternenhimmel."},
+    {"scene": "kalt", "text": "Wird es kalt? Kaum. Zum Vergleich: Bei einer totalen Sonnenfinsternis sinkt die Temperatur meist nur um ein paar Grad. Aber viele Tiere verhalten sich, als wäre Nacht, und Grillen fangen an zu zirpen."},
+    {"scene": "twist", "text": "Und die Erde fliegt nicht davon. Die Sonne ist ja noch da, nur dunkel. Ihre Anziehung bleibt. Nach einer Minute geht das Licht wieder an."},
+    {"scene": "urteil", "text": "Urteil: Harmlos. Aber ganz schön gruselig."},
+    {"scene": "cta", "text": "Was soll ich als Nächstes testen? Schreib es in die Kommentare."}
+  ]
+}

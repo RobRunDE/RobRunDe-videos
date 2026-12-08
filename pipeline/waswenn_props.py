@@ -456,3 +456,230 @@ def oil_liver(c, x, y, s, t=0.0, label=True):
         c.curve_to(dx - 14, dy + 18 + bob, dx - 18, dy + bob, dx, dy - 26 + bob); fill_keep(c, SUN); stroke(c, NAVY, 5)
     if label: ctext(c, "ÖL", 0, 125, 54, SUN, comic=True)
     c.restore()
+
+
+# ---------- Auge (ab Video 005) ----------
+IRIS = "#2F7FE0"; SCLERA = "#FFFFFF"; LIDSKIN = "#FFC9A3"; VEIN = "#E8243C"
+
+
+def _mix(a, b, k):
+    a, b = hexc(a), hexc(b); k = clamp(k)
+    return tuple(a[i] + (b[i] - a[i]) * k for i in range(3)) + (1,)
+
+
+def eye(c, x, y, s, t=0.0, lid=0.0, dry=0.0, look=(0, 0), wet=1.0, lashes=True, iris=IRIS):
+    """Großes Comic-Auge (Mandelform). lid 0..1 = Lid geschlossen, dry 0..1 = rote Äderchen + trockene Flecken,
+    wet 0..1 = Glanz des Tränenfilms, look = Blickrichtung. Ursprung = Augenmitte, Breite ≈ 520*s."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    def shape():
+        c.new_sub_path(); c.move_to(-260, 0); c.curve_to(-150, -190, 150, -190, 260, 0); c.curve_to(150, 190, -150, 190, -260, 0); c.close_path()
+    c.save(); c.translate(14, 18); shape(); fill(c, NAVY); c.restore()
+    shape(); fill_keep(c, _mix(SCLERA, "#FFE1E1", dry * .8)); c.save(); c.clip()
+    # Äderchen
+    if dry > 0.05:
+        for k in range(8):
+            a = k * 0.8 + 0.3; sx = -1 if k % 2 else 1
+            x0 = sx * 250; y0 = (k - 4) * 30
+            c.move_to(x0, y0); c.curve_to(x0 * .8, y0 + 20, x0 * .65, y0 - 25, x0 * (0.75 - 0.25 * dry), y0 * .4)
+            stroke(c, hexc(VEIN, clamp(dry * 1.3)), 5)
+    # Iris + Pupille
+    lx, ly = look[0] * 60, look[1] * 30
+    c.arc(lx, ly, 112, 0, 2 * math.pi); fill_keep(c, iris); stroke(c, NAVY, 10)
+    for k in range(12):
+        a = k * math.pi / 6; c.move_to(lx + 55 * math.cos(a), ly + 55 * math.sin(a)); c.line_to(lx + 100 * math.cos(a), ly + 100 * math.sin(a))
+    stroke(c, (1, 1, 1, .25), 6)
+    c.arc(lx, ly, 48, 0, 2 * math.pi); fill(c, NAVY)
+    # trockene Flecken (Tränenfilm reißt auf)
+    if dry > 0.1:
+        for k, (dx, dy, r) in enumerate(((-150, -40, 34), (120, 50, 28), (-40, 85, 24), (170, -60, 22), (30, -95, 20))):
+            a = clamp(dry * 2.2 - k * .3)
+            if a > 0:
+                c.save(); c.translate(dx, dy); c.scale(1.4, 1); c.arc(0, 0, r * a, 0, 2 * math.pi); c.restore()
+                fill(c, (0.93, 0.83, 0.6, .75))
+    # Glanz (Tränenfilm)
+    if wet > 0:
+        c.arc(lx - 38, ly - 42, 26, 0, 2 * math.pi); fill(c, (1, 1, 1, .95 * wet))
+        c.arc(lx + 40, ly + 30, 11, 0, 2 * math.pi); fill(c, (1, 1, 1, .8 * wet))
+        c.move_to(-190, -60); c.curve_to(-120, -130, -20, -140, 60, -128); stroke(c, (1, 1, 1, .55 * wet), 12)
+    # Oberlid (schließt sich von oben)
+    if lid > 0:
+        yl = -170 + 345 * clamp(lid)
+        c.move_to(-280, -260); c.line_to(280, -260); c.line_to(280, 0); c.curve_to(150, yl, -150, yl, -280, 0); c.close_path()
+        fill_keep(c, LIDSKIN); stroke(c, NAVY, 12)
+    c.restore()
+    shape(); stroke(c, NAVY, 14)
+    # Wimpern (an der Lidkante)
+    if lashes:
+        yl = -142.5 + 285 * clamp(lid) if lid > 0 else -142.5
+        for k in range(1, 6):
+            u = k / 6.0
+            bx = 3 * (1 - u) ** 2 * u * -150 + 3 * (1 - u) * u * u * 150 + u ** 3 * 260 + (1 - u) ** 3 * -260
+            by = (3 * (1 - u) ** 2 * u + 3 * (1 - u) * u * u) * (yl * 190 / 142.5 if lid <= 0 else -170 + 345 * clamp(lid))
+            c.move_to(bx, by); c.line_to(bx * 1.15, by - 55); stroke(c, NAVY, 11)
+    c.restore()
+
+
+def wiper(c, x, y, s, ang=0.0):
+    """Scheibenwischer-Arm (dreht um Fußpunkt x,y)."""
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); _lj(c)
+    rrect(c, -14, -380, 28, 380, 14); fill_keep(c, NAVY); stroke(c, NAVY, 6)
+    rrect(c, -22, -470, 44, 190, 12); fill_keep(c, "#3C3566"); stroke(c, NAVY, 8)
+    c.arc(0, 0, 34, 0, 2 * math.pi); fill_keep(c, "#3C3566"); stroke(c, NAVY, 8)
+    c.restore()
+
+
+def dust(c, x, y, r, t, n=10, a=1.0, seed=0):
+    """Staubkörnchen, die um einen Punkt treiben."""
+    if a <= 0.01: return
+    for k in range(n):
+        ph = seed + k * 2.39
+        px = x + r * math.cos(ph + t * .6) * (0.4 + 0.6 * ((k * 37) % 10) / 10)
+        py = y + r * .6 * math.sin(ph * 1.3 + t * .5)
+        c.arc(px, py, 7 + (k % 3) * 4, 0, 2 * math.pi); fill_keep(c, hexc("#B89A72", a)); stroke(c, hexc(NAVY, a), 3)
+
+
+def eye_drops(c, x, y, s, t=0.0, drip=0.0):
+    """Tropfflasche (künstliche Tränen, markenlos); drip 0..1 lässt einen Tropfen fallen."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    panel(c, -70, -60, 140, 200, WHITE, r=30, ow=10, dy=10)
+    rrect(c, -70, -10, 140, 80, 10); fill_keep(c, MINT); stroke(c, NAVY, 8)
+    ctext(c, "+", 0, 30, 70, WHITE, out=None, drop=False)
+    c.move_to(-40, -60); c.line_to(-14, -150); c.line_to(14, -150); c.line_to(40, -60); c.close_path(); fill_keep(c, WHITE); stroke(c, NAVY, 10)
+    c.restore()
+    if drip > 0: tear_drop(c, x, y - 170 * s - 10 + 260 * s * clamp(drip), 22 * s, 1 - clamp(drip - .8) * 5)
+
+
+def tear_drop(c, x, y, r, a=1.0):
+    if a <= 0.01: return
+    c.save(); c.translate(x, y); _lj(c)
+    c.move_to(0, -r * 1.6); c.curve_to(r * .9, -r * .3, r, r * .4, 0, r); c.curve_to(-r, r * .4, -r * .9, -r * .3, 0, -r * 1.6); c.close_path()
+    fill_keep(c, hexc("#7FC8FF", a)); stroke(c, hexc(NAVY, a), max(4, r * .15))
+    c.arc(-r * .3, 0, r * .22, 0, 2 * math.pi); fill(c, (1, 1, 1, .8 * a))
+    c.restore()
+
+
+def plaster(c, x, y, s, ang=0.0):
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); _lj(c)
+    rrect(c, -150, -40, 300, 80, 40); fill_keep(c, "#F4C99A"); stroke(c, NAVY, 9)
+    rrect(c, -50, -30, 100, 60, 12); fill_keep(c, "#FBE3C6"); stroke(c, NAVY, 6)
+    for i in range(-2, 3):
+        for j in (-1, 1):
+            c.arc(i * 40 + (90 if i > 0 else -90 if i < 0 else 0) * 0, j * 18, 4, 0, 2 * math.pi)
+    c.restore()
+
+
+def screen(c, x, y, s, t=0.0, glow=1.0):
+    """Monitor (markenlos) mit leuchtendem Bildschirm."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    panel(c, -260, -170, 520, 330, "#2A2260", r=26, ow=12, dy=12)
+    rrect(c, -230, -140, 460, 270, 14); fill(c, _mix("#2A2260", "#9FD3FF", glow))
+    for k in range(4):
+        rrect(c, -190, -110 + k * 55, 240 + 100 * math.sin(t * 2 + k), 26, 13); fill(c, (1, 1, 1, .6 * glow))
+    rrect(c, -30, 160, 60, 70, 6); fill_keep(c, "#3C3566"); stroke(c, NAVY, 8)
+    rrect(c, -120, 225, 240, 30, 15); fill_keep(c, "#3C3566"); stroke(c, NAVY, 8)
+    c.restore()
+
+
+# ---------- Sonne aus / Himmel (ab Video 006) ----------
+def sun_dim(c, x, y, r, t=0.0, off=0.0, face=None):
+    """Sonne, die „ausgeht“: off 0..1 (0 = hell, 1 = dunkle Kugel). face: 'froh' | 'schlaf' | 'schock' | None."""
+    c.save(); c.translate(x, y); _lj(c)
+    if off < 1:
+        g = cairo.RadialGradient(0, 0, r * .8, 0, 0, r * 2.4)
+        g.add_color_stop_rgba(0, 1, .85, .25, .55 * (1 - off)); g.add_color_stop_rgba(1, 1, .85, .25, 0)
+        c.set_source(g); c.arc(0, 0, r * 2.4, 0, 2 * math.pi); c.fill()
+    c.save(); c.rotate(t * .4)
+    burst(c, 0, 0, r * (1.45 - .3 * off), 12, 0.72); fill_keep(c, _mix(ORA, "#3C3566", off)); stroke(c, NAVY, max(6, r * .06))
+    c.restore()
+    c.arc(r * .06, r * .08, r, 0, 2 * math.pi); fill(c, NAVY)
+    c.arc(0, 0, r, 0, 2 * math.pi); fill_keep(c, _mix(SUN, "#2E2858", off)); stroke(c, NAVY, max(6, r * .07))
+    if face:
+        ec = _mix(NAVY, "#8E86C9", off)
+        for sx in (-1, 1):
+            if face == "schlaf":
+                c.arc(sx * r * .32, -r * .05, r * .13, math.pi * .1, math.pi * .9); stroke(c, ec, r * .06)
+            elif face == "schock":
+                c.arc(sx * r * .32, -r * .1, r * .15, 0, 2 * math.pi); fill_keep(c, WHITE); stroke(c, NAVY, r * .04)
+                c.arc(sx * r * .32, -r * .06, r * .07, 0, 2 * math.pi); fill(c, NAVY)
+            else:
+                c.arc(sx * r * .32, -r * .02, r * .12, math.pi * 1.1, math.pi * 1.9); stroke(c, ec, r * .06)
+        if face == "schock":
+            c.save(); c.translate(0, r * .35); c.scale(.8, 1.1); c.arc(0, 0, r * .12, 0, 2 * math.pi); c.restore(); fill(c, NAVY)
+        elif face == "schlaf":
+            c.move_to(-r * .15, r * .35); c.line_to(r * .15, r * .35); stroke(c, ec, r * .05)
+        else:
+            c.arc(0, r * .2, r * .25, 0.1 * math.pi, .9 * math.pi); stroke(c, ec, r * .06)
+    c.restore()
+
+
+def star(c, x, y, r, t=0.0, ph=0.0, col=SUN, a=1.0):
+    """Funkelnder Comic-Stern (5 Zacken)."""
+    if a <= 0.01 or r <= 0.5: return
+    rr = r * (0.85 + 0.15 * math.sin(t * 4 + ph))
+    c.save(); c.translate(x, y); c.rotate(math.sin(t + ph) * .15); _lj(c)
+    for k in range(10):
+        q = rr if k % 2 == 0 else rr * .45; an = -math.pi / 2 + k * math.pi / 5
+        (c.move_to if k == 0 else c.line_to)(q * math.cos(an), q * math.sin(an))
+    c.close_path(); fill_keep(c, hexc(col, a)); stroke(c, hexc(NAVY, a), max(3, r * .18))
+    c.restore()
+
+
+def starfield(c, t, a=1.0, n=40, y0=0, y1=1300, seed=3):
+    for k in range(n):
+        x = (k * 263 + seed * 97) % 1080; y = y0 + ((k * 151 + seed * 41) % max(1, (y1 - y0)))
+        r = 8 + (k * 7) % 14
+        star(c, x, y, r * clamp(a * 1.5 - (k % 5) * .1), t, ph=k, col=SUN if k % 4 else WHITE, a=clamp(a))
+
+
+def light_ray(c, x0, y0, x1, y1, frac, col=SUN, w=34):
+    """Lichtstrahl, der von (x0,y0) nach (x1,y1) wandert; frac 0..1 = Spitze."""
+    if frac <= 0: return
+    xe, ye = x0 + (x1 - x0) * clamp(frac), y0 + (y1 - y0) * clamp(frac)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.move_to(x0, y0); c.line_to(xe, ye); stroke(c, NAVY, w + 14)
+    c.move_to(x0, y0); c.line_to(xe, ye); stroke(c, col, w)
+    c.arc(xe, ye, w * .9, 0, 2 * math.pi); fill_keep(c, WHITE); stroke(c, NAVY, 8)
+
+
+def cricket(c, x, y, s, t=0.0, chirp=0.0, flip=False):
+    """Comic-Grille; chirp 0..1 lässt die Flügel vibrieren + Noten aufsteigen."""
+    c.save(); c.translate(x, y); c.scale(-s if flip else s, s); _lj(c)
+    vib = math.sin(t * 60) * 6 * chirp
+    for k, sx in enumerate((-60, 0, 60)):
+        c.move_to(sx, 30); c.line_to(sx - 25, 95); c.line_to(sx - 45, 100); stroke(c, NAVY, 9)
+    c.move_to(80, 10); c.curve_to(10, -120, -140, -60, -190, 70); stroke(c, NAVY, 14)  # Sprungbein
+    c.move_to(80, 10); c.curve_to(10, -120, -140, -60, -190, 70); stroke(c, "#4FA84A", 7)
+    c.save(); c.scale(1.6, 0.75); c.arc(0, 0, 90, 0, 2 * math.pi); c.restore(); fill_keep(c, "#6DC45A"); stroke(c, NAVY, 10)
+    c.save(); c.translate(-20, -18 + vib * .3); c.rotate(-0.08 + vib * .01); c.scale(1.4, .5); c.arc(0, 0, 80, 0, 2 * math.pi); c.restore()
+    fill_keep(c, "#8FD677"); stroke(c, NAVY, 8)
+    c.arc(150, -10, 55, 0, 2 * math.pi); fill_keep(c, "#6DC45A"); stroke(c, NAVY, 10)
+    c.arc(165, -25, 18, 0, 2 * math.pi); fill_keep(c, WHITE); stroke(c, NAVY, 5); c.arc(170, -24, 8, 0, 2 * math.pi); fill(c, NAVY)
+    c.move_to(180, -55); c.curve_to(230, -160, 300, -170, 330, -130); stroke(c, NAVY, 6)
+    c.move_to(170, -60); c.curve_to(190, -170, 250, -200, 290, -190); stroke(c, NAVY, 6)
+    c.restore()
+    if chirp > 0.05:
+        for k in range(3):
+            ph = (t * .8 + k / 3) % 1
+            ctext(c, "♪" if k % 2 else "♫", x + (60 + 50 * k) * (-1 if flip else 1), y - 120 - 220 * ph, 64, SUN, out=NAVY, ow=7, drop=False)
+
+
+def thermometer(c, x, y, s, level=0.7, col=RED):
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    rrect(c, -38, -300, 76, 330, 38); fill_keep(c, WHITE); stroke(c, NAVY, 10)
+    c.arc(0, 60, 70, 0, 2 * math.pi); fill_keep(c, col); stroke(c, NAVY, 10)
+    hh = 300 * clamp(level)
+    rrect(c, -18, 20 - hh, 36, hh + 20, 18); fill(c, col)
+    for k in range(6):
+        c.move_to(38, -260 + k * 50); c.line_to(62, -260 + k * 50); stroke(c, NAVY, 6)
+    c.restore()
+
+
+def switch(c, x, y, s, on=1.0):
+    """Lichtschalter (Wippe); on 0..1."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    panel(c, -110, -160, 220, 320, WHITE, r=30, ow=10, dy=12)
+    rrect(c, -55, -100, 110, 200, 20); fill_keep(c, "#E6ECF7"); stroke(c, NAVY, 8)
+    yy = -50 + 100 * (1 - clamp(on))
+    rrect(c, -45, yy - 45, 90, 90, 16); fill_keep(c, SUN if on > .5 else "#9C96C2"); stroke(c, NAVY, 8)
+    ctext(c, "AN" if on > .5 else "AUS", 0, yy, 34, NAVY, out=None, comic=True, drop=False)
+    c.restore()
