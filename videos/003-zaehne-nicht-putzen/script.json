@@ -1,0 +1,16 @@
+{
+  "id": "003-zaehne-nicht-putzen",
+  "model": "eleven_v3",
+  "mood": "verspielt",
+  "segments": [
+    {"scene": "hook", "text": "[curious] Was passiert eigentlich, wenn du drei Tage lang deine Zähne nicht putzt? Bitte nicht ausprobieren. Denn ab Tag drei wird's hart. Wortwörtlich."},
+    {"scene": "belag", "text": "Schon wenige Stunden nach dem Putzen sitzt wieder ein Film aus Bakterien auf deinen Zähnen. Das ist Plaque."},
+    {"scene": "geruch", "text": "Putzt du nicht, wächst der Belag einfach weiter. Die Bakterien sorgen für Mundgeruch, und alles schmeckt komisch."},
+    {"scene": "loop", "text": "[whispers] Aber das Gemeinste kommt erst noch."},
+    {"scene": "stein", "text": "Nach etwa drei Tagen fängt der Belag an, hart zu werden. Er wird zu Zahnstein. Und den kriegst du mit keiner Zahnbürste mehr weg. Das schafft nur die Zahnarztpraxis."},
+    {"scene": "zahnfleisch", "text": "Bleibt der Belag, kann sich nach ein paar Tagen das Zahnfleisch entzünden. Es wird rot, schwillt an und blutet beim Putzen."},
+    {"scene": "twist", "text": "Die gute Nachricht: Putzt du wieder richtig, geht so eine frische Entzündung meistens zurück. Also zweimal am Tag, ungefähr zwei Minuten, mit Fluorid-Zahnpasta."},
+    {"scene": "urteil", "text": "Urteil: Unangenehm. Vor allem für alle, die neben dir stehen."},
+    {"scene": "cta", "text": "Speicher dir das. Und sag mir: Was soll ich als Nächstes testen?"}
+  ]
+}

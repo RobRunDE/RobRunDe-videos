@@ -224,3 +224,235 @@ def calendar(c, x, y, s, top="1 TAG", big="365", sub="TAGE LANG"):
     ctext(c, big, 0, 10, 140, NAVY, out=None, comic=True, drop=False)
     ctext(c, sub, 0, 120, 44, BLUE, out=None, drop=False)
     c.restore()
+
+
+# ---------- Zähne (ab Video 003) ----------
+ENAMEL = "#FFFDF4"; GUM = "#FF8FA8"; GUM_D = "#E85A7E"; PLAQUE = "#E9D36A"; TARTAR = "#C9A24A"
+
+
+def tooth(c, x, y, s, t=0.0, plaque=0.0, tartar=0.0, gum=0.0, face="froh", shine=0.0):
+    """Backenzahn mit Zahnfleisch. Ursprung = Mitte Zahnkrone. plaque 0..1 gelber Film,
+    tartar 0..1 harte braune Kruste am Zahnfleischrand, gum 0..1 entzündet (rot, geschwollen),
+    face: froh | eklig | schock | traurig | None; shine 0..1 Glitzer."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    def crown():
+        c.new_sub_path()
+        c.move_to(-150, -40)
+        c.curve_to(-170, -160, -90, -190, -50, -150); c.curve_to(-20, -125, 20, -125, 50, -150)
+        c.curve_to(90, -190, 170, -160, 150, -40)
+        c.curve_to(140, 60, 120, 140, 95, 230); c.curve_to(80, 270, 45, 260, 35, 220)
+        c.curve_to(25, 170, -25, 170, -35, 220); c.curve_to(-45, 260, -80, 270, -95, 230)
+        c.curve_to(-120, 140, -140, 60, -150, -40); c.close_path()
+    c.save(); c.translate(12, 16); crown(); fill(c, NAVY); c.restore()
+    crown(); fill_keep(c, ENAMEL); stroke(c, NAVY, 12)
+    if plaque > 0:
+        c.save(); crown(); c.clip()
+        c.rectangle(-200, -220, 400, 520); fill(c, hexc(PLAQUE, 0.75 * clamp(plaque)))
+        for k, (px, py, pr) in enumerate(((-90, -60, 26), (40, -20, 22), (80, 60, 18), (-40, 70, 24), (0, -100, 16), (-110, 20, 15))):
+            if plaque > k / 7: c.arc(px, py + math.sin(t * 2 + k) * 3, pr, 0, 2 * math.pi); fill(c, hexc("#D7B743", 0.8))
+        c.restore()
+    # Zahnfleisch (unten, verdeckt die Wurzeln teilweise)
+    gc = GUM if gum < 0.5 else GUM_D
+    sw = 1 + 0.12 * gum
+    c.save(); c.translate(0, 150); c.scale(1, sw)
+    c.new_sub_path(); c.move_to(-230, 30); c.curve_to(-170, -30, -120, -20, -60, 10); c.curve_to(-20, -15, 20, -15, 60, 10)
+    c.curve_to(120, -20, 170, -30, 230, 30); c.line_to(230, 150); c.line_to(-230, 150); c.close_path()
+    fill_keep(c, gc); stroke(c, NAVY, 12)
+    c.restore()
+    if gum > 0.6:
+        for k, dx in enumerate((-80, 70)):
+            dy = 175 + ((t * 40 + k * 30) % 60)
+            c.move_to(dx, dy - 22); c.curve_to(dx + 14, dy, dx + 10, dy + 14, dx, dy + 14); c.curve_to(dx - 10, dy + 14, dx - 14, dy, dx, dy - 22)
+            fill_keep(c, "#E8243C"); stroke(c, NAVY, 4)
+    if tartar > 0:
+        for k in range(9):
+            if tartar > k / 9:
+                tx = -120 + k * 30; ty = 132 - 8 * math.sin(k)
+                c.arc(tx, ty, 17 + (k % 3) * 3, 0, 2 * math.pi); fill_keep(c, TARTAR); stroke(c, NAVY, 5)
+    if face:
+        for sx in (-1, 1):
+            ex, ey = sx * 52, -40
+            if face == "froh":
+                c.arc(ex, ey + 6, 20, math.pi * 1.1, math.pi * 1.9); stroke(c, NAVY, 10)
+            else:
+                c.arc(ex, ey, 22 if face != "schock" else 27, 0, 2 * math.pi); fill_keep(c, WHITE); stroke(c, NAVY, 7)
+                c.arc(ex, ey + 4, 10, 0, 2 * math.pi); fill(c, NAVY)
+                if face in ("eklig", "traurig"):
+                    c.move_to(ex - 22 * sx, ey - 36); c.line_to(ex + 20 * sx, ey - 28 - 10 * (face == "eklig")); stroke(c, NAVY, 8)
+        if face == "froh":
+            c.move_to(-34, 20); c.curve_to(-20, 56, 20, 56, 34, 20); c.close_path(); fill_keep(c, NAVY); stroke(c, NAVY, 6)
+        elif face == "schock":
+            c.save(); c.translate(0, 40); c.scale(0.8, 1.1); c.arc(0, 0, 22, 0, 2 * math.pi); c.restore(); fill(c, NAVY)
+        elif face == "eklig":
+            c.move_to(-30, 34)
+            for k in range(1, 7): c.line_to(-30 + k * 10, 34 + (7 if k % 2 else -4))
+            stroke(c, NAVY, 8)
+        else:
+            c.move_to(-28, 46); c.curve_to(-12, 28, 12, 28, 28, 46); stroke(c, NAVY, 8)
+        for sx in (-1, 1):
+            c.save(); c.translate(sx * 95, 5); c.scale(1.4, 1); c.arc(0, 0, 13, 0, 2 * math.pi); c.restore(); fill(c, hexc(RED, 0.3))
+    if shine > 0:
+        from anim import sparkle
+        for k, (px, py) in enumerate(((-150, -170), (170, -120), (140, 40))):
+            a = 0.5 + 0.5 * math.sin(t * 6 + k * 2)
+            c.save(); c.translate(px, py); c.scale(shine * a + .01, shine * a + .01)
+            burst(c, 0, 0, 34, 4, 0.3); fill_keep(c, SUN); stroke(c, NAVY, 5); c.restore()
+    c.restore()
+
+
+def toothbrush(c, x, y, s, ang=0.0, col=BLUE, scrub=0.0, t=0.0):
+    """Zahnbürste (markenlos). Ursprung = Bürstenkopf-Mitte; scrub 0..1 schrubbt hin und her."""
+    c.save(); c.translate(x + math.sin(t * 22) * 22 * scrub, y); c.rotate(ang); c.scale(s, s); _lj(c)
+    rrect(c, 60 + 8, -26 + 10, 420, 52, 26); fill(c, NAVY)
+    rrect(c, 60, -26, 420, 52, 26); fill_keep(c, col); stroke(c, NAVY, 10)
+    rrect(c, -90 + 8, -22 + 10, 170, 44, 18); fill(c, NAVY)
+    rrect(c, -90, -22, 170, 44, 18); fill_keep(c, col); stroke(c, NAVY, 10)
+    for k in range(7):
+        bx = -78 + k * 22
+        rrect(c, bx, -95, 16, 75, 6); fill_keep(c, WHITE if k % 2 else "#BDE7FF"); stroke(c, NAVY, 5)
+    c.restore()
+
+
+def toothpaste(c, x, y, s, ang=0.0):
+    """Zahnpasta-Tube (markenlos) mit Aufschrift FLUORID."""
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); _lj(c)
+    def tube():
+        c.new_sub_path(); c.move_to(-150, -70); c.line_to(150, -55); c.line_to(150, 55); c.line_to(-150, 70); c.close_path()
+    c.save(); c.translate(10, 12); tube(); fill(c, NAVY); c.restore()
+    tube(); fill_keep(c, WHITE); stroke(c, NAVY, 10)
+    c.rectangle(-150, -18, 300, 36); fill(c, RED)
+    ctext(c, "FLUORID", 0, 0, 40, WHITE, out=None, comic=True, drop=False)
+    rrect(c, 150, -30, 50, 60, 10); fill_keep(c, BLUE); stroke(c, NAVY, 8)
+    c.restore()
+
+
+def stink_cloud(c, x, y, s, t=0.0, a=1.0):
+    """Grüne Mundgeruch-Wolke mit Kringeln."""
+    if a <= 0.01: return
+    c.save(); c.translate(x + math.sin(t * 2) * 10, y - (t * 20 % 30)); c.scale(s, s); _lj(c)
+    c.push_group()
+    for k, (cx, cy, r) in enumerate(((-60, 0, 55), (0, -30, 65), (65, 0, 55), (0, 30, 50))):
+        c.arc(cx, cy, r, 0, 2 * math.pi); c.close_path()
+    fill_keep(c, SICK); stroke(c, NAVY, 9)
+    for k in range(3):
+        ox = -50 + k * 50
+        c.move_to(ox - 14, -10); c.curve_to(ox, -40, ox + 14, 20, ox + 14, -10); stroke(c, "#6B8E23", 7)
+    c.pop_group_to_source(); c.paint_with_alpha(a)
+    c.restore()
+
+
+# ---------- Meer / Hai (ab Video 004) ----------
+SHARK = "#7D93AE"; SHARK_L = "#E8EEF5"; SEA = "#2B6CC4"; SAND = "#F2D27A"
+
+
+def shark(c, x, y, s, t=0.0, mouth=0.3, mood="froh", tail_speed=1.0, flip=False, col=SHARK, spots=False, tilt=0.0):
+    """Comic-Hai im Profil (schaut nach rechts, flip=True nach links). Ursprung = Körpermitte.
+    mouth 0..1 offen; mood: froh | schock | schlaf | ernst; spots=True Walhai-Punkte."""
+    c.save(); c.translate(x, y); c.rotate(tilt); c.scale(-s if flip else s, s); _lj(c)
+    wag = math.sin(t * 7 * tail_speed) * 0.22 * min(1.0, tail_speed)
+    def body():
+        c.new_sub_path()
+        c.move_to(330, 10)
+        c.curve_to(300, -90, 120, -130, -60, -100)
+        c.curve_to(-180, -80, -260, -40, -300, -10)
+        c.line_to(-300, 20)
+        c.curve_to(-240, 50, -150, 95, -40, 100)
+        c.curve_to(120, 110, 290, 90, 330, 10); c.close_path()
+    # Schwanzflosse (wedelt)
+    c.save(); c.translate(-290, 5); c.rotate(wag)
+    c.new_sub_path(); c.move_to(20, -10); c.line_to(-120, -150); c.curve_to(-110, -60, -95, -20, -80, 0)
+    c.curve_to(-95, 30, -110, 70, -115, 110); c.line_to(20, 20); c.close_path()
+    fill_keep(c, col); stroke(c, NAVY, 11); c.restore()
+    # Rückenflosse
+    c.new_sub_path(); c.move_to(-40, -100); c.curve_to(-20, -190, 20, -230, 40, -235); c.curve_to(30, -170, 50, -125, 80, -105); c.close_path()
+    fill_keep(c, col); stroke(c, NAVY, 11)
+    c.save(); c.translate(12, 14); body(); fill(c, NAVY); c.restore()
+    body(); fill_keep(c, col); stroke(c, NAVY, 12)
+    # heller Bauch
+    c.save(); body(); c.clip()
+    c.new_sub_path(); c.move_to(330, 30); c.curve_to(200, 40, 0, 50, -300, 10); c.line_to(-300, 200); c.line_to(340, 200); c.close_path(); fill(c, SHARK_L)
+    if spots:
+        for i in range(14):
+            sx, sy = -230 + (i * 37) % 480, -70 + (i * 53) % 110
+            c.arc(sx, sy, 9, 0, 2 * math.pi); fill(c, WHITE)
+    c.restore()
+    body(); stroke(c, NAVY, 12)
+    # Brustflosse
+    c.new_sub_path(); c.move_to(80, 70); c.curve_to(40, 150, 0, 190, -30, 200); c.curve_to(10, 140, 20, 100, 20, 80); c.close_path()
+    fill_keep(c, col); stroke(c, NAVY, 10)
+    # Kiemenschlitze
+    for k in range(3):
+        gx = 140 - k * 26
+        c.move_to(gx, -35); c.curve_to(gx - 10, 0, gx - 10, 20, gx, 50); stroke(c, NAVY, 7)
+    # Auge
+    ex, ey = 235, -30
+    if mood == "schlaf":
+        c.arc(ex, ey, 20, 0.1 * math.pi, 0.9 * math.pi); stroke(c, NAVY, 8)
+    else:
+        r = 30 if mood == "schock" else 24
+        c.arc(ex, ey, r, 0, 2 * math.pi); fill_keep(c, WHITE); stroke(c, NAVY, 7)
+        c.arc(ex + 5, ey + 3, 11 if mood != "schock" else 8, 0, 2 * math.pi); fill(c, NAVY)
+        if mood == "ernst": c.move_to(ex - 30, ey - 34); c.line_to(ex + 25, ey - 22); stroke(c, NAVY, 8)
+    # Maul
+    m = clamp(mouth)
+    c.new_sub_path(); c.move_to(320, 25); c.curve_to(260, 30, 200, 35, 170, 40)
+    c.curve_to(200, 45 + 70 * m, 270, 45 + 75 * m, 320, 25 + 45 * m); c.close_path()
+    fill_keep(c, NAVY if m > 0.15 else col); stroke(c, NAVY, 8)
+    if m > 0.15:
+        for k in range(5):
+            tx = 190 + k * 25
+            c.move_to(tx, 36); c.line_to(tx + 9, 52); c.line_to(tx + 18, 36); c.close_path(); fill(c, WHITE)
+    else:
+        c.move_to(175, 40); c.curve_to(230, 50, 280, 48, 315, 28); stroke(c, NAVY, 8)
+    c.restore()
+
+
+def bubbles(c, x, y, t, n=6, spread=60, col=(1, 1, 1, 0.85), size=1.0, rise=1.0):
+    """Aufsteigende Luft-/Wasserblasen."""
+    for k in range(n):
+        ph = (t * 0.6 * rise + k / n) % 1.0
+        bx = x + math.sin(k * 2.3 + t * 2) * spread * 0.5
+        by = y - ph * 320 * size
+        r = (8 + (k % 3) * 6) * size
+        c.arc(bx, by, r, 0, 2 * math.pi); c.set_source_rgba(*col); c.set_line_width(5 * size); c.stroke()
+
+
+def water_arrows(c, x0, x1, y, t, col=WHITE, n=3, gap=50):
+    """Wasserstrom-Pfeile von x0 nach x1 (gerade, animiert)."""
+    for k in range(n):
+        yy = y + (k - (n - 1) / 2) * gap
+        off = (t * 300 + k * 80) % 160
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for xx in range(int(x0 - 160 + off), int(x1), 160):
+            if xx < x0: continue
+            c.move_to(xx, yy); c.line_to(min(xx + 90, x1), yy); stroke(c, NAVY, 16)
+            c.move_to(xx, yy); c.line_to(min(xx + 90, x1), yy); stroke(c, col, 8)
+
+
+def seabed(c, y, t=0.0):
+    """Sandiger Meeresgrund mit Seegras."""
+    from anim import W
+    _lj(c)
+    c.new_sub_path(); c.move_to(0, y)
+    for k in range(9): c.curve_to(k * 135 + 40, y - 30, k * 135 + 95, y + 20, (k + 1) * 135, y)
+    c.line_to(W + 20, 2000); c.line_to(-20, 2000); c.close_path(); fill_keep(c, SAND); stroke(c, NAVY, 10)
+    for k, sx in enumerate((90, 160, 870, 950, 1010)):
+        sway = math.sin(t * 2 + k) * 25
+        c.move_to(sx, y + 10); c.curve_to(sx + sway, y - 80, sx - sway, y - 140, sx + sway * 1.4, y - 200)
+        stroke(c, NAVY, 20); c.move_to(sx, y + 10); c.curve_to(sx + sway, y - 80, sx - sway, y - 140, sx + sway * 1.4, y - 200); stroke(c, "#2DBE6C", 11)
+
+
+def oil_liver(c, x, y, s, t=0.0, label=True):
+    """Große ölige Leber (Comic) mit Öltropfen."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    def lv():
+        c.new_sub_path(); c.move_to(-160, -20); c.curve_to(-150, -110, 60, -120, 170, -60)
+        c.curve_to(200, -30, 160, 40, 60, 70); c.curve_to(-40, 100, -170, 70, -160, -20); c.close_path()
+    c.save(); c.translate(10, 12); lv(); fill(c, NAVY); c.restore()
+    lv(); fill_keep(c, "#C2566B"); stroke(c, NAVY, 11)
+    for k, (dx, dy) in enumerate(((-60, -20), (30, -40), (90, 10), (-10, 30))):
+        bob = math.sin(t * 3 + k) * 6
+        c.move_to(dx, dy - 26 + bob); c.curve_to(dx + 18, dy + bob, dx + 14, dy + 18 + bob, dx, dy + 18 + bob)
+        c.curve_to(dx - 14, dy + 18 + bob, dx - 18, dy + bob, dx, dy - 26 + bob); fill_keep(c, SUN); stroke(c, NAVY, 5)
+    if label: ctext(c, "ÖL", 0, 125, 54, SUN, comic=True)
+    c.restore()

@@ -1,0 +1,16 @@
+{
+  "id": "004-hai-hoert-auf-zu-schwimmen",
+  "model": "eleven_v3",
+  "mood": "energisch",
+  "segments": [
+    {"scene": "hook", "text": "[excited] Was passiert eigentlich, wenn ein Hai aufhört zu schwimmen? Die Antwort hängt total davon ab, welcher Hai es ist."},
+    {"scene": "kiemen", "text": "Haie atmen mit Kiemen. Damit das klappt, muss ständig Wasser über die Kiemen strömen."},
+    {"scene": "weiss", "text": "Der Weiße Hai, der Makohai und der Walhai schwimmen dafür mit offenem Maul. So wird das Wasser durch die Kiemen gedrückt."},
+    {"scene": "stopp", "text": "Hören sie auf zu schwimmen, kommt kein Sauerstoff mehr an. Sie würden ersticken."},
+    {"scene": "loop", "text": "[whispers] Und es gibt noch ein zweites Problem."},
+    {"scene": "sinken", "text": "Haie haben keine Schwimmblase. Eine riesige, ölige Leber hilft beim Schweben, aber sie sind trotzdem etwas schwerer als Wasser. Viele sinken also langsam ab."},
+    {"scene": "twist", "text": "Jetzt die Wendung: Die meisten Haie überleben eine Pause problemlos. Der Ammenhai zum Beispiel pumpt mit seinen Wangenmuskeln Wasser über die Kiemen und liegt ganz entspannt am Meeresgrund."},
+    {"scene": "urteil", "text": "Urteil: Gefährlich. Aber nur für wenige Arten."},
+    {"scene": "cta", "text": "Folg mir für mehr Was-wenn. Und: Was soll ich als Nächstes testen?"}
+  ]
+}

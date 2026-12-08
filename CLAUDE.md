@@ -58,8 +58,8 @@ Du produzierst, vertonst und planst animierte Erklärvideos im Format **„Was w
 3. Vertonung per ElevenLabs-Connector:
    a. `python3 pipeline/tts_connector.py prompt videos/NNN-slug` → voice_id, model_id, Text.
    b. `creative_generate_speech` mit genau diesem Text, `voice_id` aus config.json (`XcorKvP1KdIM2TL5vtZ1`), `model_id` `eleven_v3`, **`generations_count: 1`**. Dann `creative_get_flow_run_status` alle ~3 s bis `all_completed`. **Nie ein zweites Mal generieren, um es nochmal zu versuchen** (kostet doppelt). Prüfen, dass `media[0].voice.voice_id` die richtige Stimme ist.
-   c. `media[0].words` unverändert als JSON-Liste nach `videos/NNN-slug/el_words.json` schreiben.
-   d. `python3 pipeline/tts_connector.py import videos/NNN-slug "<media[0].url>"` → `vo.mp3`, `timing.json` (inkl. Tempo 1,12).
+   c. `media[0].words` unverändert als JSON-Liste nach `videos/NNN-slug/el_words.json` schreiben. **Fehlen die `words`** (kommt vor): `creative_transcribe_audio` (`eleven_scribe_v1`, gleicher `flow_id`, `connect_from` = node_id der Sprachausgabe; 0 Credits), Status abfragen, `transcripts[0].words_download_url` merken.
+   d. `python3 pipeline/tts_connector.py import videos/NNN-slug "<media[0].url>" ["<words_download_url>"]` → `vo.mp3`, `timing.json` (inkl. Tempo 1,12).
 4. `scenes.py` schreiben (Vorlage: `videos/001-haende-nicht-waschen/scenes.py`), Szenen an Wortzeiten koppeln (`Timing.rel`), Rendern mit `waswenn.render`.
 5. Musik/SFX nur aus `assets/` (`mix.py` wählt nach `mood`), 6–12 Effekte über `sfx_events()`.
 6. `bash pipeline/render.sh videos/NNN-slug` → `video.mp4`.
@@ -67,7 +67,7 @@ Du produzierst, vertonst und planst animierte Erklärvideos im Format **„Was w
 8. `meta.json` anlegen, committen, pushen (`git -c push.negotiate=true push origin main`), Raw-Link `https://raw.githubusercontent.com/RobRunDE/RobRunDe-videos/main/videos/NNN-slug/video.mp4` muss **HTTP 200** liefern.
 
 ## Upload (ohne Freigabe)
-- Buffer `create_post` auf `6b0dc4f38541f09ecbfa8459`, `mode: customScheduled`, `dueAt` mit Offset Europe/Berlin, Video = Raw-Link, Caption aus `meta.json`, `metadata.tiktok.isAiGenerated: true`. Vorher `list_posts` prüfen (Slot frei, Thema nicht schon geplant).
+- Video zuerst per Buffer `upload_asset` (url = Raw-Link, name `NNN-slug.mp4`) hochladen, mit `list_assets` warten bis `ready`. Dann `create_post` auf `6b0dc4f38541f09ecbfa8459`, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` mit Offset Europe/Berlin, `assets: [{video: {id}}]`, Caption aus `meta.json`, `metadata.tiktok.isAiGenerated: true`. Vorher `list_posts` prüfen (Slot frei, Thema nicht schon geplant).
 - Danach `meta.json.status = "scheduled"` + `buffer_post_id`, `plan/posted.json` ergänzen, committen, pushen.
 - Ein Video, das die QC nicht besteht oder unbelegte Aussagen enthält, wird **nicht** hochgeladen – kurz melden, warum.
 

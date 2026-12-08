@@ -8,7 +8,10 @@ Ablauf (seit 08.12.2026 Standard):
        NIE ein zweites Mal generate aufrufen (kostet doppelt).
   3. Aus dem Status: media[0].url (Audio) und media[0].words (Wortzeiten) nehmen,
        words als JSON-Liste nach videos/NNN-slug/el_words.json schreiben.
-  4. python3 pipeline/tts_connector.py import videos/NNN-slug "<media-url>"
+     Fehlt media[0].words: creative_transcribe_audio(model_id "eleven_scribe_v1", flow_id = derselbe Flow,
+       connect_from = [node_id der Sprachausgabe]) (kostet 0 Credits), Status abfragen und
+       transcripts[0].words_download_url als 4. Argument an import geben.
+  4. python3 pipeline/tts_connector.py import videos/NNN-slug "<media-url>" ["<words_download_url>"]
        → lädt vo.mp3, baut timing.json (Untertitel in Skript-Schreibweise) und beschleunigt per tempo.py.
 """
 import difflib, json, os, re, subprocess, sys, urllib.request
@@ -30,8 +33,12 @@ def prompt(folder):
 def norm(w):
     return re.sub(r"[^\wäöüß]", "", w.lower())
 
-def import_(folder, url):
+def import_(folder, url, words_url=None):
     s = script(folder)
+    if words_url:  # Wortzeiten aus words_download_url (Transkription) statt el_words.json von Hand
+        d = json.load(urllib.request.urlopen(urllib.request.Request(words_url, headers={"User-Agent": "curl/8.5.0"}), timeout=60))
+        d = d.get("words", d) if isinstance(d, dict) else d
+        json.dump(d, open(os.path.join(folder, "el_words.json"), "w"), ensure_ascii=False)
     data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "curl/8.5.0"}), timeout=120).read()
     if len(data) < 10000: raise SystemExit("Audio zu klein – Download fehlgeschlagen?")
     open(os.path.join(folder, "vo.mp3"), "wb").write(data)
@@ -77,5 +84,5 @@ def import_(folder, url):
 if __name__ == "__main__":
     cmd, folder = sys.argv[1], sys.argv[2]
     if cmd == "prompt": prompt(folder)
-    elif cmd == "import": import_(folder, sys.argv[3])
+    elif cmd == "import": import_(folder, sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
     else: raise SystemExit(__doc__)

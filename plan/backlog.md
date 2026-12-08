@@ -8,7 +8,7 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | # | Was wenn … | Hauptobjekt | Quellen-Basis | Status |
 |---|---|---|---|---|
 | 1 | du 5 Tage deine Hände nicht wäschst? | Hand + Keime | RKI/BZgA (infektionsschutz.de), CDC Handwashing, WHO | produziert (001) |
-| 2 | du 3 Tage deine Zähne nicht putzt? | Zahn + Belag | Bundeszahnärztekammer, NHS, Zahnmedizin-Unis | offen |
+| 2 | du 3 Tage deine Zähne nicht putzt? | Zahn + Belag | Bundeszahnärztekammer, NHS, Zahnmedizin-Unis | produziert (003) |
 | 3 | du einen Kaugummi verschluckst? | Kaugummi im Magen | Mayo Clinic, NHS, Gastroenterologie-Fachquellen | offen |
 | 4 | du eine Woche jeden Tag um 5 Uhr aufstehst? | Wecker | DGSM (Schlafmedizin), NIH, Sleep Foundation | offen |
 | 5 | du 10.000 Schritte am Tag gehst? | Schuhe/Schrittzähler | WHO Bewegungsempfehlungen, Lancet-Metastudie (Schritte) | offen |
@@ -58,11 +58,15 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 41 | das Internet einen Tag ausfällt? | WLAN-Symbol | BSI, Bundesnetzagentur | offen |
 | 42 | alle Kühe der Welt verschwinden? | Kuh | FAO, UBA | offen |
 | 43 | Bienen nie wieder stechen könnten? | Biene | NABU, Imker-Verband | offen |
-| 44 | ein Hai aufhört zu schwimmen? | Hai | Meeresbiologie (GEOMAR), NOAA | offen |
+| 44 | ein Hai aufhört zu schwimmen? | Hai | Meeresbiologie (GEOMAR), NOAA | produziert (004) |
 | 45 | du einen Monat kein Geld ausgibst? | Sparschwein | Verbraucherzentrale, Studien zu Konsum | offen |
 | 46 | du jeden Tag 1 Stunde Lesen statt Scrollen machst? | Buch | Stiftung Lesen, Uni-Studien | offen |
 | 47 | Strom für eine Woche ausfällt? | Glühbirne | BBK (Bevölkerungsschutz), TAB-Bericht Bundestag | offen |
 | 48 | du in ein schwarzes Loch fällst? | Schwarzes Loch | NASA, ESA, MPI | offen |
+| 49 | ein Oktopus seine Arme verliert? | Oktopus | Meeresbiologie-Unis, Smithsonian Ocean | offen |
+| 50 | Faultiere schnell wären? | Faultier | Zoologie (Unis), Smithsonian Zoo | offen |
+| 51 | Pinguine fliegen könnten? | Pinguin | AWI, Zoologie-Unis | offen |
+| 52 | du einen Tag lang nur rückwärts gehst? | Fußspuren | Sportmedizin-Unis, Physiotherapie-Verbände | offen |
 
 ## Verworfen (nicht produzieren)
 - Fasten/„eine Woche nichts essen“ (Diät/Hungern), Energydrinks-Challenges, Luft anhalten, Schlafentzug als Challenge-Aufruf.

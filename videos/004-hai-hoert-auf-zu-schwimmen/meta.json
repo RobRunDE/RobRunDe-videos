@@ -1,0 +1,13 @@
+{
+  "id": "004-hai-hoert-auf-zu-schwimmen",
+  "title": "Was wenn ein Hai aufhört zu schwimmen?",
+  "hook_col": "ORA",
+  "hook_bg": "BG_BLUE",
+  "main_object": "Hai",
+  "verdict": "GEFÄHRLICH",
+  "mood": "energisch",
+  "caption": "Was wenn ein Hai aufhört zu schwimmen? 🦈 Manche Haie würden ersticken – andere machen einfach Pause am Meeresgrund. Welches Tier soll ich als Nächstes testen? #waswenn #wusstestdu #fakten #wissenschaft #funfacts #hai #meer",
+  "status": "produced",
+  "slot": "2026-12-09T18:37:00+01:00",
+  "tts": "elevenlabs-connector"
+}
