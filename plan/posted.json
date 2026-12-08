@@ -14,5 +14,19 @@
     "title": "Was wenn die Erde aufhört, sich zu drehen?",
     "status": "sent",
     "tiktok_url": "https://tiktok.com/@waswenn_de/video/7714391068413922593"
+  },
+  {
+    "id": "003-zaehne-nicht-putzen",
+    "slot": "2026-12-09T14:33:00+01:00",
+    "buffer_post_id": "6b1879a60ab8b19f2615769d",
+    "title": "Was wenn du 3 Tage deine Zähne nicht putzt?",
+    "status": "scheduled"
+  },
+  {
+    "id": "004-hai-hoert-auf-zu-schwimmen",
+    "slot": "2026-12-09T18:37:00+01:00",
+    "buffer_post_id": "6b1879a7696dd8524cf2d3b1",
+    "title": "Was wenn ein Hai aufhört zu schwimmen?",
+    "status": "scheduled"
   }
 ]
