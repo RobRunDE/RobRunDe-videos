@@ -6,4 +6,5 @@
 | 01.12.2026 | 14:33 ausgefallen (Produktionslauf ohne Ergebnis) | 002 Erde hört auf sich zu drehen |
 | 02.–08.12.2026 | ausgefallen (ELEVENLABS_API_KEY fehlte) | ausgefallen |
 | 09.12.2026 | 003 Zähne nicht putzen | 004 Hai hört auf zu schwimmen |
-| 10.12.2026 | 005 Nie wieder blinzeln | 006 Sonne geht 1 Minute aus |
+| 08.12.2026 | 23:52 Testlauf (sofort): 005 Nie wieder blinzeln | – |
+| 10.12.2026 | frei (nächster Lauf füllt) | 006 Sonne geht 1 Minute aus |
