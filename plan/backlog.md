@@ -16,7 +16,7 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 7 | du eine Woche kein Handy benutzt? | Handy (markenlos) | Studien zu Bildschirmzeit (Unis), DAK-Studie, APA | offen |
 | 8 | du nie wieder blinzeln würdest? | Auge | Augenärzte-Verband (BVA), AAO | produziert (005) |
 | 9 | du 24 Stunden nicht schläfst? | Bett/Uhr | DGSM, NIH, CDC Sleep | offen |
-| 10 | du dein Kissen nie wäschst? | Kissen + Milben | DAAB (Allergie), Unis zu Hausstaubmilben | offen |
+| 10 | du dein Kissen nie wäschst? | Kissen + Milben | DAAB (Allergie), Unis zu Hausstaubmilben | produziert (007) |
 | 11 | du deine Zahnbürste nie wechselst? | Zahnbürste | Bundeszahnärztekammer, ADA | offen |
 | 12 | du jeden Tag 3 Liter Wasser trinkst? | Wasserglas | DGE, NHS | offen |
 | 13 | du dein Handy nie sauber machst? | Handy-Bildschirm + Keime | Uni-Studien Keime auf Handys, Verbraucherzentrale | offen |
@@ -70,6 +70,8 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 53 | der Mond doppelt so nah wäre? | Mond + Gezeiten | NASA, ESA, Ozeanografie (NOAA) | offen |
 | 54 | du ein Jahr auf dem Mars lebst? | Mars | NASA, ESA, DLR | offen |
 | 55 | du nie wieder gähnen könntest? | Gähnender Mund | Unis (Gähn-Forschung), Scientific American | offen |
+| 56 | du jeden Tag einen Apfel isst? | Apfel | DGE, NHS | offen |
+| 57 | Spinnen plötzlich verschwinden? | Spinne | NABU, Arachnologie-Unis | offen |
 
 ## Verworfen (nicht produzieren)
 - Fasten/„eine Woche nichts essen“ (Diät/Hungern), Energydrinks-Challenges, Luft anhalten, Schlafentzug als Challenge-Aufruf.

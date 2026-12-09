@@ -683,3 +683,151 @@ def switch(c, x, y, s, on=1.0):
     rrect(c, -45, yy - 45, 90, 90, 16); fill_keep(c, SUN if on > .5 else "#9C96C2"); stroke(c, NAVY, 8)
     ctext(c, "AN" if on > .5 else "AUS", 0, yy, 34, NAVY, out=None, comic=True, drop=False)
     c.restore()
+
+
+# ---------- Bett / Kissen / Milben (ab Video 007) ----------
+PILLOW = "#F4F1FF"; PILLOW_D = "#D9D2F5"; MITE = "#E9B98A"; MITE_D = "#C98F5E"; POOP = "#7A5232"
+
+
+def _face(c, x, y, r, mood="froh", look=(0, 0)):
+    """Mini-Comicgesicht (Augen + Mund) für Objekte."""
+    lx, ly = look
+    for sx in (-1, 1):
+        ex = x + sx * r * .55
+        c.arc(ex, y, r * .32, 0, 2 * math.pi); fill_keep(c, WHITE); stroke(c, NAVY, max(3, r * .09))
+        pr = r * (.22 if mood == "schock" else .16)
+        c.arc(ex + lx * r * .1, y + ly * r * .1, pr, 0, 2 * math.pi); fill(c, NAVY)
+    my = y + r * .62
+    if mood == "froh":
+        c.arc(x, my - r * .1, r * .35, 0.15 * math.pi, 0.85 * math.pi); stroke(c, NAVY, max(3, r * .1))
+    elif mood == "schock":
+        c.save(); c.translate(x, my + r * .05); c.scale(1, 1.3); c.arc(0, 0, r * .18, 0, 2 * math.pi); c.restore(); fill_keep(c, "#8B1E3F"); stroke(c, NAVY, max(3, r * .08))
+    elif mood == "eklig":
+        c.move_to(x - r * .35, my + r * .05)
+        for k in range(1, 5): c.line_to(x - r * .35 + k * r * .175, my + (-1) ** k * r * .08)
+        stroke(c, NAVY, max(3, r * .09))
+    elif mood == "schlaf":
+        for sx in (-1, 1):
+            c.arc(x + sx * r * .55, y, r * .3, 0.1 * math.pi, 0.9 * math.pi)
+        stroke(c, NAVY, max(3, r * .09))
+    else:
+        c.move_to(x - r * .25, my); c.line_to(x + r * .25, my); stroke(c, NAVY, max(3, r * .09))
+
+
+def pillow(c, x, y, s, t=0.0, dirt=0.0, face="froh", look=(0, 0), squish=0.0, col=PILLOW):
+    """Kopfkissen mit Ecken-Zipfeln. dirt 0..1 gelblich-graue Flecken; face None = ohne Gesicht."""
+    c.save(); c.translate(x, y); c.scale(s * (1 + .04 * squish), s * (1 - .06 * squish)); _lj(c)
+    breath = 1 + .015 * math.sin(t * 2.2)
+    c.scale(breath, 1 / breath)
+
+    def path():
+        c.new_sub_path(); c.move_to(-260, -150)
+        c.curve_to(-120, -120, 120, -120, 260, -150)
+        c.curve_to(225, -50, 225, 50, 260, 150)
+        c.curve_to(120, 120, -120, 120, -260, 150)
+        c.curve_to(-225, 50, -225, -50, -260, -150); c.close_path()
+    c.save(); c.translate(14, 18); path(); fill(c, NAVY); c.restore()
+    path(); fill_keep(c, _mix(col, "#C9B77A", .55 * clamp(dirt))); stroke(c, NAVY, 12)
+    c.save(); path(); c.clip()
+    c.move_to(-200, -95); c.curve_to(-80, -80, 60, -80, 190, -95); stroke(c, hexc(WHITE, .7), 14)
+    if dirt > 0:
+        for k, (px, py, pr) in enumerate(((-120, 30, 48), (90, -20, 38), (30, 70, 30), (-40, -60, 26), (160, 60, 34), (-180, -20, 22))):
+            if dirt > k / 7:
+                c.save(); c.translate(px, py); c.scale(1.3, .8); c.arc(0, 0, pr, 0, 2 * math.pi); c.restore()
+                fill(c, hexc("#B59A55", .35 + .25 * clamp(dirt)))
+    c.restore()
+    if face:
+        _face(c, 0, -10, 58, face, look)
+    c.restore()
+
+
+def mite(c, x, y, s, t=0.0, ph=0.0, mood="grins", flip=False, col=MITE):
+    """Hausstaubmilbe im Comic-Stil: runder Körper, 8 Beinchen, kleiner Kopf vorne."""
+    c.save(); c.translate(x, y + math.sin(t * 5 + ph) * 4 * s); c.scale(-s if flip else s, s); _lj(c)
+    for side in (-1, 1):
+        for k in range(4):
+            a0 = -0.9 + k * .55
+            wig = math.sin(t * 9 + ph + k * 1.3) * .12
+            bx, by = 40 * math.cos(a0), 0
+            c.move_to(-10 + k * 22, side * 40)
+            c.curve_to(-20 + k * 26, side * 85, -40 + k * 34 + wig * 60, side * 95, -55 + k * 38 + wig * 80, side * 120)
+            stroke(c, NAVY, 11)
+    c.save(); c.translate(8, 0); c.scale(1.25, 1); c.arc(0, 0, 70, 0, 2 * math.pi); c.restore()
+    fill_keep(c, col); stroke(c, NAVY, 10)
+    for k, (px, py) in enumerate(((-20, -25), (30, 20), (-5, 30), (40, -30))):
+        c.move_to(px - 10, py); c.line_to(px + 10, py); stroke(c, hexc(MITE_D), 6)
+    c.arc(98, 0, 32, 0, 2 * math.pi); fill_keep(c, MITE_D); stroke(c, NAVY, 9)
+    c.move_to(122, -14); c.line_to(150, -22); c.move_to(122, 14); c.line_to(150, 22); stroke(c, NAVY, 7)
+    c.restore()
+    c.save(); c.translate(x, y + math.sin(t * 5 + ph) * 4 * s); c.scale(s, s)
+    _face(c, 10, -8, 34, {"grins": "froh"}.get(mood, mood), (1 if not flip else -1, 0))
+    c.restore()
+
+
+def skin_flakes(c, x, y, r, t, n=12, a=1.0, seed=0, fall=1.0):
+    """Hautschuppen: kleine helle Splitter, die langsam herabrieseln."""
+    if a <= .01: return
+    for k in range(n):
+        ph = seed + k * 1.77
+        px = x + r * math.sin(ph * 2.1) + math.sin(t * 1.5 + ph) * 12
+        py = y - r * .6 + ((t * 40 * fall + k * 53) % (r * 1.3))
+        c.save(); c.translate(px, py); c.rotate(ph + t * .8)
+        sz = 10 + (k % 4) * 4
+        c.move_to(-sz, -sz * .4); c.line_to(sz * .8, -sz * .6); c.line_to(sz, sz * .3); c.line_to(-sz * .6, sz * .5); c.close_path()
+        fill_keep(c, hexc("#FFE6D3", a)); stroke(c, hexc(NAVY, a), 3)
+        c.restore()
+
+
+def poop_pellets(c, x, y, r, t, n=9, a=1.0, seed=0):
+    """Winzige braune Kot-Kügelchen (Comic, nicht realistisch)."""
+    if a <= .01: return
+    for k in range(n):
+        ph = seed + k * 2.39
+        px = x + r * math.cos(ph) * (0.3 + 0.7 * ((k * 37) % 10) / 10)
+        py = y + r * .55 * math.sin(ph * 1.3) + math.sin(t * 2 + k) * 4
+        c.save(); c.translate(px, py); c.rotate(ph); c.scale(1.4, 1)
+        c.arc(0, 0, 9 + (k % 3) * 3, 0, 2 * math.pi); c.restore()
+        fill_keep(c, hexc(POOP, a)); stroke(c, hexc(NAVY, a), 3)
+
+
+def washing_machine(c, x, y, s, t=0.0, spin=0.0, temp="60°"):
+    """Waschmaschine mit drehender Trommel und Temperaturanzeige."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    panel(c, -200, -250, 400, 500, WHITE, r=40, ow=12, dy=16)
+    rrect(c, -200, -250, 400, 110, 40); fill_keep(c, "#E6ECF7"); stroke(c, NAVY, 10)
+    rrect(c, 40, -225, 130, 60, 16); fill_keep(c, NAVY); stroke(c, NAVY, 6)
+    ctext(c, temp, 105, -195, 44, SUN, out=None, comic=True, drop=False)
+    c.arc(-110, -195, 26, 0, 2 * math.pi); fill_keep(c, RED); stroke(c, NAVY, 7)
+    c.arc(0, 50, 150, 0, 2 * math.pi); fill_keep(c, "#B9C6DD"); stroke(c, NAVY, 12)
+    c.arc(0, 50, 118, 0, 2 * math.pi); fill_keep(c, "#7FC8FF"); stroke(c, NAVY, 9)
+    c.save(); c.arc(0, 50, 115, 0, 2 * math.pi); c.clip()
+    ang = spin * t * 8
+    for k in range(5):
+        a = ang + k * 2 * math.pi / 5
+        c.arc(60 * math.cos(a), 50 + 60 * math.sin(a), 30, 0, 2 * math.pi); fill(c, hexc(WHITE, .85))
+    c.move_to(-90, -20); c.curve_to(-50, -60, 20, -70, 60, -50); stroke(c, hexc(WHITE, .7), 12)
+    c.restore()
+    c.restore()
+
+
+def scale_weight(c, x, y, s, frac=0.0, label="", col=BLUE):
+    """Personen-/Küchenwaage mit Zeiger; frac 0..1 Ausschlag."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    panel(c, -220, -60, 440, 170, col, r=40, ow=12, dy=14)
+    c.arc(0, 10, 70, math.pi, 2 * math.pi); c.close_path(); fill_keep(c, WHITE); stroke(c, NAVY, 8)
+    a = math.pi + math.pi * clamp(frac)
+    c.move_to(0, 10); c.line_to(60 * math.cos(a), 10 + 60 * math.sin(a)); stroke(c, RED, 9)
+    c.arc(0, 10, 10, 0, 2 * math.pi); fill(c, NAVY)
+    if label: ctext(c, label, 0, 75, 40, WHITE, comic=True)
+    c.restore()
+
+
+def bed(c, x, y, s, t=0.0):
+    """Einfaches Bett (Seitenansicht) mit Decke; Kissen separat zeichnen."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    rrect(c, -380, -60, 60, 260, 20); fill_keep(c, "#B07A4A"); stroke(c, NAVY, 10)
+    rrect(c, 330, 20, 50, 180, 18); fill_keep(c, "#B07A4A"); stroke(c, NAVY, 10)
+    rrect(c, -340, 40, 690, 90, 26); fill_keep(c, WHITE); stroke(c, NAVY, 10)
+    c.new_sub_path(); c.move_to(-120, 40); c.curve_to(0, -10 + math.sin(t * 2) * 4, 200, -10, 360, 40)
+    c.line_to(360, 140); c.line_to(-120, 140); c.close_path(); fill_keep(c, BLUE); stroke(c, NAVY, 10)
+    c.restore()

@@ -1,0 +1,16 @@
+{
+  "id": "007-kissen-nie-waschen",
+  "title": "Was wenn du dein Kissen nie wäschst?",
+  "hook_col": "LILA",
+  "hook_bg": "BG_MINT",
+  "main_object": "Kissen + Hausstaubmilben",
+  "verdict": "UNANGENEHM",
+  "mood": "verspielt",
+  "caption": "Was wenn du dein Kissen nie wäschst? 🛏️🤢 Nicht die Milben sind das Problem – sondern ihr Kot. Bitte nicht ausprobieren! Wie oft wäschst du dein Kissen? #waswenn #wusstestdu #fakten #alltagswissen #lernenmittiktok #hausstaubmilben #schlafen",
+  "status": "rendered",
+  "slot": "2026-12-10T14:33:00+01:00",
+  "tts": "elevenlabs-connector",
+  "duration_s": 57.5,
+  "musik": "m02_verspielt",
+  "lufs": -14.2
+}
