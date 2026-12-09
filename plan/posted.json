@@ -43,5 +43,12 @@
     "buffer_post_id": "6b1883816176b6b86416129b",
     "title": "Was wenn die Sonne für eine Minute ausgeht?",
     "status": "scheduled"
+  },
+  {
+    "id": "007-kissen-nie-waschen",
+    "slot": "2026-12-10T14:33:00+01:00",
+    "buffer_post_id": "6b1915a13df816a45e4fcd21",
+    "title": "Was wenn du dein Kissen nie wäschst?",
+    "status": "scheduled"
   }
 ]
