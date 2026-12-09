@@ -7,10 +7,12 @@
   "verdict": "GEFÄHRLICH",
   "mood": "energisch",
   "caption": "Was wenn ein Hai aufhört zu schwimmen? 🦈 Manche Haie würden ersticken – andere machen einfach Pause am Meeresgrund. Welches Tier soll ich als Nächstes testen? #waswenn #wusstestdu #fakten #wissenschaft #funfacts #hai #meer",
-  "status": "scheduled",
+  "status": "sent",
   "slot": "2026-12-09T18:37:00+01:00",
   "tts": "elevenlabs-connector",
   "buffer_post_id": "6b1879a7696dd8524cf2d3b1",
   "duration_s": 51.5,
-  "musik": "m08_wissenschaft"
+  "musik": "m08_wissenschaft",
+  "tiktok_url": "https://tiktok.com/@waswenn_de/video/7717359771472497959",
+  "sent_at": "2026-12-09T18:38:49+01:00"
 }

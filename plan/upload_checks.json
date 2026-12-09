@@ -20,5 +20,16 @@
     "behebung": null,
     "details": "sent 14:34:43 (+1:43 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 54,233 s = Repo 54,233 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
     "tiktok_url": "https://tiktok.com/@waswenn_de/video/7717296841615756583"
+  },
+  {
+    "zeit": "2026-12-09T18:52:00+01:00",
+    "post_id": "6b1879a7696dd8524cf2d3b1",
+    "slot": "2026-12-09T18:37:00+01:00",
+    "video": "004-hai-hoert-auf-zu-schwimmen",
+    "ok": true,
+    "fehler": null,
+    "behebung": null,
+    "details": "sent 18:38:49 (+1:49 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 51,5 s = Repo 51,5 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
+    "tiktok_url": "https://tiktok.com/@waswenn_de/video/7717359771472497959"
   }
 ]
