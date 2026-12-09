@@ -9,5 +9,16 @@
     "behebung": null,
     "details": "sent 18:38:47 (+1:47 min), TikTok-Link vorhanden, 1 Video-Asset 50,1 s = Repo 50,1 s, H.264/yuv420p/AAC 1080x1920, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
     "tiktok_url": "https://tiktok.com/@waswenn_de/video/7714391068413922593"
+  },
+  {
+    "zeit": "2026-12-09T14:48:00+01:00",
+    "post_id": "6b1879a60ab8b19f2615769d",
+    "slot": "2026-12-09T14:33:00+01:00",
+    "video": "003-zaehne-nicht-putzen",
+    "ok": true,
+    "fehler": null,
+    "behebung": null,
+    "details": "sent 14:34:43 (+1:43 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 54,233 s = Repo 54,233 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
+    "tiktok_url": "https://tiktok.com/@waswenn_de/video/7717296841615756583"
   }
 ]

@@ -7,10 +7,12 @@
   "verdict": "UNANGENEHM",
   "mood": "verspielt",
   "caption": "Was wenn du 3 Tage deine Zähne nicht putzt? 🦷😬 Ab Tag 3 wird der Belag hart – und dann hilft keine Zahnbürste mehr. Wie lange putzt du wirklich? #waswenn #wusstestdu #fakten #alltagswissen #lernenmittiktok #zähneputzen #zahngesundheit",
-  "status": "scheduled",
+  "status": "sent",
   "slot": "2026-12-09T14:33:00+01:00",
   "tts": "elevenlabs-connector",
   "buffer_post_id": "6b1879a60ab8b19f2615769d",
   "duration_s": 54.2,
-  "musik": "m07_lofi"
+  "musik": "m07_lofi",
+  "tiktok_url": "https://tiktok.com/@waswenn_de/video/7717296841615756583",
+  "sent_at": "2026-12-09T14:34:43+01:00"
 }
