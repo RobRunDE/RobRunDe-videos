@@ -8,4 +8,5 @@
 | 09.12.2026 | 003 Zähne nicht putzen | 004 Hai hört auf zu schwimmen |
 | 08.12.2026 | 23:52 Testlauf (sofort): 005 Nie wieder blinzeln | – |
 | 10.12.2026 | 007 Kissen nie waschen | 006 Sonne geht 1 Minute aus |
-| 11.12.2026 | frei (Lauf 10.12. füllt) | frei (Lauf 10.12. füllt) |
+| 11.12.2026 | 008 Kaugummi verschlucken | 009 Mond verschwindet |
+| 12.12.2026 | frei (Lauf 11.12. füllt) | frei (Lauf 11.12. füllt) |

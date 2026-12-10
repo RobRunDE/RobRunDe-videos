@@ -9,7 +9,7 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 |---|---|---|---|---|
 | 1 | du 5 Tage deine Hände nicht wäschst? | Hand + Keime | RKI/BZgA (infektionsschutz.de), CDC Handwashing, WHO | produziert (001) |
 | 2 | du 3 Tage deine Zähne nicht putzt? | Zahn + Belag | Bundeszahnärztekammer, NHS, Zahnmedizin-Unis | produziert (003) |
-| 3 | du einen Kaugummi verschluckst? | Kaugummi im Magen | Mayo Clinic, NHS, Gastroenterologie-Fachquellen | offen |
+| 3 | du einen Kaugummi verschluckst? | Kaugummi im Magen | Mayo Clinic, NHS, Gastroenterologie-Fachquellen | produziert (008) |
 | 4 | du eine Woche jeden Tag um 5 Uhr aufstehst? | Wecker | DGSM (Schlafmedizin), NIH, Sleep Foundation | offen |
 | 5 | du 10.000 Schritte am Tag gehst? | Schuhe/Schrittzähler | WHO Bewegungsempfehlungen, Lancet-Metastudie (Schritte) | offen |
 | 6 | du einen Monat nur Wasser statt Softdrinks trinkst? | Glas/Flasche (markenlos) | DGE, WHO Zucker-Empfehlung | offen |
@@ -36,7 +36,7 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 |---|---|---|---|---|
 | 24 | die Erde aufhört, sich zu drehen? | Erdkugel | NASA, ESA, Physik-Unis | produziert (002) |
 | 25 | alle Insekten verschwinden? | Biene | NABU, UBA, Studien (Krefeld-Studie) | offen |
-| 26 | der Mond verschwindet? | Mond | NASA, ESA | offen |
+| 26 | der Mond verschwindet? | Mond | NASA, ESA | produziert (009) |
 | 27 | die Sonne 1 Minute ausgeht? | Sonne | NASA (8 Minuten Licht-Laufzeit), ESA | produziert (006) |
 | 28 | es einen Tag lang nicht regnet – weltweit? | Wolke | DWD, WMO | offen |
 | 29 | alle Menschen gleichzeitig springen? | Menschenmenge (anonym) | Physik-Unis, Scientific American | offen |
@@ -72,6 +72,11 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 55 | du nie wieder gähnen könntest? | Gähnender Mund | Unis (Gähn-Forschung), Scientific American | offen |
 | 56 | du jeden Tag einen Apfel isst? | Apfel | DGE, NHS | offen |
 | 57 | Spinnen plötzlich verschwinden? | Spinne | NABU, Arachnologie-Unis | offen |
+| 58 | du jeden Tag Kaffee trinkst (Koffein, ohne Energydrinks)? | Kaffeetasse | BfR, EFSA | offen |
+| 59 | du nie wieder Musik hörst? | Kopfhörer | Unis (Musikpsychologie), MPI Ästhetik | offen |
+| 60 | ein Blitz in dein Auto einschlägt? | Auto (markenlos) + Blitz | DWD, VDE/ABB-Blitzschutz | offen |
+| 61 | Wale verschwinden? | Wal | NOAA, WWF, Meeresbiologie-Unis | offen |
+| 62 | du dein Handy nie auflädst (Akku leer)? | Akku | Fraunhofer, Verbraucherzentrale | offen |
 
 ## Verworfen (nicht produzieren)
 - Fasten/„eine Woche nichts essen“ (Diät/Hungern), Energydrinks-Challenges, Luft anhalten, Schlafentzug als Challenge-Aufruf.

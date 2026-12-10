@@ -1,0 +1,17 @@
+{
+  "id": "009-mond-verschwindet",
+  "model": "eleven_v3",
+  "mood": "geheimnisvoll",
+  "segments": [
+    {"scene": "hook", "text": "[curious] Was passiert eigentlich, wenn der Mond plötzlich verschwindet? Einfach weg. Die erste Folge siehst du sofort."},
+    {"scene": "nacht", "text": "Die Nächte werden viel dunkler. Denn der Vollmond ist das hellste Licht am Nachthimmel."},
+    {"scene": "gezeiten", "text": "Dann das Meer. Der Mond macht den Großteil von Ebbe und Flut. Die Sonne zieht auch, aber nur etwa halb so stark. Ohne Mond wären die Gezeiten nur noch ein Drittel so hoch."},
+    {"scene": "tiere", "text": "Für Krebse, Muscheln und Seesterne am Strand ist das ein Problem. Sie sind auf die Gezeiten angewiesen. Und viele Korallen laichen im Takt des Mondes."},
+    {"scene": "loop", "text": "[whispers] Aber die größte Folge kommt ganz langsam."},
+    {"scene": "achse", "text": "Der Mond hält die Erdachse stabil. Ohne ihn könnte sie über Hunderttausende Jahre ins Schwanken geraten. Wie stark, darüber streiten Forscher noch."},
+    {"scene": "finsternis", "text": "Und Sonnenfinsternisse? Gibt's dann nie wieder."},
+    {"scene": "beruhigung", "text": "Keine Sorge: Der Mond verschwindet nicht. Er wandert nur knapp vier Zentimeter pro Jahr von uns weg."},
+    {"scene": "urteil", "text": "Urteil: Unangenehm. Vor allem für das Leben am Meer."},
+    {"scene": "cta", "text": "Speicher dir das für die nächste Vollmondnacht!"}
+  ]
+}

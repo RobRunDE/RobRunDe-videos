@@ -1,0 +1,17 @@
+{
+  "id": "008-kaugummi-verschlucken",
+  "title": "Was wenn du einen Kaugummi verschluckst?",
+  "hook_col": "RED",
+  "hook_bg": "BG_SUN",
+  "main_object": "Kaugummi-Streifen + Magen/Darm",
+  "verdict": "HARMLOS",
+  "mood": "energisch",
+  "caption": "Was wenn du einen Kaugummi verschluckst? 🍬 Nein, er bleibt nicht 7 Jahre im Magen – aber was dann passiert, überrascht. Bitte nicht ausprobieren! Hast du schon mal einen verschluckt? #waswenn #wusstestdu #fakten #alltagswissen #lernenmittiktok #kaugummi #mythos",
+  "status": "qc_ok",
+  "slot": "2026-12-11T14:33:00+01:00",
+  "tts": "elevenlabs-connector",
+  "duration_s": 51.4,
+  "musik": "m08_wissenschaft",
+  "lufs": -14.2,
+  "credits": 999
+}

@@ -831,3 +831,243 @@ def bed(c, x, y, s, t=0.0):
     c.new_sub_path(); c.move_to(-120, 40); c.curve_to(0, -10 + math.sin(t * 2) * 4, 200, -10, 360, 40)
     c.line_to(360, 140); c.line_to(-120, 140); c.close_path(); fill_keep(c, BLUE); stroke(c, NAVY, 10)
     c.restore()
+
+
+# ---------- Kaugummi & Verdauung (ab Video 008) ----------
+GUMSTICK = "#5FE3C8"; GUMSTICK_D = "#2FB79C"; WRAP = "#FFFFFF"; STOMACH = "#FF8FA0"; STOMACH_D = "#E0607A"
+GUT = "#FFB3A6"; GUT_D = "#E88370"; PITCH = "#4A3426"; PITCH_L = "#6E5140"
+
+
+def gum_stick(c, x, y, s, t=0.0, ang=0.0, face="froh", look=(0, 0), wrapped=0.0, chewed=0.0):
+    """Kaugummi-Streifen (Mint) mit Gesicht. wrapped 0..1 = halb im Papier; chewed 0..1 → wird zum
+    knautschigen Klumpen. KEIN rundes Kaugummi-Maskottchen (das gehört zu stimmtdas)."""
+    c.save(); c.translate(x, y + math.sin(t * 3 + x * .01) * 5 * s); c.rotate(ang); c.scale(s, s); _lj(c)
+    k = clamp(chewed)
+    w = 300 * (1 - .45 * k); h = 110 * (1 + .9 * k)
+    def path(dx=0, dy=0):
+        c.new_sub_path()
+        if k < .05:
+            rrect(c, -w / 2 + dx, -h / 2 + dy, w, h, 22)
+        else:
+            n = 10
+            for i in range(n + 1):
+                a = i * 2 * math.pi / n
+                rr = 1 + .12 * k * math.sin(i * 2.7 + 1.3) + .03 * math.sin(t * 4 + i)
+                px = dx + math.cos(a) * w / 2 * rr; py = dy + math.sin(a) * h / 2 * rr
+                if i == 0: c.move_to(px, py)
+                else: c.line_to(px, py)
+            c.close_path()
+    path(12, 14); fill(c, NAVY)
+    path(); fill_keep(c, GUMSTICK); stroke(c, NAVY, 10)
+    if k < .5:
+        for i in range(-2, 3):
+            c.move_to(i * w / 6, -h / 2 + 18); c.line_to(i * w / 6, h / 2 - 18); stroke(c, hexc(GUMSTICK_D, .6 * (1 - 2 * k)), 5)
+    if wrapped > 0:
+        ww = w * .55 * clamp(wrapped)
+        rrect(c, w / 2 - ww, -h / 2 - 12, ww + 16, h + 24, 10); fill_keep(c, WRAP); stroke(c, NAVY, 9)
+        c.move_to(w / 2 - ww + 20, -h / 2 + 4); c.line_to(w / 2 - ww + 20, h / 2 - 4); stroke(c, RED, 10)
+    if face:
+        _face(c, -w * .12, -6, 34, face, look)
+    c.restore()
+
+
+def stomach_organ(c, x, y, s, t=0.0, face=None, glow=0.0):
+    """Comic-Magen (Bohnenform) mit Speiseröhre oben links und Ausgang unten rechts."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    wob = math.sin(t * 2.4) * 4
+    def path(dx=0, dy=0):
+        c.new_sub_path(); c.move_to(-120 + dx, -260 + dy)
+        c.line_to(-60 + dx, -260 + dy)
+        c.curve_to(-40 + dx, -170 + dy, 40 + dx, -190 + dy, 140 + dx, -150 + dy)
+        c.curve_to(270 + dx + wob, -90 + dy, 260 + dx, 130 + dy, 120 + dx, 190 + dy)
+        c.curve_to(40 + dx, 220 + dy, 0 + dx, 200 + dy, -20 + dx, 240 + dy)
+        c.line_to(-80 + dx, 240 + dy)
+        c.curve_to(-60 + dx, 150 + dy, -230 + dx - wob, 160 + dy, -230 + dx, 20 + dy)
+        c.curve_to(-230 + dx, -100 + dy, -130 + dx, -130 + dy, -120 + dx, -260 + dy); c.close_path()
+    path(14, 16); fill(c, NAVY)
+    path(); fill_keep(c, STOMACH); stroke(c, NAVY, 12)
+    c.save(); path(); c.clip()
+    c.move_to(-170, -40); c.curve_to(-120, -110, 60, -130, 150, -80); stroke(c, hexc(WHITE, .5), 16)
+    for k in range(3):
+        c.move_to(-150 + k * 20, 40 + k * 45); c.curve_to(-60, 20 + k * 45, 60, 60 + k * 40, 160 - k * 30, 20 + k * 50)
+        stroke(c, hexc(STOMACH_D, .55), 7)
+    if glow > 0:
+        c.arc(0, 0, 260, 0, 2 * math.pi); fill(c, hexc(SUN, .25 * clamp(glow)))
+    c.restore()
+    if face: _face(c, 20, -40, 46, face)
+    c.restore()
+
+
+def intestine(c, x, y, s, t=0.0):
+    """Gewundener Comic-Darm (4 Schlaufen) als dicker Schlauch."""
+    c.save(); _lj(c)
+    def tube(dx, dy):
+        c.new_path(); c.move_to(x + (-260) * s + dx, y - 240 * s + dy)
+        for r in range(4):
+            yy = y + (-240 + r * 160) * s + dy
+            x0 = x + (-260 if r % 2 == 0 else 260) * s + dx; x1 = x + (260 if r % 2 == 0 else -260) * s + dx
+            c.line_to(x1, yy)
+            if r < 3:
+                side = 1 if r % 2 == 0 else -1
+                c.curve_to(x1 + side * 110 * s, yy, x1 + side * 110 * s, yy + 160 * s, x1, yy + 160 * s)
+    tube(10, 14); stroke(c, NAVY, 120 * s + 24)
+    tube(0, 0); stroke(c, NAVY, 120 * s + 24)
+    tube(0, 0); stroke(c, GUT, 120 * s)
+    tube(0, -18 * s); stroke(c, hexc(WHITE, .35), 22 * s)
+    c.restore()
+
+
+def intestine_point(x, y, s, u):
+    """Position entlang des Darms (u 0..1), passend zu intestine()."""
+    segs = []
+    for r in range(4):
+        yy = (-240 + r * 160)
+        a = (-260 if r % 2 == 0 else 260); b = -a
+        segs.append(("L", a, yy, b, yy))
+        if r < 3:
+            segs.append(("C", b, yy, (1 if r % 2 == 0 else -1)))
+    L = len(segs); k = min(L - 1, int(u * L)); f = u * L - k
+    sg = segs[k]
+    if sg[0] == "L":
+        px = sg[1] + (sg[3] - sg[1]) * f; py = sg[2]
+    else:
+        _, bx, yy, side = sg
+        ang = -math.pi / 2 + math.pi * f
+        px = bx + side * 80 * math.cos(ang); py = yy + 80 + 80 * math.sin(ang)
+    return x + px * s, y + py * s
+
+
+def birch_pitch(c, x, y, s, t=0.0, bite=True):
+    """Steinzeit-‚Kaugummi‘: dunkler Klumpen Birkenpech mit Zahnabdrücken."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    def path(dx=0, dy=0):
+        c.new_sub_path(); c.move_to(-130 + dx, 10 + dy)
+        c.curve_to(-140 + dx, -70 + dy, -40 + dx, -100 + dy, 30 + dx, -80 + dy)
+        c.curve_to(120 + dx, -70 + dy, 150 + dx, 10 + dy, 120 + dx, 60 + dy)
+        c.curve_to(80 + dx, 110 + dy, -100 + dx, 100 + dy, -130 + dx, 10 + dy); c.close_path()
+    path(12, 14); fill(c, NAVY)
+    path(); fill_keep(c, PITCH); stroke(c, NAVY, 10)
+    c.move_to(-80, -50); c.curve_to(-40, -70, 20, -70, 60, -55); stroke(c, hexc(PITCH_L), 10)
+    if bite:
+        for i in range(5):
+            c.arc(-70 + i * 35, 70, 12, math.pi, 2 * math.pi); stroke(c, hexc("#2A1C14"), 6)
+    c.restore()
+
+
+# ---------- Mond & Meer (ab Video 009) ----------
+CRAB = "#FF6A3D"; SHELL = "#B9A6FF"; STARFISH = "#FFB02E"; CORAL = "#FF7FA8"; WATER = "#3FA7F5"; WATER_D = "#2B79C9"
+
+
+def sea(c, y, t, amp=30.0, col=WATER, x0=0, x1=1080, bottom=1920):
+    """Meeresoberfläche (Wellen) ab Höhe y bis bottom."""
+    c.save(); _lj(c)
+    def path(dy=0):
+        c.new_path(); c.move_to(x0, bottom)
+        for i in range(0, 41):
+            xx = x0 + (x1 - x0) * i / 40
+            c.line_to(xx, y + dy + amp * .35 * math.sin(xx * .012 + t * 2.2))
+        c.line_to(x1, bottom); c.close_path()
+    path(); fill_keep(c, col); stroke(c, NAVY, 10)
+    c.new_path()
+    for i in range(0, 41):
+        xx = x0 + (x1 - x0) * i / 40
+        yy = y + 28 + amp * .35 * math.sin(xx * .012 + t * 2.2 + .8)
+        if i == 0: c.move_to(xx, yy)
+        else: c.line_to(xx, yy)
+    stroke(c, hexc(WHITE, .45), 8)
+    c.restore()
+
+
+def crab(c, x, y, s, t=0.0, mood="froh", ph=0.0):
+    c.save(); c.translate(x + math.sin(t * 3 + ph) * 10 * s, y); c.scale(s, s); _lj(c)
+    for sd in (-1, 1):
+        for k in range(3):
+            c.move_to(sd * 60, 20 + k * 16); c.line_to(sd * (110 + k * 8), 50 + k * 22 + math.sin(t * 9 + k + ph) * 6); stroke(c, NAVY, 12)
+            c.move_to(sd * 60, 20 + k * 16); c.line_to(sd * (110 + k * 8), 50 + k * 22 + math.sin(t * 9 + k + ph) * 6); stroke(c, CRAB, 6)
+        ang = math.sin(t * 4 + ph + sd) * .25
+        c.save(); c.translate(sd * 80, -40); c.rotate(sd * (.5 + ang))
+        c.move_to(0, 0); c.line_to(sd * 40, -40); stroke(c, NAVY, 14)
+        c.arc(sd * 55, -60, 34, 0, 2 * math.pi); fill_keep(c, CRAB); stroke(c, NAVY, 9)
+        c.move_to(sd * 55, -60); c.line_to(sd * 92, -78); stroke(c, NAVY, 8)
+        c.restore()
+    c.save(); c.scale(1.35, 1); c.arc(0, 20, 72, 0, 2 * math.pi); c.restore(); fill_keep(c, CRAB); stroke(c, NAVY, 10)
+    for sd in (-1, 1):
+        c.move_to(sd * 22, -30); c.line_to(sd * 30, -70); stroke(c, NAVY, 8)
+    _face(c, 0, 0, 30, mood); c.restore()
+
+
+def shell(c, x, y, s, t=0.0, ang=0.0, col=SHELL):
+    c.save(); c.translate(x, y); c.rotate(ang + math.sin(t * 2) * .05); c.scale(s, s); _lj(c)
+    def path(dx=0, dy=0):
+        c.new_sub_path(); c.move_to(-20 + dx, 70 + dy); c.line_to(-90 + dx, 0 + dy)
+        c.curve_to(-90 + dx, -70 + dy, 90 + dx, -70 + dy, 90 + dx, 0 + dy); c.line_to(20 + dx, 70 + dy); c.close_path()
+    path(10, 12); fill(c, NAVY); path(); fill_keep(c, col); stroke(c, NAVY, 9)
+    for k in range(-2, 3):
+        c.move_to(0, 66); c.line_to(k * 34, -48 + abs(k) * 8); stroke(c, NAVY, 5)
+    rrect(c, -30, 60, 60, 26, 10); fill_keep(c, col); stroke(c, NAVY, 8)
+    c.restore()
+
+
+def starfish(c, x, y, s, t=0.0, mood="froh", col=STARFISH):
+    c.save(); c.translate(x, y); c.rotate(math.sin(t * 1.5) * .12); c.scale(s, s); _lj(c)
+    def path(dx=0, dy=0):
+        c.new_sub_path()
+        for i in range(10):
+            a = -math.pi / 2 + i * math.pi / 5; r = 110 if i % 2 == 0 else 48
+            px, py = dx + r * math.cos(a), dy + r * math.sin(a)
+            if i == 0: c.move_to(px, py)
+            else: c.line_to(px, py)
+        c.close_path()
+    path(10, 12); fill(c, NAVY); path(); fill_keep(c, col); stroke(c, NAVY, 10)
+    for i in range(5):
+        a = -math.pi / 2 + i * 2 * math.pi / 5
+        for k in (1, 2):
+            c.arc(math.cos(a) * 30 * k + 6, math.sin(a) * 30 * k, 5, 0, 2 * math.pi); fill(c, hexc(WHITE, .7))
+    _face(c, 0, -6, 24, mood); c.restore()
+
+
+def coral(c, x, y, s, t=0.0, col=CORAL, spawn=0.0):
+    """Verzweigte Koralle; spawn 0..1 lässt kleine Laich-Kügelchen aufsteigen."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    br = [((0, 0), (0, -160)), ((0, -80), (-70, -170)), ((0, -110), (80, -200)), ((-70, -170), (-110, -230)),
+          ((-70, -170), (-40, -250)), ((80, -200), (120, -260)), ((0, -160), (10, -260))]
+    for w, col_ in ((44, NAVY), (28, col)):
+        for (a, b) in br:
+            sw = math.sin(t * 1.6 + b[0] * .02) * 6
+            c.move_to(*a); c.line_to(b[0] + sw, b[1]); stroke(c, col_, w)
+    if spawn > 0:
+        for k in range(14):
+            ph = k * 1.37
+            py = -260 - ((t * 60 + k * 37) % 420) * clamp(spawn)
+            px = math.sin(ph * 3) * 120 + math.sin(t * 2 + ph) * 12
+            c.arc(px, py, 9 + k % 3 * 2, 0, 2 * math.pi); fill_keep(c, hexc("#FFE5F0", .9 * clamp(spawn))); stroke(c, hexc(NAVY, clamp(spawn)), 3)
+    c.restore()
+
+
+def tilted_globe(c, x, y, r, tilt_deg=23.4, t=0.0, rot=0.0, face=None):
+    """Erdkugel mit sichtbarer Achse, um tilt_deg geneigt."""
+    c.save(); c.translate(x, y); c.rotate(math.radians(tilt_deg))
+    c.move_to(0, -r * 1.45); c.line_to(0, r * 1.45); stroke(c, NAVY, 16)
+    c.move_to(0, -r * 1.45); c.line_to(0, r * 1.45); stroke(c, RED, 7)
+    globe(c, 0, 0, r, rot=rot, face=face, t=t)
+    c.restore()
+
+
+def eclipse(c, x, y, r, frac, t=0.0):
+    """Sonnenfinsternis: Mond-Scheibe schiebt sich (frac 0..1) vor die Sonne."""
+    sun(c, x, y, r, t)
+    mx = x + r * 2.4 * (1 - clamp(frac))
+    c.save(); c.arc(mx + 8, y + 10, r * 1.02, 0, 2 * math.pi); fill(c, NAVY); c.restore()
+    c.arc(mx, y, r * 1.02, 0, 2 * math.pi); fill_keep(c, "#2A2260"); stroke(c, NAVY, 8)
+
+
+def moon_char(c, x, y, r, t=0.0, mood="froh", look=(0, 0)):
+    """Mond als Figur: helle Scheibe, Krater nur am Rand, großes Gesicht in der Mitte."""
+    c.save(); c.translate(x, y); _lj(c)
+    c.arc(r * .08, r * .1, r, 0, 2 * math.pi); fill(c, NAVY)
+    c.arc(0, 0, r, 0, 2 * math.pi); fill_keep(c, "#F1EEFB"); stroke(c, NAVY, max(6, r * .07))
+    for cx, cy, cr in ((-.62, -.45, .16), (.6, .5, .13), (.55, -.6, .09)):
+        c.arc(cx * r, cy * r, cr * r, 0, 2 * math.pi); fill_keep(c, "#D3CCEB"); stroke(c, NAVY, max(3, r * .03))
+    c.arc(-r * .3, -r * .3, r * .55, math.pi * 1.05, math.pi * 1.45); stroke(c, (1, 1, 1, .8), r * .07)
+    c.restore()
+    _face(c, x, y - r * .05, r * .45, mood, look)
