@@ -50,5 +50,19 @@
     "buffer_post_id": "6b1915a13df816a45e4fcd21",
     "title": "Was wenn du dein Kissen nie wäschst?",
     "status": "scheduled"
+  },
+  {
+    "id": "008-kaugummi-verschlucken",
+    "slot": "2026-12-11T14:33:00+01:00",
+    "buffer_post_id": "6b1a6987ededef7c06ed5ef8",
+    "title": "Was wenn du einen Kaugummi verschluckst?",
+    "status": "scheduled"
+  },
+  {
+    "id": "009-mond-verschwindet",
+    "slot": "2026-12-11T18:37:00+01:00",
+    "buffer_post_id": "6b1a6987f8bdb4a1b1c44f4b",
+    "title": "Was wenn der Mond verschwindet?",
+    "status": "scheduled"
   }
 ]
