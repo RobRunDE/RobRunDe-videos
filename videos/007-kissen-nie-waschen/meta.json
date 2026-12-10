@@ -7,11 +7,12 @@
   "verdict": "UNANGENEHM",
   "mood": "verspielt",
   "caption": "Was wenn du dein Kissen nie wäschst? 🛏️🤢 Nicht die Milben sind das Problem – sondern ihr Kot. Bitte nicht ausprobieren! Wie oft wäschst du dein Kissen? #waswenn #wusstestdu #fakten #alltagswissen #lernenmittiktok #hausstaubmilben #schlafen",
-  "status": "scheduled",
+  "status": "sent",
   "slot": "2026-12-10T14:33:00+01:00",
   "tts": "elevenlabs-connector",
   "duration_s": 57.5,
   "musik": "m02_verspielt",
   "lufs": -14.2,
-  "buffer_post_id": "6b1915a13df816a45e4fcd21"
+  "buffer_post_id": "6b1915a13df816a45e4fcd21",
+  "tiktok_url": "https://tiktok.com/@waswenn_de/video/7717667916879039783"
 }
