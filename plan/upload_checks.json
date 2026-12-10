@@ -42,5 +42,16 @@
     "behebung": null,
     "details": "sent 14:34:44 (+1:44 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 57,5 s = Repo 57,5 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
     "tiktok_url": "https://tiktok.com/@waswenn_de/video/7717667916879039783"
+  },
+  {
+    "zeit": "2026-12-10T18:53:00+01:00",
+    "post_id": "6b1883816176b6b86416129b",
+    "slot": "2026-12-10T18:37:00+01:00",
+    "video": "006-sonne-geht-aus",
+    "ok": true,
+    "fehler": null,
+    "behebung": null,
+    "details": "sent 18:38:46 (+1:46 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 56,4 s = Repo 56,4 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
+    "tiktok_url": "https://tiktok.com/@waswenn_de/video/7717730816515640615"
   }
 ]
