@@ -1,0 +1,18 @@
+{
+  "id": "010-ameisen-auf-der-waage",
+  "model": "eleven_v3",
+  "mood": "verspielt",
+  "musik": "m02_verspielt",
+  "segments": [
+    {"scene": "hook", "text": "[curious] Was passiert eigentlich, wenn man alle Ameisen der Welt auf eine riesige Waage stellt? Erst mal: Wie viele sind das überhaupt?"},
+    {"scene": "zahl", "text": "Forscher haben fast fünfhundert Studien ausgewertet. Ergebnis: rund zwanzig Billiarden Ameisen. Eine Zwei mit sechzehn Nullen!"},
+    {"scene": "mensch1", "text": "Auf jeden Menschen kommen damit etwa zweieinhalb Millionen Ameisen."},
+    {"scene": "loop", "text": "Und jetzt ab auf die Waage. Halt dich fest."},
+    {"scene": "waage", "text": "Zusammen bringen sie rund zwölf Millionen Tonnen Kohlenstoff auf die Waage. Mehr als alle wilden Vögel und alle wilden Säugetiere der Welt zusammen."},
+    {"scene": "vergleich", "text": "Gegen uns Menschen verlieren sie trotzdem. Ameisen schaffen nur etwa ein Fünftel unserer Masse."},
+    {"scene": "arbeit", "text": "Dafür schuften sie. Sie verbreiten Samen, räumen Aas weg und wühlen den Boden um. Ohne sie sähe die Natur ganz anders aus."},
+    {"scene": "mehr", "text": "Und das Krasse: Die Zahl ist wohl noch zu niedrig. In Baumkronen und im Boden wurde kaum gezählt."},
+    {"scene": "urteil", "text": "Urteil: Harmlos. Für die Natur sogar ein riesiges Glück."},
+    {"scene": "cta", "text": "Folg mir für mehr Was-wenn!"}
+  ]
+}

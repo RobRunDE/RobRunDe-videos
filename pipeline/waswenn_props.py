@@ -1071,3 +1071,177 @@ def moon_char(c, x, y, r, t=0.0, mood="froh", look=(0, 0)):
     c.arc(-r * .3, -r * .3, r * .55, math.pi * 1.05, math.pi * 1.45); stroke(c, (1, 1, 1, .8), r * .07)
     c.restore()
     _face(c, x, y - r * .05, r * .45, mood, look)
+
+
+# ---------- Ameisen & Waage (ab Video 010) ----------
+ANT = "#B8432E"; ANT_D = "#7E2A1C"; PAN = "#E9EEF7"; BEAM = "#8A93A8"
+
+
+def ant(c, x, y, s, t=0.0, ph=0.0, mood="froh", flip=False, col=ANT, carry=None):
+    """Comic-Ameise (Seitenansicht), läuft mit wackelnden Beinen. carry: Farbe eines getragenen Krümels."""
+    c.save(); c.translate(x, y); c.scale(-s if flip else s, s); _lj(c)
+    step = t * 14 + ph
+    for k, lx in enumerate((-34, 0, 34)):
+        sw = math.sin(step + k * 2.1) * 14
+        c.move_to(lx * .6, 12); c.line_to(lx + sw, 42); c.line_to(lx + sw * 1.2 + (8 if k else -8), 70); stroke(c, NAVY, 7)
+    bob = math.sin(step * 2) * 2
+    c.save(); c.translate(-62, 4 + bob); c.scale(1.25, 1); c.arc(0, 0, 30, 0, 2 * math.pi); c.restore(); fill_keep(c, col); stroke(c, NAVY, 7)
+    c.save(); c.translate(-8, 4 + bob); c.scale(1.1, .9); c.arc(0, 0, 20, 0, 2 * math.pi); c.restore(); fill_keep(c, col); stroke(c, NAVY, 7)
+    c.arc(42, -6 + bob, 28, 0, 2 * math.pi); fill_keep(c, col); stroke(c, NAVY, 7)
+    for sx in (1, -1):  # Fühler
+        c.move_to(52 + sx * 4, -30 + bob); c.curve_to(62, -64, 80 + sx * 8, -70, 92 + sx * 6, -58 + math.sin(t * 5 + sx) * 6); stroke(c, NAVY, 6)
+    c.arc(50, -12 + bob, 9, 0, 2 * math.pi); fill_keep(c, WHITE); stroke(c, NAVY, 4)
+    c.arc(52 + (2 if mood != "schock" else 0), -11 + bob, 4.5 if mood != "schock" else 3, 0, 2 * math.pi); fill(c, NAVY)
+    if mood == "froh":
+        c.arc(56, 2 + bob, 10, 0.15 * math.pi, 0.8 * math.pi); stroke(c, NAVY, 4)
+    elif mood == "schock":
+        c.arc(58, 6 + bob, 5, 0, 2 * math.pi); fill(c, NAVY)
+    if carry:
+        c.save(); c.translate(30, -48 + bob); c.rotate(.3); rrect(c, -22, -16, 44, 32, 10); fill_keep(c, carry); stroke(c, NAVY, 6); c.restore()
+    c.restore()
+
+
+def ant_trail(c, x0, x1, y, t, n=8, s=0.4, speed=60, mood="froh", carry_every=3):
+    """Ameisenstraße von x0 nach x1 (läuft endlos)."""
+    span = x1 - x0; gap = span / n
+    for k in range(n):
+        x = x0 + ((k * gap + t * speed) % span)
+        ant(c, x, y + math.sin(k * 1.7) * 6, s, t, ph=k, mood=mood, flip=span < 0,
+            carry=(GRN if k % 2 else SUN) if carry_every and k % carry_every == 0 else None)
+
+
+def balance(c, x, y, s, tilt=0.0, t=0.0, col=SUN):
+    """Große Balkenwaage. tilt -1..1 (positiv = rechte Schale tiefer). Gibt Mittelpunkte der Schalen zurück."""
+    a = math.radians(14 * clamp(tilt, -1, 1)); L = 300
+    lx, ly = -L * math.cos(a), -L * math.sin(a); rx, ry = L * math.cos(a), L * math.sin(a)
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    # Sockel + Säule
+    rrect(c, -150, 420, 300, 60, 20); fill_keep(c, col); stroke(c, NAVY, 10)
+    rrect(c, -24, -10, 48, 440, 14); fill_keep(c, col); stroke(c, NAVY, 10)
+    # Balken
+    c.move_to(lx, ly); c.line_to(rx, ry); stroke(c, NAVY, 30); c.move_to(lx, ly); c.line_to(rx, ry); stroke(c, BEAM, 16)
+    c.arc(0, 0, 30, 0, 2 * math.pi); fill_keep(c, RED); stroke(c, NAVY, 8)
+    pans = []
+    for (px, py) in ((lx, ly), (rx, ry)):
+        c.move_to(px, py); c.line_to(px - 110, py + 190); c.move_to(px, py); c.line_to(px + 110, py + 190); stroke(c, NAVY, 7)
+        c.new_path(); c.move_to(px - 150, py + 190); c.curve_to(px - 120, py + 260, px + 120, py + 260, px + 150, py + 190); c.close_path()
+        fill_keep(c, PAN); stroke(c, NAVY, 10)
+        pans.append((x + px * s, y + (py + 190) * s))
+    c.restore()
+    return pans
+
+
+def bird_icon(c, x, y, s, t=0.0, col="#4FC3F7"):
+    """Kleiner Comic-Vogel (wild)."""
+    c.save(); c.translate(x, y + math.sin(t * 5 + x) * 3); c.scale(s, s); _lj(c)
+    c.save(); c.scale(1.2, 1); c.arc(0, 0, 30, 0, 2 * math.pi); c.restore(); fill_keep(c, col); stroke(c, NAVY, 6)
+    c.arc(30, -18, 18, 0, 2 * math.pi); fill_keep(c, col); stroke(c, NAVY, 6)
+    c.move_to(46, -20); c.line_to(64, -14); c.line_to(46, -10); c.close_path(); fill_keep(c, SUN); stroke(c, NAVY, 4)
+    c.arc(34, -22, 4, 0, 2 * math.pi); fill(c, NAVY)
+    c.move_to(-10, -6); c.curve_to(-20, -40 + math.sin(t * 9) * 10, 10, -30, 6, -4); fill_keep(c, hexc(WHITE, .7)); stroke(c, NAVY, 5)
+    c.restore()
+
+
+def deer_icon(c, x, y, s, t=0.0, col="#C9864E"):
+    """Einfaches Wildtier (Reh-artig), Seitenansicht."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    for lx in (-40, -20, 25, 45):
+        c.move_to(lx, 10); c.line_to(lx + math.sin(t * 3 + lx) * 3, 70); stroke(c, NAVY, 8)
+    c.save(); c.scale(1.6, 1); c.arc(0, 0, 38, 0, 2 * math.pi); c.restore(); fill_keep(c, col); stroke(c, NAVY, 7)
+    c.move_to(48, -12); c.line_to(70, -60); stroke(c, NAVY, 22); c.move_to(48, -12); c.line_to(70, -60); stroke(c, col, 12)
+    c.save(); c.translate(82, -70); c.scale(1.3, 1); c.arc(0, 0, 22, 0, 2 * math.pi); c.restore(); fill_keep(c, col); stroke(c, NAVY, 7)
+    c.move_to(72, -88); c.line_to(66, -112); stroke(c, NAVY, 7)
+    c.arc(88, -74, 4, 0, 2 * math.pi); fill(c, NAVY)
+    c.restore()
+
+
+def person_icon(c, x, y, s, col=BLUE):
+    """Neutrales Personen-Piktogramm (keine echte Person)."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    c.arc(0, -70, 30, 0, 2 * math.pi); fill_keep(c, SKIN); stroke(c, NAVY, 7)
+    rrect(c, -38, -36, 76, 90, 26); fill_keep(c, col); stroke(c, NAVY, 7)
+    for sx in (-1, 1):
+        rrect(c, sx * 18 - 12, 46, 24, 50, 10); fill_keep(c, NAVY); stroke(c, NAVY, 4)
+    c.restore()
+
+
+def seed(c, x, y, s, ang=0.0):
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); _lj(c)
+    c.save(); c.scale(1, 1.4); c.arc(0, 0, 16, 0, 2 * math.pi); c.restore(); fill_keep(c, "#C98F3E"); stroke(c, NAVY, 5)
+    c.move_to(0, -18); c.curve_to(14, -40, 30, -36, 34, -30); stroke(c, GRN, 6)
+    c.restore()
+
+
+def soil_layer(c, y, t=0.0, x0=0, x1=1080, bottom=1330, tunnels=True):
+    """Erdreich mit Ameisengängen."""
+    c.new_path(); c.move_to(x0, y)
+    for k in range(9): c.line_to(x0 + (x1 - x0) * k / 8, y + math.sin(k * 1.9) * 10)
+    c.line_to(x1, bottom); c.line_to(x0, bottom); c.close_path(); fill_keep(c, "#8B5A3C"); stroke(c, NAVY, 10)
+    c.new_path(); c.move_to(x0, y); c.line_to(x1, y); stroke(c, GRN, 16)
+    if tunnels:
+        c.move_to(300, y + 10); c.curve_to(260, y + 120, 420, y + 160, 380, y + 260); c.curve_to(350, y + 320, 600, y + 300, 700, y + 220)
+        stroke(c, "#5A3A26", 38)
+        for (cx, cy) in ((380, y + 260), (700, y + 220)):
+            c.save(); c.translate(cx, cy); c.scale(1.6, 1); c.arc(0, 0, 40, 0, 2 * math.pi); c.restore(); fill(c, "#5A3A26")
+
+
+# ---------- Weltall ohne Anzug (ab Video 011) ----------
+VISOR = "#9FD8FF"
+
+
+def space_helmet(c, x, y, r, t=0.0, empty=True, crack=0.0, col=WHITE):
+    """Leerer Raumhelm mit Visier (schwebt)."""
+    c.save(); c.translate(x, y + math.sin(t * 1.8) * 8); c.rotate(math.sin(t * .9) * .08); _lj(c)
+    rrect(c, -r * .8, r * .72, r * 1.6, r * .35, r * .14); fill_keep(c, "#C7CFDC"); stroke(c, NAVY, 10)
+    c.arc(0, 0, r, 0, 2 * math.pi); fill_keep(c, col); stroke(c, NAVY, 12)
+    c.save(); c.translate(0, r * .05); c.scale(1, .78); c.arc(0, 0, r * .74, 0, 2 * math.pi); c.restore()
+    fill_keep(c, VISOR if empty else "#2A3B66"); stroke(c, NAVY, 9)
+    c.move_to(-r * .45, -r * .3); c.curve_to(-r * .35, -r * .5, -r * .1, -r * .55, r * .05, -r * .52); stroke(c, hexc(WHITE, .9), r * .08)
+    if crack > 0:
+        c.move_to(r * .2, -r * .1)
+        for k, (dx, dy) in enumerate(((.15, .1), (.05, .18), (.18, .12), (.08, .2))):
+            if k / 4 < crack: c.rel_line_to(r * dx, r * dy)
+        stroke(c, NAVY, 6)
+    c.restore()
+
+
+def planet_rim(c, t=0.0, y=1250, col="#3FA7F5"):
+    """Großer Erdrand unten (Blick aus dem Orbit)."""
+    c.save(); c.arc(W_ / 2, y + 1600, 1700, 0, 2 * math.pi); fill_keep(c, col); stroke(c, NAVY, 12)
+    c.arc(W_ / 2, y + 1600, 1700, 0, 2 * math.pi); c.clip()
+    for k in range(5):
+        cx = (k * 260 + t * 20) % 1400 - 160
+        c.save(); c.translate(cx, y + 60 + (k % 2) * 50); c.scale(1.8, .6); c.arc(0, 0, 70, 0, 2 * math.pi); c.restore(); fill(c, "#5CCB6B")
+    c.restore()
+    c.arc(W_ / 2, y + 1600, 1712, math.pi * 1.2, math.pi * 1.8); stroke(c, hexc("#BFE6FF", .6), 14)
+
+
+W_ = 1080
+
+
+def lungs(c, x, y, s, t=0.0, inflate=0.0, burst_=0.0):
+    """Comic-Lungen; inflate 0..1 aufgebläht, burst_ 0..1 Riss-Blitz."""
+    c.save(); c.translate(x, y); sc = 1 + .25 * inflate + .02 * math.sin(t * 3); c.scale(s * sc, s * sc); _lj(c)
+    c.move_to(0, -150); c.line_to(0, -60); stroke(c, NAVY, 26); c.move_to(0, -150); c.line_to(0, -60); stroke(c, "#FFC2CF", 14)
+    for sx in (-1, 1):
+        c.new_path(); c.move_to(sx * 15, -70)
+        c.curve_to(sx * 150, -120, sx * 170, 60, sx * 120, 130); c.curve_to(sx * 80, 150, sx * 30, 120, sx * 20, 40); c.close_path()
+        fill_keep(c, "#FF8FA8"); stroke(c, NAVY, 10)
+    if burst_ > 0:
+        c.save(); c.scale(burst_, burst_); burst(c, 110, -20, 80, 10, .55, t); fill_keep(c, SUN); stroke(c, NAVY, 7); c.restore()
+    c.restore()
+
+
+def tongue_bubbles(c, x, y, s, t=0.0, amt=1.0):
+    """Zunge (im offenen Mund) mit aufsteigenden Bläschen."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    c.save(); c.scale(1.5, 1); c.arc(0, 0, 110, 0, 2 * math.pi); c.restore(); fill_keep(c, "#5A1A2E"); stroke(c, NAVY, 12)
+    c.new_path(); c.move_to(-120, 40); c.curve_to(-100, -40, 100, -40, 120, 40); c.curve_to(80, 100, -80, 100, -120, 40); c.close_path()
+    fill_keep(c, "#FF7A93"); stroke(c, NAVY, 9)
+    c.move_to(0, -5); c.line_to(0, 50); stroke(c, hexc("#C94A66", .8), 6)
+    for k in range(int(14 * amt)):
+        ph = (t * .9 + k * .137) % 1.0
+        bx = -90 + (k * 53) % 180 + math.sin(t * 4 + k) * 6; by = 20 - ph * 170
+        r = 6 + (k % 4) * 4
+        c.arc(bx, by, r * (0.6 + ph * .6), 0, 2 * math.pi); fill_keep(c, hexc(WHITE, .85 * (1 - ph * .5))); stroke(c, NAVY, 3)
+    c.restore()

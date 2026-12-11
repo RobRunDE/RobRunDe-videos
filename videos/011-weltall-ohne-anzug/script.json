@@ -1,0 +1,18 @@
+{
+  "id": "011-weltall-ohne-anzug",
+  "model": "eleven_v3",
+  "mood": "ernst",
+  "musik": "m03_geheimnisvoll",
+  "segments": [
+    {"scene": "hook", "text": "[curious] Was passiert eigentlich, wenn du im Weltall ohne Raumanzug wärst? Explodierst du? Gefrierst du sofort? Beides nein. Die Wahrheit ist schräger."},
+    {"scene": "ausatmen", "text": "Sekunde null: sofort ausatmen! Wer die Luft anhält, dem kann die Lunge reißen."},
+    {"scene": "spucke", "text": "Dann fängt die Spucke auf deiner Zunge an zu blubbern. Ohne Luftdruck siedet Wasser."},
+    {"scene": "schwellen", "text": "Dein Körper schwillt an. Aber deine Haut hält dich zusammen. Platzen? Nein."},
+    {"scene": "loop", "text": "[whispers] Doch das größte Problem spürst du kaum."},
+    {"scene": "sauerstoff", "text": "Der Sauerstoff entweicht aus deinem Blut. Nach zehn bis fünfzehn Sekunden wirst du bewusstlos."},
+    {"scene": "kaelte", "text": "Und die Kälte? Kommt langsam, denn im Vakuum verlierst du Wärme nur langsam. Dafür verbrennt dir die Sonne die Haut."},
+    {"scene": "rettung", "text": "In Tierversuchen der Sechziger überlebten Hunde bis zu neunzig Sekunden. Nach etwa zwei Minuten wird es tödlich."},
+    {"scene": "urteil", "text": "Urteil: Gefährlich. Bitte nicht ausprobieren!"},
+    {"scene": "cta", "text": "Teil das mit jemandem, der glaubt, dass man im All explodiert!"}
+  ]
+}

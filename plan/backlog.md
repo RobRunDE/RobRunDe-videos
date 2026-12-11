@@ -45,9 +45,9 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 32 | es keine Bäume mehr gibt? | Baum | UBA, FAO, Thünen-Institut | offen |
 | 33 | alle Vulkane gleichzeitig ausbrechen? | Vulkan | USGS, GFZ Potsdam | offen |
 | 34 | die Meere verdunsten? | Welle | NOAA, Ozeanografie-Institute (GEOMAR) | offen |
-| 35 | du im Weltall ohne Anzug wärst? | Astronauten-Helm | NASA, ESA | offen |
+| 35 | du im Weltall ohne Anzug wärst? | Astronauten-Helm | NASA, ESA | produziert (011) |
 | 36 | ein Tag auf der Erde 48 Stunden hätte? | Uhr | Chronobiologie, NASA | offen |
-| 37 | alle Ameisen der Welt auf einer Waage stehen? | Ameise | PNAS-Studie 2022, Unis | offen |
+| 37 | alle Ameisen der Welt auf einer Waage stehen? | Ameise | PNAS-Studie 2022, Unis | produziert (010) |
 | 38 | die Antarktis komplett schmilzt? | Eisberg | IPCC, AWI | offen |
 | 39 | es nie wieder Nacht wird? | Mond/Sonne | Chronobiologie, Ökologie-Quellen (Lichtverschmutzung) | offen |
 
@@ -77,6 +77,8 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 60 | ein Blitz in dein Auto einschlägt? | Auto (markenlos) + Blitz | DWD, VDE/ABB-Blitzschutz | offen |
 | 61 | Wale verschwinden? | Wal | NOAA, WWF, Meeresbiologie-Unis | offen |
 | 62 | du dein Handy nie auflädst (Akku leer)? | Akku | Fraunhofer, Verbraucherzentrale | offen |
+| 63 | alle Termiten der Welt verschwinden? | Termitenhügel | Smithsonian, Zoologie-Unis | offen |
+| 64 | du auf dem Jupiter landen willst? | Jupiter | NASA, ESA | offen |
 
 ## Verworfen (nicht produzieren)
 - Fasten/„eine Woche nichts essen“ (Diät/Hungern), Energydrinks-Challenges, Luft anhalten, Schlafentzug als Challenge-Aufruf.

@@ -1,0 +1,17 @@
+{
+  "id": "011-weltall-ohne-anzug",
+  "title": "Was wenn du im Weltall ohne Raumanzug wärst?",
+  "hook_col": "BLUE",
+  "hook_bg": "BG_NAVY",
+  "main_object": "Raumhelm + Lunge/Stoppuhr",
+  "verdict": "GEFÄHRLICH",
+  "mood": "ernst",
+  "caption": "Was wenn du im Weltall ohne Raumanzug wärst? 🚀 Nein, du explodierst nicht – das echte Problem merkst du kaum. Bitte nicht ausprobieren! Was hättest du gedacht? #waswenn #wusstestdu #wissenschaft #fakten #lernenmittiktok #weltall #astronaut",
+  "status": "rendered",
+  "slot": "2026-12-12T18:37:00+01:00",
+  "tts": "elevenlabs-connector",
+  "duration_s": 49.4,
+  "musik": "m03_geheimnisvoll",
+  "lufs": -14.3,
+  "credits": 438
+}
