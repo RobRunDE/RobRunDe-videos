@@ -7,12 +7,14 @@
   "verdict": "HARMLOS",
   "mood": "energisch",
   "caption": "Was wenn du einen Kaugummi verschluckst? 🍬 Nein, er bleibt nicht 7 Jahre im Magen – aber was dann passiert, überrascht. Bitte nicht ausprobieren! Hast du schon mal einen verschluckt? #waswenn #wusstestdu #fakten #alltagswissen #lernenmittiktok #kaugummi #mythos",
-  "status": "scheduled",
+  "status": "sent",
   "slot": "2026-12-11T14:33:00+01:00",
   "tts": "elevenlabs-connector",
   "duration_s": 51.4,
   "musik": "m08_wissenschaft",
   "lufs": -14.2,
   "credits": 999,
-  "buffer_post_id": "6b1a6987ededef7c06ed5ef8"
+  "buffer_post_id": "6b1a6987ededef7c06ed5ef8",
+  "tiktok_url": "https://tiktok.com/@waswenn_de/video/7718038998446394657",
+  "sent_at": "2026-12-11T14:34:43+01:00"
 }

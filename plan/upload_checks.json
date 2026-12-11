@@ -53,5 +53,16 @@
     "behebung": null,
     "details": "sent 18:38:46 (+1:46 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 56,4 s = Repo 56,4 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
     "tiktok_url": "https://tiktok.com/@waswenn_de/video/7717730816515640615"
+  },
+  {
+    "zeit": "2026-12-11T14:49:00+01:00",
+    "post_id": "6b1a6987ededef7c06ed5ef8",
+    "slot": "2026-12-11T14:33:00+01:00",
+    "video": "008-kaugummi-verschlucken",
+    "ok": true,
+    "fehler": null,
+    "behebung": null,
+    "details": "sent 14:34:43 (+1:43 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 51,4 s = Repo 51,4 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
+    "tiktok_url": "https://tiktok.com/@waswenn_de/video/7718038998446394657"
   }
 ]
