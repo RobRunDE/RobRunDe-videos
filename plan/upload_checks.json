@@ -64,5 +64,16 @@
     "behebung": null,
     "details": "sent 14:34:43 (+1:43 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 51,4 s = Repo 51,4 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
     "tiktok_url": "https://tiktok.com/@waswenn_de/video/7718038998446394657"
+  },
+  {
+    "zeit": "2026-12-11T18:53:00+01:00",
+    "post_id": "6b1a6987f8bdb4a1b1c44f4b",
+    "slot": "2026-12-11T18:37:00+01:00",
+    "video": "009-mond-verschwindet",
+    "ok": true,
+    "fehler": null,
+    "behebung": null,
+    "details": "sent 18:38:45 (+1:45 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 57,3 s = Repo 57,3 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
+    "tiktok_url": "https://tiktok.com/@waswenn_de/video/7718101874007756065"
   }
 ]

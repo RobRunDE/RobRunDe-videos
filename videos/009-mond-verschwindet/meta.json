@@ -7,12 +7,13 @@
   "verdict": "UNANGENEHM",
   "mood": "geheimnisvoll",
   "caption": "Was wenn der Mond plötzlich verschwindet? 🌕🌊 Dunklere Nächte, kleinere Gezeiten – und die größte Folge kommt ganz langsam. Was würdest du am meisten vermissen? #waswenn #wusstestdu #wissenschaft #fakten #funfacts #mond #weltall",
-  "status": "scheduled",
+  "status": "sent",
   "slot": "2026-12-11T18:37:00+01:00",
   "tts": "elevenlabs-connector",
   "duration_s": 57.3,
   "musik": "m06_spannung",
   "lufs": -14.4,
   "credits": 981,
-  "buffer_post_id": "6b1a6987f8bdb4a1b1c44f4b"
+  "buffer_post_id": "6b1a6987f8bdb4a1b1c44f4b",
+  "tiktok_url": "https://tiktok.com/@waswenn_de/video/7718101874007756065"
 }
