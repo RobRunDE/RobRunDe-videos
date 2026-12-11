@@ -64,5 +64,19 @@
     "buffer_post_id": "6b1a6987f8bdb4a1b1c44f4b",
     "title": "Was wenn der Mond verschwindet?",
     "status": "scheduled"
+  },
+  {
+    "id": "010-ameisen-auf-der-waage",
+    "slot": "2026-12-12T14:33:00+01:00",
+    "buffer_post_id": "6b1bb917052cc8c73fdd1ea7",
+    "title": "Was wenn alle Ameisen der Welt auf eine Waage kommen?",
+    "status": "scheduled"
+  },
+  {
+    "id": "011-weltall-ohne-anzug",
+    "slot": "2026-12-12T18:37:00+01:00",
+    "buffer_post_id": "6b1bb917e7ce130975e48ffc",
+    "title": "Was wenn du im Weltall ohne Raumanzug wärst?",
+    "status": "scheduled"
   }
 ]
