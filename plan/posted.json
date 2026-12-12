@@ -78,5 +78,19 @@
     "buffer_post_id": "6b1bb917e7ce130975e48ffc",
     "title": "Was wenn du im Weltall ohne Raumanzug wärst?",
     "status": "scheduled"
+  },
+  {
+    "id": "012-blitz-im-auto",
+    "slot": "2026-12-13T14:33:00+01:00",
+    "buffer_post_id": "6b1d0b96f30f22d706b687e7",
+    "title": "Was wenn ein Blitz in dein Auto einschlägt?",
+    "status": "scheduled"
+  },
+  {
+    "id": "013-stromausfall-eine-woche",
+    "slot": "2026-12-13T18:37:00+01:00",
+    "buffer_post_id": "6b1d0b97bc9ba00e32571f34",
+    "title": "Was wenn eine Woche lang der Strom ausfällt?",
+    "status": "scheduled"
   }
 ]

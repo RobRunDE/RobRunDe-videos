@@ -7,11 +7,12 @@
   "verdict": "HARMLOS",
   "mood": "energisch",
   "caption": "Was wenn ein Blitz in dein Auto einschlägt? ⚡🚗 Die Gummireifen retten dich nicht – sondern etwas ganz anderes. Hättest du's gewusst? #waswenn #wusstestdu #fakten #wissenschaft #alltagswissen #gewitter #blitz",
-  "status": "rendered",
+  "status": "scheduled",
   "slot": "2026-12-13T14:33:00+01:00",
   "tts": "elevenlabs-connector",
   "duration_s": 54.8,
   "musik": "m01_energisch",
   "lufs": -14.3,
-  "credits": 481
+  "credits": 481,
+  "buffer_post_id": "6b1d0b96f30f22d706b687e7"
 }
