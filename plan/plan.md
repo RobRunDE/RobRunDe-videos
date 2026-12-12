@@ -10,4 +10,5 @@
 | 10.12.2026 | 007 Kissen nie waschen | 006 Sonne geht 1 Minute aus |
 | 11.12.2026 | 008 Kaugummi verschlucken | 009 Mond verschwindet |
 | 12.12.2026 | 010 Ameisen auf der Waage | 011 Weltall ohne Anzug |
-| 13.12.2026 | frei (Lauf 12.12. füllt) | frei (Lauf 12.12. füllt) |
+| 13.12.2026 | 012 Blitz im Auto | 013 Stromausfall eine Woche |
+| 14.12.2026 | frei (Lauf 13.12. füllt) | frei (Lauf 13.12. füllt) |

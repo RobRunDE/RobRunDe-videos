@@ -61,7 +61,7 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 44 | ein Hai aufhört zu schwimmen? | Hai | Meeresbiologie (GEOMAR), NOAA | produziert (004) |
 | 45 | du einen Monat kein Geld ausgibst? | Sparschwein | Verbraucherzentrale, Studien zu Konsum | offen |
 | 46 | du jeden Tag 1 Stunde Lesen statt Scrollen machst? | Buch | Stiftung Lesen, Uni-Studien | offen |
-| 47 | Strom für eine Woche ausfällt? | Glühbirne | BBK (Bevölkerungsschutz), TAB-Bericht Bundestag | offen |
+| 47 | Strom für eine Woche ausfällt? | Glühbirne | BBK (Bevölkerungsschutz), TAB-Bericht Bundestag | produziert (013) |
 | 48 | du in ein schwarzes Loch fällst? | Schwarzes Loch | NASA, ESA, MPI | offen |
 | 49 | ein Oktopus seine Arme verliert? | Oktopus | Meeresbiologie-Unis, Smithsonian Ocean | offen |
 | 50 | Faultiere schnell wären? | Faultier | Zoologie (Unis), Smithsonian Zoo | offen |
@@ -74,11 +74,13 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 57 | Spinnen plötzlich verschwinden? | Spinne | NABU, Arachnologie-Unis | offen |
 | 58 | du jeden Tag Kaffee trinkst (Koffein, ohne Energydrinks)? | Kaffeetasse | BfR, EFSA | offen |
 | 59 | du nie wieder Musik hörst? | Kopfhörer | Unis (Musikpsychologie), MPI Ästhetik | offen |
-| 60 | ein Blitz in dein Auto einschlägt? | Auto (markenlos) + Blitz | DWD, VDE/ABB-Blitzschutz | offen |
+| 60 | ein Blitz in dein Auto einschlägt? | Auto (markenlos) + Blitz | DWD, VDE/ABB-Blitzschutz | produziert (012) |
 | 61 | Wale verschwinden? | Wal | NOAA, WWF, Meeresbiologie-Unis | offen |
 | 62 | du dein Handy nie auflädst (Akku leer)? | Akku | Fraunhofer, Verbraucherzentrale | offen |
 | 63 | alle Termiten der Welt verschwinden? | Termitenhügel | Smithsonian, Zoologie-Unis | offen |
 | 64 | du auf dem Jupiter landen willst? | Jupiter | NASA, ESA | offen |
+| 65 | ein Blitz ins Flugzeug einschlägt? | Flugzeug (markenlos) | FAA, DLR, VDE | offen |
+| 66 | das GPS weltweit ausfällt? | Satellit + Karte | ESA (Galileo), NASA, BSI | offen |
 
 ## Verworfen (nicht produzieren)
 - Fasten/„eine Woche nichts essen“ (Diät/Hungern), Energydrinks-Challenges, Luft anhalten, Schlafentzug als Challenge-Aufruf.

@@ -1,0 +1,18 @@
+{
+  "id": "012-blitz-im-auto",
+  "model": "eleven_v3",
+  "mood": "energisch",
+  "musik": "m01_energisch",
+  "segments": [
+    {"scene": "hook", "text": "[excited] Was passiert eigentlich, wenn ein Blitz in dein Auto einschlägt? Während du drinsitzt? Rund dreißigtausend Grad, ein Riesenknall … und du?"},
+    {"scene": "mythos", "text": "Die meisten denken: Die Gummireifen retten mich. Falsch! Gummi schützt dich überhaupt nicht."},
+    {"scene": "kaefig", "text": "Was dich rettet, ist das Blech. Eine Karosserie aus Metall wirkt wie ein Käfig, ein faradayscher Käfig."},
+    {"scene": "strom", "text": "Der Blitz fließt außen über die Metallhaut ab, an dir vorbei, in den Boden."},
+    {"scene": "loop", "text": "[whispers] Aber ganz ohne Folgen bleibt das nicht."},
+    {"scene": "schaden", "text": "Reifen können durch die Hitze kaputtgehen, die Elektronik kann ausfallen. Manchmal springt das Auto danach nicht mehr an."},
+    {"scene": "schreck", "text": "Das größte Risiko ist der Schreck. Der grelle Blitz kann dich blenden. Darum bei heftigem Gewitter anhalten, Fenster zu, im Auto bleiben, kein Metall anfassen."},
+    {"scene": "cabrio", "text": "Aber Achtung: Ein Cabrio mit Stoffdach ohne Metallbügel oder ein Motorrad schützen dich nicht."},
+    {"scene": "urteil", "text": "Urteil: Im Blechauto harmlos. Zumindest für dich."},
+    {"scene": "cta", "text": "Was soll ich als Nächstes testen? Schreib's in die Kommentare!"}
+  ]
+}

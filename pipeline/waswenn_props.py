@@ -1245,3 +1245,288 @@ def tongue_bubbles(c, x, y, s, t=0.0, amt=1.0):
         r = 6 + (k % 4) * 4
         c.arc(bx, by, r * (0.6 + ph * .6), 0, 2 * math.pi); fill_keep(c, hexc(WHITE, .85 * (1 - ph * .5))); stroke(c, NAVY, 3)
     c.restore()
+
+
+# ---------- Auto / Blitz (ab Video 012) ----------
+CAR = "#FF8A1F"; GLASS = "#BFE6FF"; TIRE = "#2B2550"; METAL = "#C9D3E6"
+
+
+def bolt_path(c, x0, y0, x1, y1, seed=1, n=7, jag=60):
+    """Zickzack-Pfad eines Blitzes von (x0,y0) nach (x1,y1)."""
+    import random
+    rnd = random.Random(seed)
+    c.move_to(x0, y0)
+    for k in range(1, n):
+        f = k / n
+        c.line_to(x0 + (x1 - x0) * f + rnd.uniform(-jag, jag), y0 + (y1 - y0) * f)
+    c.line_to(x1, y1)
+
+
+def lightning(c, x0, y0, x1, y1, a=1.0, seed=1, w=1.0, col=SUN):
+    """Comic-Blitzstrahl (Navy-Kontur, gelb, weißer Kern); a 0..1 Deckkraft."""
+    if a <= 0.01: return
+    _lj(c)
+    bolt_path(c, x0, y0, x1, y1, seed); stroke(c, hexc(NAVY, a), 34 * w)
+    bolt_path(c, x0, y0, x1, y1, seed); stroke(c, hexc(col, a), 20 * w)
+    bolt_path(c, x0, y0, x1, y1, seed); stroke(c, hexc(WHITE, a), 7 * w)
+
+
+def bolt_icon(c, x, y, s, ang=0.0, col=SUN):
+    """Einzelnes Blitz-Symbol (Zickzack-Fläche)."""
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); _lj(c)
+    pts = [(-20, -110), (50, -110), (15, -20), (60, -20), (-35, 120), (-5, 15), (-50, 15)]
+    c.move_to(*pts[0])
+    for p in pts[1:]: c.line_to(*p)
+    c.close_path(); fill_keep(c, col); stroke(c, NAVY, 10)
+    c.restore()
+
+
+def tire(c, x, y, r, t=0.0, spin=0.0, dmg=0.0):
+    """Reifen mit Felge; dmg 0..1 Brandfleck/Riss."""
+    c.save(); c.translate(x, y); c.rotate(spin * t * 4); _lj(c)
+    c.arc(0, 0, r, 0, 2 * math.pi); fill_keep(c, TIRE); stroke(c, NAVY, max(6, r * .1))
+    c.arc(0, 0, r * .55, 0, 2 * math.pi); fill_keep(c, METAL); stroke(c, NAVY, max(5, r * .08))
+    for k in range(5):
+        a = k * 2 * math.pi / 5
+        c.move_to(0, 0); c.line_to(r * .45 * math.cos(a), r * .45 * math.sin(a)); stroke(c, NAVY, max(4, r * .07))
+    c.arc(0, 0, r * .12, 0, 2 * math.pi); fill(c, NAVY)
+    if dmg > 0:
+        c.save(); c.scale(dmg, dmg); c.move_to(r * .55, -r * .5)
+        for (dx, dy) in ((.1, .2), (-.12, .15), (.14, .18), (-.1, .2)): c.rel_line_to(r * dx, r * dy)
+        stroke(c, ORA, max(4, r * .08)); c.restore()
+    c.restore()
+
+
+def car(c, x, y, s, t=0.0, col=CAR, cabrio=False, face="froh", look=(0, 0), glow=0.0, drive=0.0, bounce=True):
+    """Markenloses Comic-Auto (Seitenansicht). cabrio=True: Stoffdach ohne Metallbügel.
+    glow 0..1 = Blitzstrom läuft als gelbe Linie über die Außenhaut."""
+    by = math.sin(t * 6) * 4 if bounce else 0
+    c.save(); c.translate(x, y + by); c.scale(s, s); _lj(c)
+    # Karosserie
+    c.new_path(); c.move_to(-330, 40); c.line_to(-330, -40); c.curve_to(-320, -80, -280, -90, -220, -95)
+    c.line_to(-150, -100); c.line_to(-90, -190); c.line_to(120, -190); c.line_to(200, -100)
+    c.line_to(290, -90); c.curve_to(330, -80, 340, -40, 340, 0); c.line_to(340, 40); c.close_path()
+    fill_keep(c, col); stroke(c, NAVY, 12)
+    # Dach/Fenster
+    if cabrio:
+        c.new_path(); c.move_to(-120, -100); c.curve_to(-100, -200, 140, -205, 190, -100); c.close_path()
+        fill_keep(c, "#9C96C2"); stroke(c, NAVY, 10)
+        for k in range(3):
+            c.move_to(-60 + k * 80, -110); c.line_to(-50 + k * 80, -175); stroke(c, hexc(NAVY, .35), 6)
+    else:
+        c.new_path(); c.move_to(-130, -105); c.line_to(-80, -172); c.line_to(5, -172); c.line_to(5, -105); c.close_path()
+        fill_keep(c, GLASS); stroke(c, NAVY, 9)
+        c.new_path(); c.move_to(25, -105); c.line_to(25, -172); c.line_to(110, -172); c.line_to(170, -105); c.close_path()
+        fill_keep(c, GLASS); stroke(c, NAVY, 9)
+        c.move_to(-95, -150); c.line_to(-70, -165); stroke(c, hexc(WHITE, .9), 8)
+    # Tür, Griff, Licht
+    c.move_to(15, -100); c.line_to(15, 30); stroke(c, hexc(NAVY, .5), 6)
+    rrect(c, 40, -60, 50, 14, 7); fill(c, NAVY)
+    c.arc(325, -40, 16, 0, 2 * math.pi); fill_keep(c, SUN); stroke(c, NAVY, 6)
+    rrect(c, -338, -45, 22, 30, 6); fill_keep(c, RED); stroke(c, NAVY, 6)
+    if face:
+        _face(c, 250, -40, 34, face, look)
+    if glow > 0:
+        c.new_path(); c.move_to(-330, 40); c.line_to(-330, -40); c.curve_to(-320, -80, -280, -90, -220, -95)
+        c.line_to(-150, -100); c.line_to(-90, -190); c.line_to(120, -190); c.line_to(200, -100)
+        c.line_to(290, -90); c.curve_to(330, -80, 340, -40, 340, 0); c.line_to(340, 40)
+        c.set_dash([40, 30], -t * 300); stroke(c, hexc(SUN, glow), 14); c.set_dash([])
+    c.restore()
+    tire(c, x - 190 * s, y + by + 45 * s, 70 * s, t, spin=drive)
+    tire(c, x + 200 * s, y + by + 45 * s, 70 * s, t, spin=drive)
+
+
+def storm_cloud(c, x, y, s, t=0.0, col="#5B5F8A"):
+    """Dunkle Gewitterwolke."""
+    c.save(); c.translate(x + math.sin(t * .7) * 10, y); c.scale(s, s); _lj(c)
+    blobs = [(-140, 20, 80), (-60, -30, 100), (50, -45, 110), (150, 5, 85), (0, 30, 95)]
+    for (bx, by_, r) in blobs:
+        c.new_sub_path(); c.arc(bx, by_, r, 0, 2 * math.pi)
+    fill_keep(c, col); stroke(c, NAVY, 12)
+    for (bx, by_, r) in blobs:
+        c.new_sub_path(); c.arc(bx, by_, r - 6, 0, 2 * math.pi)
+    fill(c, col)
+    c.move_to(-120, -40); c.curve_to(-90, -80, -30, -95, 10, -85); stroke(c, hexc(WHITE, .25), 12)
+    c.restore()
+
+
+def rain(c, t, x0=0, x1=1080, y0=0, y1=1330, n=40, a=.6, seed=5):
+    import random
+    rnd = random.Random(seed)
+    for k in range(n):
+        x = rnd.uniform(x0, x1); sp = rnd.uniform(900, 1300); ph = rnd.random()
+        y = y0 + ((t * sp / (y1 - y0) + ph) % 1.0) * (y1 - y0)
+        c.move_to(x, y); c.line_to(x - 12, y + 40); stroke(c, hexc("#BFE6FF", a), 6)
+
+
+def motorbike(c, x, y, s, t=0.0, col=RED):
+    """Einfaches Comic-Motorrad (Seitenansicht)."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    c.new_path(); c.move_to(-150, 0); c.line_to(-60, -70); c.line_to(80, -70); c.line_to(140, 0); c.close_path()
+    fill_keep(c, col); stroke(c, NAVY, 10)
+    rrect(c, -110, -105, 120, 40, 18); fill_keep(c, NAVY); stroke(c, NAVY, 6)
+    c.move_to(90, -70); c.line_to(120, -140); c.line_to(160, -140); stroke(c, NAVY, 12)
+    c.restore()
+    tire(c, x - 150 * s, y + 20 * s, 60 * s, t); tire(c, x + 160 * s, y + 20 * s, 60 * s, t)
+
+
+def road(c, y, t=0.0, speed=0.0):
+    """Straße mit Mittelstreifen am unteren Bildrand (bis y+120)."""
+    c.rectangle(0, y, 1080, 120); fill(c, "#3B3566")
+    c.move_to(0, y); c.line_to(1080, y); stroke(c, NAVY, 10)
+    off = (t * speed * 400) % 200
+    for k in range(-1, 7):
+        rrect(c, k * 200 - off, y + 52, 110, 16, 8); fill(c, SUN)
+
+
+# ---------- Stromausfall (ab Video 013) ----------
+def bulb(c, x, y, s, t=0.0, on=1.0, face=None, look=(0, 0)):
+    """Glühbirne; on 0..1 leuchtet (Strahlen + gelb)."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    if on > 0.05:
+        for k in range(10):
+            a = k * 2 * math.pi / 10 + t * .4
+            r0, r1 = 150, 150 + 50 * on
+            c.move_to(r0 * math.cos(a), -30 + r0 * math.sin(a)); c.line_to(r1 * math.cos(a), -30 + r1 * math.sin(a))
+            stroke(c, hexc(SUN, on), 14)
+    glass = _mix("#9C96C2", SUN, on)
+    c.new_path(); c.arc(0, -40, 110, math.radians(140), math.radians(40))
+    c.curve_to(70, 30, 50, 60, 50, 90); c.line_to(-50, 90); c.curve_to(-50, 60, -70, 30, -84, 31); c.close_path()
+    fill_keep(c, glass); stroke(c, NAVY, 11)
+    c.move_to(-30, 60); c.line_to(-15, 0); c.line_to(0, 40); c.line_to(15, 0); c.line_to(30, 60); stroke(c, hexc(NAVY, .6), 6)
+    for k in range(3):
+        rrect(c, -55, 95 + k * 30, 110, 26, 10); fill_keep(c, METAL); stroke(c, NAVY, 7)
+    c.move_to(-60, -80); c.curve_to(-50, -110, -20, -125, 10, -125); stroke(c, hexc(WHITE, .8), 12)
+    if face: _face(c, 0, -40, 40, face, look)
+    c.restore()
+
+
+def fridge(c, x, y, s, t=0.0, open_=0.0, drip=0.0, face=None):
+    """Kühlschrank; drip 0..1 Tauwasser-Tropfen/Pfütze."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    panel(c, -150, -300, 300, 600, WHITE, r=36, ow=12, dy=14)
+    c.move_to(-150, -90); c.line_to(150, -90); stroke(c, NAVY, 10)
+    rrect(c, 105, -250, 18, 110, 9); fill(c, NAVY); rrect(c, 105, -40, 18, 160, 9); fill(c, NAVY)
+    if face: _face(c, -10, 60, 55, face)
+    if drip > 0:
+        for k in range(3):
+            ph = (t * .8 + k / 3) % 1
+            c.arc(-90 + k * 60, 300 + ph * 40 * drip, 10 + 4 * drip, 0, 2 * math.pi); fill_keep(c, hexc("#7FC8FF", 1 - ph)); stroke(c, hexc(NAVY, 1 - ph), 4)
+        c.save(); c.translate(0, 345); c.scale(1, .18); c.arc(0, 0, 210 * drip, 0, 2 * math.pi); c.restore(); fill_keep(c, hexc("#7FC8FF", .8)); stroke(c, NAVY, 6)
+    c.restore()
+
+
+def faucet(c, x, y, s, t=0.0, flow=1.0):
+    """Wasserhahn; flow 0..1 Wasserstrahl, 0 = nur ein letzter Tropfen."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    rrect(c, -200, -60, 70, 120, 14); fill_keep(c, METAL); stroke(c, NAVY, 10)
+    c.new_path(); c.move_to(-130, -30); c.line_to(60, -30); c.curve_to(110, -30, 120, 0, 120, 40); c.line_to(80, 40)
+    c.curve_to(80, 15, 70, 10, 55, 10); c.line_to(-130, 10); c.close_path(); fill_keep(c, METAL); stroke(c, NAVY, 10)
+    rrect(c, -40, -80, 40, 50, 8); fill_keep(c, METAL); stroke(c, NAVY, 8)
+    rrect(c, -90, -100, 140, 30, 14); fill_keep(c, RED); stroke(c, NAVY, 8)
+    if flow > 0.02:
+        rrect(c, 85, 40, 30 * flow, 360, 12); fill_keep(c, hexc("#7FC8FF", .9)); stroke(c, NAVY, 6)
+    else:
+        ph = (t * .7) % 1
+        c.arc(100, 60 + ph * 300, 14, 0, 2 * math.pi); fill_keep(c, "#7FC8FF"); stroke(c, NAVY, 5)
+    c.restore()
+
+
+def cell_tower(c, x, y, s, t=0.0, signal=1.0, overload=0.0):
+    """Funkmast mit Signal-Bögen; overload 0..1 rote Warnblitze."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    c.move_to(-90, 200); c.line_to(0, -180); c.line_to(90, 200); stroke(c, NAVY, 14)
+    for k in range(4):
+        yy = 150 - k * 85; w = 70 - k * 15
+        c.move_to(-w, yy); c.line_to(w, yy - 60); stroke(c, NAVY, 8)
+    rrect(c, -30, -220, 60, 60, 12); fill_keep(c, RED if overload > .5 else SUN); stroke(c, NAVY, 8)
+    for k in range(3):
+        rr = 70 + k * 45
+        a = signal * (0.6 + .4 * math.sin(t * 5 - k))
+        if a <= 0.05: continue
+        for sx in (-1, 1):
+            c.new_path(); c.arc(0, -190, rr, (-0.25 + (0 if sx > 0 else 1)) * math.pi - .5, (-0.25 + (0 if sx > 0 else 1)) * math.pi + .5)
+            stroke(c, hexc(WHITE, a), 12)
+    c.restore()
+
+
+def atm(c, x, y, s, t=0.0, empty=True):
+    """Geldautomat (markenlos) mit leerem Ausgabeschacht."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    panel(c, -170, -260, 340, 520, "#7FA7D9", r=30, ow=12, dy=14)
+    rrect(c, -120, -210, 240, 160, 16); fill_keep(c, NAVY if empty else "#6FB0FF"); stroke(c, NAVY, 8)
+    ctext(c, "€", 0, -130, 90, "#5B5F8A" if empty else WHITE, out=None, comic=True, drop=False)
+    for i in range(3):
+        for j in range(3):
+            rrect(c, -100 + j * 60, -20 + i * 50, 44, 36, 8); fill_keep(c, WHITE); stroke(c, NAVY, 5)
+    rrect(c, -110, 170, 220, 30, 12); fill_keep(c, NAVY); stroke(c, NAVY, 6)
+    c.restore()
+
+
+def fuel_pump(c, x, y, s, t=0.0, col=GRN, off=1.0):
+    """Zapfsäule mit Schlauch; off 1 = Anzeige dunkel."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    panel(c, -130, -260, 260, 520, col, r=26, ow=12, dy=14)
+    rrect(c, -90, -210, 180, 110, 12); fill_keep(c, NAVY if off > .5 else "#BFE6FF"); stroke(c, NAVY, 8)
+    ctext(c, "– – –" if off > .5 else "0,00", 0, -155, 54, "#5B5F8A" if off > .5 else NAVY, out=None, comic=True, drop=False)
+    c.move_to(130, -40); c.curve_to(230, -40, 230, 200, 160, 230); stroke(c, NAVY, 22); c.move_to(130, -40); c.curve_to(230, -40, 230, 200, 160, 230); stroke(c, "#3B3566", 12)
+    rrect(c, 120, -90, 50, 110, 12); fill_keep(c, "#3B3566"); stroke(c, NAVY, 8)
+    c.restore()
+
+
+def radio(c, x, y, s, t=0.0, on=1.0):
+    """Batterie-/Kurbelradio mit Antenne und Schallwellen."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    c.move_to(90, -90); c.line_to(170, -230); stroke(c, NAVY, 10)
+    panel(c, -170, -100, 340, 200, ORA, r=30, ow=12, dy=12)
+    c.arc(-75, 5, 60, 0, 2 * math.pi); fill_keep(c, NAVY); stroke(c, NAVY, 6)
+    for k in range(3):
+        c.arc(-75, 5, 15 + k * 15, 0, 2 * math.pi); stroke(c, hexc(WHITE, .35), 4)
+    rrect(c, 20, -60, 120, 50, 10); fill_keep(c, "#BFE6FF"); stroke(c, NAVY, 7)
+    c.arc(80, 50, 26, 0, 2 * math.pi); fill_keep(c, SUN); stroke(c, NAVY, 7)
+    c.move_to(170, 30); c.line_to(220, 30); c.line_to(220, 80); stroke(c, NAVY, 10)    # Kurbel
+    if on > 0:
+        for k in range(3):
+            a = (math.sin(t * 6 - k) + 1) / 2 * on
+            c.new_path(); c.arc(-75, 5, 90 + k * 35, math.pi * .75, math.pi * 1.25); stroke(c, hexc(WHITE, a), 10)
+    c.restore()
+
+
+def flashlight(c, x, y, s, t=0.0, on=1.0, ang=0.0):
+    """Taschenlampe mit Lichtkegel."""
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); _lj(c)
+    if on > 0:
+        c.move_to(120, -45); c.line_to(560, -200); c.line_to(560, 200); c.line_to(120, 45); c.close_path(); fill(c, hexc(SUN, .35 * on))
+    rrect(c, -160, -40, 220, 80, 20); fill_keep(c, BLUE); stroke(c, NAVY, 10)
+    c.new_path(); c.move_to(60, -40); c.line_to(130, -60); c.line_to(130, 60); c.line_to(60, 40); c.close_path(); fill_keep(c, METAL); stroke(c, NAVY, 10)
+    rrect(c, -60, -55, 40, 20, 6); fill_keep(c, RED); stroke(c, NAVY, 6)
+    c.restore()
+
+
+def house(c, x, y, s, t=0.0, lit=1.0, col="#FF8FA8"):
+    """Wohnhaus mit Fenstern; lit 0..1 Fensterlicht."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    c.new_path(); c.move_to(-170, -60); c.line_to(0, -200); c.line_to(170, -60); c.close_path(); fill_keep(c, RED); stroke(c, NAVY, 11)
+    panel(c, -140, -60, 280, 260, col, r=10, ow=11, dy=10)
+    for i in range(2):
+        for j in range(2):
+            rrect(c, -105 + j * 130, -30 + i * 110, 80, 70, 8); fill_keep(c, _mix("#3B3566", SUN, lit)); stroke(c, NAVY, 7)
+    c.restore()
+
+
+def water_bottles(c, x, y, s, n=3):
+    """Ein paar Wasserflaschen (markenlos) als Vorrat."""
+    for k in range(n):
+        c.save(); c.translate(x + (k - (n - 1) / 2) * 90 * s, y); c.scale(s, s); _lj(c)
+        rrect(c, -35, -110, 70, 210, 24); fill_keep(c, hexc("#7FC8FF", .9)); stroke(c, NAVY, 9)
+        rrect(c, -18, -145, 36, 40, 8); fill_keep(c, BLUE); stroke(c, NAVY, 7)
+        rrect(c, -35, -30, 70, 50, 4); fill_keep(c, WHITE); stroke(c, NAVY, 6)
+        c.restore()
+
+
+def food_can(c, x, y, s, col=RED):
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    rrect(c, -60, -75, 120, 150, 14); fill_keep(c, col); stroke(c, NAVY, 9)
+    rrect(c, -60, -20, 120, 45, 2); fill_keep(c, WHITE); stroke(c, NAVY, 6)
+    c.save(); c.translate(0, -75); c.scale(1, .25); c.arc(0, 0, 60, 0, 2 * math.pi); c.restore(); fill_keep(c, METAL); stroke(c, NAVY, 7)
+    c.restore()

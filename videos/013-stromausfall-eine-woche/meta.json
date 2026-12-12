@@ -1,0 +1,17 @@
+{
+  "id": "013-stromausfall-eine-woche",
+  "title": "Was wenn eine Woche lang der Strom ausfällt?",
+  "hook_col": "ORA",
+  "hook_bg": "BG_MINT",
+  "main_object": "Haus/Glühbirne + Wasserhahn/Zapfsäule",
+  "verdict": "GEFÄHRLICH",
+  "mood": "geheimnisvoll",
+  "caption": "Was wenn eine Woche lang der Strom ausfällt? 🔌 Kein Wasser, kein Bargeld, kein Netz – und was du vorbereiten kannst. Was würdest du zuerst vermissen? #waswenn #wusstestdu #fakten #lernenmittiktok #alltagswissen #stromausfall #blackout",
+  "status": "rendered",
+  "slot": "2026-12-13T18:37:00+01:00",
+  "tts": "elevenlabs-connector",
+  "duration_s": 51.2,
+  "musik": "m04_ernst",
+  "lufs": -14.3,
+  "credits": 467
+}
