@@ -86,5 +86,16 @@
     "behebung": null,
     "details": "sent 14:34:44 (+1:45 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 59,2 s = Repo 59,2 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
     "tiktok_url": "https://tiktok.com/@waswenn_de/video/7718410078428138785"
+  },
+  {
+    "zeit": "2026-12-12T18:53:00+01:00",
+    "post_id": "6b1bb917e7ce130975e48ffc",
+    "slot": "2026-12-12T18:37:00+01:00",
+    "video": "011-weltall-ohne-anzug",
+    "ok": true,
+    "fehler": null,
+    "behebung": null,
+    "details": "sent 18:38:45 (+1:45 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 49,4 s = Repo 49,4 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
+    "tiktok_url": "https://tiktok.com/@waswenn_de/video/7718472977033022753"
   }
 ]
