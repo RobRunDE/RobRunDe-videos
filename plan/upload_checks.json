@@ -75,5 +75,16 @@
     "behebung": null,
     "details": "sent 18:38:45 (+1:45 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 57,3 s = Repo 57,3 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
     "tiktok_url": "https://tiktok.com/@waswenn_de/video/7718101874007756065"
+  },
+  {
+    "zeit": "2026-12-12T14:49:00+01:00",
+    "post_id": "6b1bb917052cc8c73fdd1ea7",
+    "slot": "2026-12-12T14:33:00+01:00",
+    "video": "010-ameisen-auf-der-waage",
+    "ok": true,
+    "fehler": null,
+    "behebung": null,
+    "details": "sent 14:34:44 (+1:45 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 59,2 s = Repo 59,2 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
+    "tiktok_url": "https://tiktok.com/@waswenn_de/video/7718410078428138785"
   }
 ]

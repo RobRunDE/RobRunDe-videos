@@ -7,12 +7,13 @@
   "verdict": "HARMLOS",
   "mood": "verspielt",
   "caption": "Was wenn alle Ameisen der Welt auf eine Waage kommen? 🐜⚖️ 20 Billiarden Tiere – und sie schlagen alle wilden Vögel und Säugetiere zusammen. Hättest du das gedacht? #waswenn #wusstestdu #fakten #wissenschaft #funfacts #ameisen #natur",
-  "status": "scheduled",
+  "status": "sent",
   "slot": "2026-12-12T14:33:00+01:00",
   "tts": "elevenlabs-connector",
   "duration_s": 59.2,
   "musik": "m02_verspielt",
   "lufs": -14.1,
   "credits": 463,
-  "buffer_post_id": "6b1bb917052cc8c73fdd1ea7"
+  "buffer_post_id": "6b1bb917052cc8c73fdd1ea7",
+  "tiktok_url": "https://tiktok.com/@waswenn_de/video/7718410078428138785"
 }
