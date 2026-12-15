@@ -7,11 +7,12 @@
   "verdict": "UNANGENEHM",
   "mood": "gemuetlich",
   "caption": "Was wenn du Schnee isst? ❄️ Sieht aus wie Gratis-Eis – aber da steckt mehr drin, als du denkst. Bitte nicht ausprobieren! Hast du als Kind Schnee gegessen? #waswenn #wusstestdu #fakten #alltagswissen #lernenmittiktok #schnee #winter",
-  "status": "rendered",
+  "status": "scheduled",
   "slot": "2026-12-16T14:33:00+01:00",
   "tts": "elevenlabs-connector",
   "duration_s": 54.4,
   "musik": "m05_gemuetlich",
   "lufs": -14.3,
-  "credits": 488
+  "credits": 488,
+  "buffer_post_id": "6b2100e4e8a49a7f8b84ae7d"
 }

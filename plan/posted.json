@@ -84,13 +84,41 @@
     "slot": "2026-12-13T14:33:00+01:00",
     "buffer_post_id": "6b1d0b96f30f22d706b687e7",
     "title": "Was wenn ein Blitz in dein Auto einschlägt?",
-    "status": "scheduled"
+    "status": "sent"
   },
   {
     "id": "013-stromausfall-eine-woche",
     "slot": "2026-12-13T18:37:00+01:00",
     "buffer_post_id": "6b1d0b97bc9ba00e32571f34",
     "title": "Was wenn eine Woche lang der Strom ausfällt?",
+    "status": "sent"
+  },
+  {
+    "id": "014-alle-menschen-springen",
+    "slot": "2026-12-15T14:33:00+01:00",
+    "buffer_post_id": "6b2100e358b62afa442bf0af",
+    "title": "Was wenn alle Menschen gleichzeitig springen?",
+    "status": "scheduled"
+  },
+  {
+    "id": "015-loch-durch-die-erde",
+    "slot": "2026-12-15T18:37:00+01:00",
+    "buffer_post_id": "6b2100e48c694ca8126fb5ec",
+    "title": "Was wenn du ein Loch durch die Erde bohrst und reinspringst?",
+    "status": "scheduled"
+  },
+  {
+    "id": "016-schnee-essen",
+    "slot": "2026-12-16T14:33:00+01:00",
+    "buffer_post_id": "6b2100e4e8a49a7f8b84ae7d",
+    "title": "Was wenn du Schnee isst?",
+    "status": "scheduled"
+  },
+  {
+    "id": "017-schwarzes-loch",
+    "slot": "2026-12-16T18:37:00+01:00",
+    "buffer_post_id": "6b2100e5e8a49a7f8b84ae80",
+    "title": "Was wenn du in ein Schwarzes Loch fällst?",
     "status": "scheduled"
   }
 ]

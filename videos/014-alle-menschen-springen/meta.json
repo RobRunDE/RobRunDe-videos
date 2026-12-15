@@ -7,11 +7,12 @@
   "verdict": "HARMLOS",
   "mood": "verspielt",
   "caption": "Was wenn alle Menschen gleichzeitig springen? 🌍 Über acht Milliarden auf drei – und die Erde bewegt sich wirklich. Nur wie weit? Würdest du mitspringen? #waswenn #wusstestdu #fakten #wissenschaft #funfacts #physik #erde",
-  "status": "rendered",
+  "status": "scheduled",
   "slot": "2026-12-15T14:33:00+01:00",
   "tts": "elevenlabs-connector",
   "duration_s": 63.9,
   "musik": "m02_verspielt",
   "lufs": -14.3,
-  "credits": 505
+  "credits": 505,
+  "buffer_post_id": "6b2100e358b62afa442bf0af"
 }
