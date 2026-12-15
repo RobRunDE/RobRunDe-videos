@@ -27,7 +27,7 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 18 | du nie wieder Sonnencreme benutzt? | Sonne/Haut | Deutsche Krebshilfe, BfS | offen |
 | 19 | du eine Stunde lang Kopfstand machst? | Kopf/Blut | Physiologie-Lehrbücher, Kliniken (nur erklären, Warnung) | offen |
 | 20 | du dir 1 Monat die Haare nicht wäschst? | Haare | Dermatologen (DDG), AAD | offen |
-| 21 | du Schnee isst? | Schneeflocke | Umweltbundesamt, Uni-Studien zu Schnee-Partikeln | offen |
+| 21 | du Schnee isst? | Schneeflocke | Umweltbundesamt, Uni-Studien zu Schnee-Partikeln | produziert (016) |
 | 22 | du jeden Tag nur 4 Stunden schläfst? | Batterie-Anzeige | DGSM, NIH | offen |
 | 23 | du nie wieder Zucker isst (ohne Diät-Fokus: Geschmack & Zähne)? | Zuckerwürfel | DGE, Bundeszahnärztekammer | prüfen (Diät-Nähe) |
 
@@ -39,8 +39,8 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 26 | der Mond verschwindet? | Mond | NASA, ESA | produziert (009) |
 | 27 | die Sonne 1 Minute ausgeht? | Sonne | NASA (8 Minuten Licht-Laufzeit), ESA | produziert (006) |
 | 28 | es einen Tag lang nicht regnet – weltweit? | Wolke | DWD, WMO | offen |
-| 29 | alle Menschen gleichzeitig springen? | Menschenmenge (anonym) | Physik-Unis, Scientific American | offen |
-| 30 | du durch die Erde ein Loch bohrst und springst? | Tunnel | Physik-Unis, American Journal of Physics | offen |
+| 29 | alle Menschen gleichzeitig springen? | Menschenmenge (anonym) | Physik-Unis, Scientific American | produziert (014) |
+| 30 | du durch die Erde ein Loch bohrst und springst? | Tunnel | Physik-Unis, American Journal of Physics | produziert (015) |
 | 31 | die Erde doppelt so schnell rotiert? | Tagesuhr | NASA, Physik-Unis | offen |
 | 32 | es keine Bäume mehr gibt? | Baum | UBA, FAO, Thünen-Institut | offen |
 | 33 | alle Vulkane gleichzeitig ausbrechen? | Vulkan | USGS, GFZ Potsdam | offen |
@@ -62,7 +62,7 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 45 | du einen Monat kein Geld ausgibst? | Sparschwein | Verbraucherzentrale, Studien zu Konsum | offen |
 | 46 | du jeden Tag 1 Stunde Lesen statt Scrollen machst? | Buch | Stiftung Lesen, Uni-Studien | offen |
 | 47 | Strom für eine Woche ausfällt? | Glühbirne | BBK (Bevölkerungsschutz), TAB-Bericht Bundestag | produziert (013) |
-| 48 | du in ein schwarzes Loch fällst? | Schwarzes Loch | NASA, ESA, MPI | offen |
+| 48 | du in ein schwarzes Loch fällst? | Schwarzes Loch | NASA, ESA, MPI | produziert (017) |
 | 49 | ein Oktopus seine Arme verliert? | Oktopus | Meeresbiologie-Unis, Smithsonian Ocean | offen |
 | 50 | Faultiere schnell wären? | Faultier | Zoologie (Unis), Smithsonian Zoo | offen |
 | 51 | Pinguine fliegen könnten? | Pinguin | AWI, Zoologie-Unis | offen |
@@ -81,6 +81,10 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 64 | du auf dem Jupiter landen willst? | Jupiter | NASA, ESA | offen |
 | 65 | ein Blitz ins Flugzeug einschlägt? | Flugzeug (markenlos) | FAA, DLR, VDE | offen |
 | 66 | das GPS weltweit ausfällt? | Satellit + Karte | ESA (Galileo), NASA, BSI | offen |
+| 67 | dein Weihnachtsbaum das ganze Jahr stehen bleibt? | Weihnachtsbaum | Feuerwehrverbände (DFV), Forst-Unis | offen |
+| 68 | alle Gletscher der Erde schmelzen? | Gletscher | AWI, IPCC, WGMS | offen |
+| 69 | es auf der Erde keinen Sauerstoff für 5 Sekunden gäbe? | Erdkugel + O2 | NASA, Chemie-Unis | offen |
+| 70 | Regentropfen so groß wie Fußbälle wären? | Regentropfen | DWD, NASA (GPM) | offen |
 
 ## Verworfen (nicht produzieren)
 - Fasten/„eine Woche nichts essen“ (Diät/Hungern), Energydrinks-Challenges, Luft anhalten, Schlafentzug als Challenge-Aufruf.

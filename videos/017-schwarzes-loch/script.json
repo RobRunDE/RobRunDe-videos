@@ -1,0 +1,52 @@
+{
+ "id": "017-schwarzes-loch",
+ "model": "eleven_v3",
+ "mood": "geheimnisvoll",
+ "musik": "m03_geheimnisvoll",
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "[mysteriously] Was passiert eigentlich, wenn du in ein Schwarzes Loch fällst? Spoiler: Du wirst zur Nudel."
+  },
+  {
+   "scene": "mythos",
+   "text": "Erst mal: Ein Schwarzes Loch ist kein Staubsauger. Wäre die Sonne plötzlich ein gleich schweres Schwarzes Loch, würde die Erde einfach weiter kreisen. Nur eiskalt und dunkel."
+  },
+  {
+   "scene": "nah",
+   "text": "Aber du fliegst zu nah ran, Füße voran. Jetzt zieht die Schwerkraft an deinen Füßen viel stärker als an deinem Kopf."
+  },
+  {
+   "scene": "nudel",
+   "text": "Du wirst lang gezogen und zusammengedrückt. Das heißt wirklich: Spaghettisierung."
+  },
+  {
+   "scene": "loop",
+   "text": "[whispers] Und deine Freunde sehen etwas total Verrücktes."
+  },
+  {
+   "scene": "freunde",
+   "text": "Für sie wirst du immer langsamer. Kurz vor dem Rand scheinst du einfach einzufrieren."
+  },
+  {
+   "scene": "rand",
+   "text": "Dieser Rand heißt Ereignishorizont. Dahinter kommt nichts mehr raus, nicht mal Licht."
+  },
+  {
+   "scene": "gross",
+   "text": "Kleine Schwarze Löcher zerreißen dich schon davor. Bei einem riesigen kommst du noch über den Rand. Danach bleiben dir laut NASA keine dreizehn Sekunden."
+  },
+  {
+   "scene": "sorge",
+   "text": "Keine Panik: Das nächste bekannte wurde gerade erst entdeckt. Es ist rund sechshundertfünfzig Lichtjahre weg."
+  },
+  {
+   "scene": "urteil",
+   "text": "Urteil: Gefährlich. Aber sehr, sehr weit weg."
+  },
+  {
+   "scene": "cta",
+   "text": "Speicher dir das, falls du mal falsch abbiegst!"
+  }
+ ]
+}

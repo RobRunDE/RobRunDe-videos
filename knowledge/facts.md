@@ -132,3 +132,41 @@ Format je Video: Aussage → Quelle 1, Quelle 2 (Abrufdatum). Nur was hier steht
 - **Durchschnittliche Stromunterbrechung je Letztverbraucher 2024: 11,7 Minuten (SAIDI).** → Bundesnetzagentur PM 09.10.2025 („lag bei 11,7 Minuten“); pv magazine 09.10.2025 „Durchschnittlich 11,7 Minuten Versorgungsunterbrechungen im deutschen Stromnetz 2024“; Solarserver 09.10.2025 „Weniger Stromausfälle … 2024“. Im Video: „knapp zwölf Minuten pro Jahr“.
 - **Vorsorge: Wasser- und Lebensmittelvorrat für mehrere Tage (BBK: mind. 3, besser 10 Tage), Taschenlampe, Batterie-/Kurbelradio, Bargeld.** → ZDFheute 12.07.2025 Krisenvorsorge (BBK: „mindestens drei Tage bis zehn Tage“, batteriebetriebenes Radio, Taschenlampe); Apotheken Umschau 24.07.2026 (BBK zehn Tage, Kurbel-/Batterieradio, kleines Bargeld); THW/BBK (Kurbelradio, Taschenlampen); Brandenburg (Taschenlampen, Batterieradio, „Notgroschen“).
 - Hinweis: Gedankenexperiment, kein Gesundheitsthema; Ton beruhigend (Seltenheit betont). Urteil GEFÄHRLICH („aber sehr unwahrscheinlich“). NICHT verwendet: Krankenhaus-Notstromdauer, leere Supermarktregale, Tiere in Ställen (nur eine Quelle bzw. unverifiziert).
+
+## 014 – Was wenn alle Menschen gleichzeitig springen? (recherchiert 15.12.2026)
+- **Über acht Milliarden Menschen.** → ScienceABC „What if everyone on Earth jumped at the same time“ (rechnet mit 8,3 Mrd.); UN-Weltbevölkerung (seit Nov. 2022 > 8 Mrd., Allgemeinwissen).
+- **Verteilt springen: fast kein Effekt, die Sprünge heben sich auf.** → Live Science (Physiker R. Allain: „all our lift-offs and impacts would cancel each other out“); EGU-Seismologie-Blog 14.09.2015 („all the lift-off's and impacts would cancel each other out“).
+- **Dicht gedrängt passt die Menschheit etwa auf die Fläche von Los Angeles (~500 sq mi).** → HowStuffWorks („a city the size of Los Angeles“); The Week 2014 („500 square miles“). Im Video: „ungefähr“.
+- **Erde bewegt sich um weniger als eine Atombreite und kehrt zurück.** → HowStuffWorks („less than the width of a hydrogen atom“, „return to the same spot“); The Week („1/100 of the width of a single hydrogen atom“, „return to its original position“); xkcd What-If 8 („less than an atom's width“); Live Science.
+- **Erde > 10 Billionen Mal schwerer als alle Menschen.** → eigene Rechnung: 5,97·10²⁴ kg / 3,6–5·10¹¹ kg ≈ 1,2–1,6·10¹³ (Massen: ScienceABC, Live Science 363 Mrd. kg, EGU 350 Mrd. kg).
+- **50.000 Festivalbesucher springen → Messung Stärke 0,6.** → GOOD (BBC-Experiment, Reading-Festival: „0.6 magnitude on the Richter scale“); Big Think 27.02.2014 („50,000 people … .6 on the Richter scale“). Vergleichbar: UCL 01.07.2024, Konzert in Wembley ≈ Magnitude 0,8.
+- **Stau danach** = ausdrücklich Vermutung („wohl“, „vermutlich“), Szenario aus xkcd What-If 8.
+- NICHT verwendet: Magnitude, wenn alle springen (Quellen widersprechen sich: „4–8“ vs. „kein Beben“).
+
+## 015 – Was wenn du ein Loch durch die Erde bohrst und reinspringst? (recherchiert 15.12.2026)
+- **Tiefstes Bohrloch: gut 12 km (Kola, ~12.262 m).** → Scientific American (12.262 m); GFZ „Scientific drilling“ (12.266 m); Guinness (12.261 m).
+- **Unten rund 180 °C.** → Scientific American („around 180 degrees Celsius“); daswetter.com („um 180 °C“). (Guinness nennt 210 °C → im Video „rund“.)
+- **Noch über 12.000 km bis zur anderen Seite.** → Erddurchmesser 12.742 km (Live Science; wissenschaft.de 12.740 km) minus 12 km.
+- **Innerer Erdkern über 5.000 °C, etwa so heiß wie die Sonnenoberfläche.** → DLR_next („über 5.000 Grad Celsius. Das ist so heiß wie auf der Sonnenoberfläche“); TÜV NORD („mehr als 6.000 Grad so heiß wie die Sonnenoberfläche“); Spektrum 2013 (~6.000 °C).
+- **38 Minuten (statt 42) bis zur anderen Seite, ohne Luft.** → Klotz, arXiv 1308.1342 / Am. J. Phys. (38 min 11 s); phys.org 03/2015; wissenschaft.de 18.08.2015.
+- **Fast 8 km/s in der Erdmitte.** → Klotz („near 8 km/s“); Scientific American („7,900 meters a second“).
+- **Danach bremst die Schwerkraft, man pendelt hin und her.** → Live Science („like a weight swinging at the end of a pendulum“); Scientific American (Schwerkraft in der Mitte null, Pendeln ohne Reibung).
+- **Mit Luft über ein Jahr bis zur Mitte (~1,8 Jahre).** → Concannon & Giordano, arXiv 1606.01852 („approximately 1.8 years“); Science News 28.06.2016 („well over a year before you even reach Earth's center“).
+- Hinweis: Modell ohne Erdrotation; reines Gedankenexperiment („Zaubertunnel“).
+
+## 016 – Was wenn du Schnee isst? (recherchiert 15.12.2026)
+- **Frischer Schnee nimmt Feinstaub und Abgase aus der Luft auf.** → Öko-Test 03.01.2025; Utopia 27.01.2026; Heidelberg24 20.12.2022; Global News 22.01.2016 (McGill).
+- **Kältekammer-Versuch: nach einer Stunde Abgas deutlich höhere Belastung.** → Öko-Test („Nach einer Stunde … erheblich höhere Belastung“); inFranken 16.02.2023; Global News (McGill-Studie, Prof. Ariya, u. a. Benzol/Toluol).
+- **Kleine Menge laut Umweltbundesamt meist unbedenklich.** → UBA in Öko-Test („geringfügige Aufnahmemenge … in den meisten Fällen unbedenklich“); Utopia; inFranken (UBA, Bayer. LGL).
+- **Liegender Schnee: Dreck, Streusalz, Tier-Urin/-Kot; gelben Schnee nie essen.** → Öko-Test; SRF Puls; inFranken („Iss niemals gelben Schnee“).
+- **Magenbeschwerden und Durchfall möglich.** → SRF Puls („Magenbeschwerden und Durchfall“); Öko-Test (Streusalz in größeren Mengen: Erbrechen, Durchfall).
+- **Kaum Mineralstoffe, kein Durstlöscher, große Mengen kühlen aus.** → Öko-Test; SRF Puls; Utopia.
+- Gesundheitsthema → „Bitte nicht ausprobieren“ gesprochen + eingeblendet. Urteil UNANGENEHM, „eine Flocke ist okay“.
+
+## 017 – Was wenn du in ein Schwarzes Loch fällst? (recherchiert 15.12.2026)
+- **Kein Staubsauger; gleich schweres Schwarzes Loch statt Sonne → Erde kreist weiter, aber kalt und dunkel.** → NASA Imagine the Universe („not a cosmic vacuum cleaner“, „only … the Earth's temperature“); NASA Science „10 Questions“ (Q6); Chandra/Harvard („the Earth wouldn't budge“).
+- **Spaghettisierung: Zug am näheren Ende viel stärker, Körper wird gestreckt und gestaucht.** → NASA 06.05.2024 („much stronger than that on the other end“, „stretch out like noodles“); NASA „10 Questions“ (Q5: „compress you horizontally and stretch you vertically like a noodle“); ESO-Infotafel es1205.
+- **Von außen: man wird langsamer und friert scheinbar kurz vor dem Horizont ein.** → NASA 06.05.2024 („slow and then seem to freeze just shy of it“); Universe Today 07.05.2024.
+- **Ereignishorizont: nichts entkommt, nicht mal Licht.** → MPG 04.11.2022; ESO es1205.
+- **Kleine (stellare) zerreißen einen vor dem Horizont; bei 4,3 Mio. Sonnenmassen 12,8 s nach dem Horizont.** → NASA 06.05.2024; Universe Today 07.05.2024. Im Video: „laut NASA keine dreizehn Sekunden“.
+- **Nächstes bekanntes: Gaia BH21, ~650 Lichtjahre (neu seit 02.12.2026, Gaia DR4).** → ESA Cosmos „Gaia DR4: Black holes“ („the new closest known black hole to Earth“, „650 light-years“); Techlicious 03.12.2026; Futurism 08.12.2026. ACHTUNG: alte Angabe Gaia BH1 (~1.560 Lj) ist überholt. Gaia BH27 (~420 Lj) ist nur ein unbegutachteter Kandidat → nicht verwendet.

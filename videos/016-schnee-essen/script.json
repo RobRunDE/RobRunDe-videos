@@ -1,0 +1,52 @@
+{
+ "id": "016-schnee-essen",
+ "model": "eleven_v3",
+ "mood": "gemuetlich",
+ "musik": "m05_gemuetlich",
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "[curious] Was passiert eigentlich, wenn du Schnee isst? Sieht ja aus wie Gratis-Eis vom Himmel. Aber was steckt da wirklich drin?"
+  },
+  {
+   "scene": "luft",
+   "text": "Stufe eins: frisch gefallen. Auf dem Weg nach unten sammeln die Flocken Feinstaub und Abgase aus der Luft ein."
+  },
+  {
+   "scene": "labor",
+   "text": "Forscher haben Schnee in einer Kältekammer mit Autoabgasen zusammengebracht. Nach einer Stunde steckten deutlich mehr Schadstoffe drin."
+  },
+  {
+   "scene": "menge",
+   "text": "Trotzdem: Eine kleine Menge ist laut Umweltbundesamt meistens unbedenklich."
+  },
+  {
+   "scene": "loop",
+   "text": "[whispers] Aber jetzt wird's eklig."
+  },
+  {
+   "scene": "boden",
+   "text": "Stufe zwei: Der Schnee liegt schon länger. Dann kommen Dreck, Streusalz und Hunde-Pipi dazu. Gelber Schnee? Niemals!"
+  },
+  {
+   "scene": "bauch",
+   "text": "Davon kannst du Bauchweh und Durchfall bekommen."
+  },
+  {
+   "scene": "durst",
+   "text": "Gegen Durst taugt Schnee auch nicht. Er hat kaum Mineralstoffe, und große Mengen kühlen dich aus."
+  },
+  {
+   "scene": "tipp",
+   "text": "Also lieber Schneemann bauen. Schnee essen bitte nicht ausprobieren, schon gar nicht an der Straße."
+  },
+  {
+   "scene": "urteil",
+   "text": "Urteil: Unangenehm. Eine Flocke auf der Zunge ist aber okay."
+  },
+  {
+   "scene": "cta",
+   "text": "Was soll ich als Nächstes testen? Schreib's in die Kommentare!"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "015-loch-durch-die-erde",
+  "title": "Was wenn du ein Loch durch die Erde bohrst und reinspringst?",
+  "hook_col": "MINT",
+  "hook_bg": "BG_LILA",
+  "main_object": "Erd-Querschnitt mit Tunnel",
+  "verdict": "GEFÄHRLICH",
+  "mood": "geheimnisvoll",
+  "caption": "Was wenn du durch die Erde fällst? 🕳️🌍 Ein Tunnel bis auf die andere Seite – und du wärst in nur 38 Minuten da. Würdest du springen? #waswenn #wusstestdu #fakten #wissenschaft #lernenmittiktok #physik #erde",
+  "status": "rendered",
+  "slot": "2026-12-15T18:37:00+01:00",
+  "tts": "elevenlabs-connector",
+  "duration_s": 58.7,
+  "musik": "m08_wissenschaft",
+  "lufs": -14.2,
+  "credits": 501
+}

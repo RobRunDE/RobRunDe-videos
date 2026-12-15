@@ -11,4 +11,7 @@
 | 11.12.2026 | 008 Kaugummi verschlucken | 009 Mond verschwindet |
 | 12.12.2026 | 010 Ameisen auf der Waage | 011 Weltall ohne Anzug |
 | 13.12.2026 | 012 Blitz im Auto | 013 Stromausfall eine Woche |
-| 14.12.2026 | frei (Lauf 13.12. füllt) | frei (Lauf 13.12. füllt) |
+| 14.12.2026 | ausgefallen (kein Produktionslauf am 13./14.12.) | ausgefallen |
+| 15.12.2026 | 014 Alle Menschen springen | 015 Loch durch die Erde |
+| 16.12.2026 | 016 Schnee essen | 017 Schwarzes Loch |
+| 17.12.2026 | frei (Lauf 16.12. füllt) | frei (Lauf 16.12. füllt) |

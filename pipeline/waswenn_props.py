@@ -1530,3 +1530,238 @@ def food_can(c, x, y, s, col=RED):
     rrect(c, -60, -20, 120, 45, 2); fill_keep(c, WHITE); stroke(c, NAVY, 6)
     c.save(); c.translate(0, -75); c.scale(1, .25); c.arc(0, 0, 60, 0, 2 * math.pi); c.restore(); fill_keep(c, METAL); stroke(c, NAVY, 7)
     c.restore()
+
+
+# ---------- Alle Menschen springen (ab Video 014) ----------
+CROWD_COLS = [RED, BLUE, LILA, ORA, MINT, GRN]
+
+
+def crowd(c, x0, x1, y, t, n=8, s=0.8, jump=0.0, rows=1, seed=0):
+    """Menschenmenge (Piktogramme). jump = Sprunghöhe in px (alle gleichzeitig)."""
+    for r in range(rows):
+        for k in range(n):
+            x = x0 + (x1 - x0) * (k + (.5 if r % 2 else 0) + .25) / n
+            wob = math.sin(t * 5 + k * 1.7 + r) * 4
+            person_icon(c, x, y + r * 70 * s - jump + (wob if jump < 2 else 0), s, CROWD_COLS[(k * 5 + r * 2 + seed) % len(CROWD_COLS)])
+
+
+def globe_people(c, x, y, r, t, n=10, jump=0.0, s=0.5, spread=1.0):
+    """Menschen stehen rundum auf einer Kugel; spread 1 = verteilt, 0 = alle oben."""
+    for k in range(n):
+        a = (k - (n - 1) / 2) * (2 * math.pi / n) * (spread + (1 - spread) * .28)
+        c.save(); c.translate(x, y); c.rotate(a)
+        person_icon(c, 0, -r - 96 * s - jump, s, CROWD_COLS[k % len(CROWD_COLS)])
+        c.restore()
+
+
+def atom(c, x, y, s, t=0.0):
+    """Comic-Atom: Kern + drei Elektronenbahnen."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    for k in range(3):
+        c.save(); c.rotate(k * math.pi / 3); c.scale(1, .36); c.arc(0, 0, 170, 0, 2 * math.pi); c.restore(); stroke(c, NAVY, 17)
+        c.save(); c.rotate(k * math.pi / 3); c.scale(1, .36); c.arc(0, 0, 170, 0, 2 * math.pi); c.restore(); stroke(c, WHITE, 8)
+        a = t * 3 + k * 2.1; ex, ey = 170 * math.cos(a), 61 * math.sin(a); q = k * math.pi / 3
+        c.arc(ex * math.cos(q) - ey * math.sin(q), ex * math.sin(q) + ey * math.cos(q), 20, 0, 2 * math.pi); fill_keep(c, SUN); stroke(c, NAVY, 7)
+    for dx, dy, col in ((-18, -10, RED), (18, -12, BLUE), (0, 18, RED)):
+        c.arc(dx, dy, 26, 0, 2 * math.pi); fill_keep(c, col); stroke(c, NAVY, 7)
+    c.restore()
+
+
+def seismograph(c, x, y, s, t=0.0, amp=0.0):
+    """Messgerät mit laufender Kurve; amp 0..1 Ausschlag."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    panel(c, -360, -170, 720, 340, WHITE, r=30, ow=12, dy=14)
+    for k in range(1, 8):
+        c.move_to(-360 + k * 90, -164); c.line_to(-360 + k * 90, 164)
+    for k in range(1, 4): c.move_to(-354, -170 + k * 85); c.line_to(354, -170 + k * 85)
+    stroke(c, "#D5DEF2", 4)
+    for k in range(141):
+        px = -340 + k * 4.4; q = k / 140
+        v = math.sin(k * .9 + t * 26) * math.sin(k * .37 + t * 9) * 130 * amp * math.exp(-((q - .62) / .24) ** 2) + math.sin(k * .5 + t * 12) * 5
+        (c.move_to if k == 0 else c.line_to)(px, v)
+    stroke(c, RED, 9)
+    c.arc(280, 0, 16, 0, 2 * math.pi); fill_keep(c, RED); stroke(c, NAVY, 6)
+    c.restore()
+
+
+def skyline(c, y, t=0.0, x0=0, x1=1080, col=LILA):
+    """Einfache Comic-Stadt (kein reales Bauwerk)."""
+    hs = (190, 300, 230, 380, 260, 340, 210, 290); n = len(hs); w = (x1 - x0) / n
+    for k, h in enumerate(hs):
+        c.rectangle(x0 + k * w, y - h, w, h); fill_keep(c, _mix(col, NAVY, .12 * (k % 3))); stroke(c, NAVY, 9)
+        for i in range(2):
+            for j in range(int(h // 75)):
+                rrect(c, x0 + k * w + 26 + i * 48, y - h + 24 + j * 70, 30, 36, 5); fill_keep(c, SUN if (k + i + j) % 3 else "#4A4480"); stroke(c, NAVY, 4)
+
+
+# ---------- Loch durch die Erde (ab Video 015) ----------
+def earth_cut(c, x, y, r, t=0.0, tunnel=0.0, depth=1.0, glow=1.0):
+    """Erde im Querschnitt mit Schichten. tunnel = Tunnelbreite in px, depth 0..1 Bohrfortschritt von oben."""
+    c.save(); c.translate(x, y); _lj(c)
+    c.arc(r * .05, r * .06, r, 0, 2 * math.pi); fill(c, NAVY)
+    for rr, col in ((1.0, "#4CC38A"), (.955, "#B5653A"), (.86, "#F0803C"), (.55, "#FFB02E"), (.22, "#FFF1A8")):
+        k = rr * (1 + (.012 * math.sin(t * 4) * glow if rr < .6 else 0))
+        c.arc(0, 0, r * k, 0, 2 * math.pi); fill_keep(c, col); stroke(c, NAVY, max(5, r * .022))
+    if tunnel > 0 and depth > 0:
+        h = 2 * r * clamp(depth)
+        c.rectangle(-tunnel / 2, -r - 8, tunnel, h + (16 if depth >= 1 else 8)); fill_keep(c, "#2A2260"); stroke(c, NAVY, 8)
+        c.rectangle(-tunnel / 2 + 10, -r - 4, tunnel * .12, h); fill(c, hexc(WHITE, .18))
+    c.restore()
+
+
+def drill(c, x, y, s, t=0.0, spin=1.0):
+    """Bohrer, Ursprung = Spitze (zeigt nach unten)."""
+    c.save(); c.translate(x + math.sin(t * 50) * 3 * spin, y); c.scale(s, s); _lj(c)
+    c.move_to(0, 0); c.line_to(-70, -150); c.line_to(70, -150); c.close_path(); fill_keep(c, "#C9D3E6"); stroke(c, NAVY, 10)
+    for k in range(3):
+        o = ((t * 2.5 * spin + k / 3) % 1); yy = -150 * o; w = 70 * o
+        c.move_to(-w, yy); c.line_to(w, yy - 22 * o); stroke(c, NAVY, 7)
+    rrect(c, -85, -190, 170, 50, 12); fill_keep(c, ORA); stroke(c, NAVY, 10)
+    rrect(c, -55, -330, 110, 145, 18); fill_keep(c, RED); stroke(c, NAVY, 10)
+    c.restore()
+
+
+# ---------- Schnee (ab Video 016) ----------
+def snowflake(c, x, y, r, rot=0.0, col=WHITE, face=None, look=(0, 0)):
+    """Sechsarmige Flocke mit Navy-Kontur; face optional."""
+    c.save(); c.translate(x, y); c.rotate(rot); _lj(c)
+    for cc, w in ((NAVY, r * .30), (col, r * .15)):
+        for k in range(6):
+            a = k * math.pi / 3; ca, sa = math.cos(a), math.sin(a)
+            c.move_to(0, 0); c.line_to(r * ca, r * sa)
+            for q, L in ((.5, .3), (.75, .24)):
+                for d in (-.9, .9):
+                    c.move_to(r * q * ca, r * q * sa); c.line_to(r * q * ca + r * L * math.cos(a + d), r * q * sa + r * L * math.sin(a + d))
+        stroke(c, cc, w)
+    c.restore()
+    if face:
+        c.arc(x, y, r * .42, 0, 2 * math.pi); fill_keep(c, col); stroke(c, NAVY, max(5, r * .07))
+        _face(c, x, y - r * .08, r * .27, face, look)
+
+
+def snowfall(c, t, n=26, y0=0, y1=1330, a=.9, seed=2, dirty=0.0):
+    """Fallende Schneepunkte; dirty 0..1 färbt sie grau."""
+    col = _mix("#FFFFFF", "#8E8AA6", dirty)
+    for k in range(n):
+        sp = 90 + (k * 37) % 120; x = (k * 197 + seed * 71) % 1080 + math.sin(t * 1.3 + k) * 26
+        y = y0 + ((k * 263 + seed * 31 + t * sp) % (y1 - y0)); r = 7 + (k * 5) % 10
+        c.new_sub_path(); c.arc(x, y, r, 0, 2 * math.pi); fill_keep(c, (*col[:3], a)); stroke(c, hexc(NAVY, a * .55), 3)
+
+
+def snow_ground(c, y, t=0.0, col="#F6FAFF", bottom=1330):
+    c.new_path(); c.move_to(-20, bottom); c.line_to(-20, y + 20)
+    c.curve_to(200, y - 60, 380, y + 60, 560, y); c.curve_to(740, y - 60, 900, y + 50, 1100, y - 10)
+    c.line_to(1100, bottom); c.close_path(); fill_keep(c, col); stroke(c, NAVY, 11)
+
+
+def snow_bowl(c, x, y, s, t=0.0, dirt=0.0, face="froh"):
+    """Becher mit Schneehaube; dirt 0..1 Schmutzpunkte."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    for cx, cy, cr in ((-95, -70, 85), (95, -70, 85), (0, -130, 110)):
+        c.arc(cx, cy, cr, 0, 2 * math.pi); fill_keep(c, "#F6FAFF"); stroke(c, NAVY, 11)
+    c.rectangle(-150, -90, 300, 80); fill(c, "#F6FAFF")
+    for cx, cy, cr in ((-95, -70, 76), (95, -70, 76), (0, -130, 101)): c.arc(cx, cy, cr, 0, 2 * math.pi); fill(c, "#F6FAFF")
+    if dirt > 0:
+        for k in range(14):
+            c.new_sub_path(); c.arc(-130 + (k * 101) % 260, -175 + (k * 61) % 125, (5 + k % 4 * 3) * dirt, 0, 2 * math.pi); fill(c, "#5B5570")
+    c.move_to(-200, -30); c.line_to(200, -30); c.line_to(140, 170); c.line_to(-140, 170); c.close_path(); fill_keep(c, BLUE); stroke(c, NAVY, 13)
+    if face: _face(c, 0, 45, 62, face)
+    c.restore()
+
+
+def exhaust_car(c, x, y, s, t=0.0, col=RED):
+    """Auto mit Abgaswolken hinten (links)."""
+    for k in range(5):
+        ph = (t * .55 + k / 5) % 1
+        c.arc(x - 330 * s - ph * 230 * s, y - 10 * s - ph * 110 * s + math.sin(k * 2 + t) * 12, (26 + 55 * ph) * s, 0, 2 * math.pi)
+        fill_keep(c, hexc("#8E8AA6", .9 * (1 - ph))); stroke(c, hexc(NAVY, .8 * (1 - ph)), 6)
+    car(c, x, y, s, t, col=col, face="froh", drive=.6)
+
+
+def snowman(c, x, y, s, t=0.0, mood="froh"):
+    c.save(); c.translate(x, y); c.rotate(math.sin(t * 2) * .03); c.scale(s, s); _lj(c)
+    for sx in (-1, 1):
+        c.move_to(sx * 95, -150); c.line_to(sx * 210, -230 - 15 * math.sin(t * 5)); stroke(c, NAVY, 22)
+        c.move_to(sx * 95, -150); c.line_to(sx * 210, -230 - 15 * math.sin(t * 5)); stroke(c, "#A86B3C", 10)
+    for cy, r in ((0, 150), (-190, 115), (-345, 88)):
+        c.arc(0, cy, r, 0, 2 * math.pi); fill_keep(c, "#F6FAFF"); stroke(c, NAVY, 12)
+    for k in range(3): c.arc(0, -225 + k * 42, 11, 0, 2 * math.pi); fill(c, NAVY)
+    _face(c, 0, -362, 46, mood)
+    c.move_to(-4, -350); c.line_to(72, -334); c.line_to(-4, -324); c.close_path(); fill_keep(c, ORA); stroke(c, NAVY, 6)
+    rrect(c, -105, -285, 210, 38, 18); fill_keep(c, RED); stroke(c, NAVY, 8)
+    rrect(c, 40, -270, 40, 100, 14); fill_keep(c, RED); stroke(c, NAVY, 8)
+    rrect(c, -110, -438, 220, 26, 10); fill_keep(c, LILA); stroke(c, NAVY, 8)
+    rrect(c, -68, -545, 136, 112, 12); fill_keep(c, LILA); stroke(c, NAVY, 8)
+    c.restore()
+
+
+def dog(c, x, y, s, t=0.0, flip=False, col="#C98F5E"):
+    """Comic-Hund (Seitenansicht), wedelt."""
+    c.save(); c.translate(x, y); c.scale(-s if flip else s, s); _lj(c)
+    a = math.sin(t * 14) * .35
+    c.save(); c.translate(-130, -40); c.rotate(-.9 + a); rrect(c, -90, -13, 100, 26, 13); fill_keep(c, col); stroke(c, NAVY, 9); c.restore()
+    for lx in (-105, -60, 55, 95):
+        rrect(c, lx - 16, 30, 32, 90, 14); fill_keep(c, col); stroke(c, NAVY, 9)
+    rrect(c, -145, -65, 280, 125, 58); fill_keep(c, col); stroke(c, NAVY, 11)
+    c.arc(150, -105, 78, 0, 2 * math.pi); fill_keep(c, col); stroke(c, NAVY, 11)
+    rrect(c, 165, -105, 105, 62, 30); fill_keep(c, "#EBC49A"); stroke(c, NAVY, 9)
+    c.arc(262, -92, 16, 0, 2 * math.pi); fill(c, NAVY)
+    c.arc(165, -130, 11, 0, 2 * math.pi); fill(c, NAVY)
+    c.save(); c.translate(105, -150); c.rotate(.35); rrect(c, -26, -10, 50, 105, 24); fill_keep(c, "#8A5A34"); stroke(c, NAVY, 9); c.restore()
+    c.restore()
+
+
+# ---------- Schwarzes Loch (ab Video 017) ----------
+def black_hole(c, x, y, r, t=0.0, face=None, look=(0, 0), tilt=-0.22):
+    """Schwarzes Loch mit leuchtender Akkretionsscheibe (Comic)."""
+    c.save(); c.translate(x, y); c.rotate(tilt); _lj(c)
+    def disk(a0, a1):
+        for rr, col, w in ((2.0, NAVY, .86), (2.0, "#FF5A1F", .68), (1.86, ORA, .40), (1.74, SUN, .18)):
+            c.save(); c.scale(1, .30); c.new_sub_path(); c.arc(0, 0, r * rr, a0, a1); c.restore(); stroke(c, col, r * w * .55)
+        for k in range(9):
+            a = (t * 1.6 + k * 2 * math.pi / 9) % (2 * math.pi)
+            if a0 <= a <= a1:
+                c.save(); c.scale(1, .30); c.new_sub_path(); c.arc(0, 0, r * (1.8 + .12 * (k % 3)), a, min(a1, a + .22)); c.restore(); stroke(c, WHITE, r * .05)
+    disk(math.pi, 2 * math.pi)
+    c.arc(0, 0, r * 1.16, 0, 2 * math.pi); fill_keep(c, SUN); stroke(c, NAVY, r * .07)
+    c.arc(0, 0, r, 0, 2 * math.pi); fill_keep(c, "#05030F"); stroke(c, NAVY, r * .05)
+    disk(0, math.pi)
+    c.restore()
+    if face: _face(c, x, y - r * .42, r * .27, face, look)
+
+
+def astro(c, x, y, s, t=0.0, stretch=0.0, mood="froh", ang=0.0, col=WHITE, a=1.0, look=(0, 0)):
+    """Kleine Astronautenfigur (Füße unten). stretch 0..1 = Spaghettisierung nach unten."""
+    if a <= .01: return
+    c.push_group()
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); _lj(c)
+    w = 1 - .62 * stretch; L = 1 + 3.4 * stretch
+    rrect(c, -70 * w, -20, 140 * w, 130 * L, 40 * w); fill_keep(c, "#B9C4DA"); stroke(c, NAVY, 10)  # Rucksack
+    for sx in (-1, 1):
+        wa = math.sin(t * 5 + sx) * 14 * (1 - stretch)
+        c.move_to(sx * 45 * w, 20); c.curve_to(sx * 110 * w, 30 + 30 * L, sx * 110 * w, 50 * L, sx * 95 * w, 70 * L + wa); stroke(c, NAVY, 44 * w + 8)
+        c.move_to(sx * 45 * w, 20); c.curve_to(sx * 110 * w, 30 + 30 * L, sx * 110 * w, 50 * L, sx * 95 * w, 70 * L + wa); stroke(c, col, 44 * w - 8)
+        rrect(c, sx * 28 * w - 23 * w, 95 * L, 46 * w, 95 * L, 18 * w); fill_keep(c, col); stroke(c, NAVY, 10)
+        rrect(c, sx * 30 * w - 29 * w, 180 * L, 58 * w, 34, 14); fill_keep(c, RED); stroke(c, NAVY, 9)
+    rrect(c, -55 * w, -10, 110 * w, 125 * L, 34 * w); fill_keep(c, col); stroke(c, NAVY, 10)
+    rrect(c, -26 * w, 35 * L, 52 * w, 34, 8); fill_keep(c, BLUE); stroke(c, NAVY, 6)
+    k = 1 - .25 * stretch
+    c.save(); c.translate(0, -70); c.scale(k, 1 + .25 * stretch)
+    c.arc(0, 0, 88, 0, 2 * math.pi); fill_keep(c, col); stroke(c, NAVY, 11)
+    c.arc(0, 4, 64, 0, 2 * math.pi); fill_keep(c, "#9FD8FF"); stroke(c, NAVY, 8)
+    _face(c, 0, -8, 34, mood, look)
+    c.restore(); c.restore()
+    c.pop_group_to_source(); c.paint_with_alpha(clamp(a))
+
+
+def vacuum_cleaner(c, x, y, s, t=0.0):
+    """Staubsauger (markenlos)."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    for col, w in ((NAVY, 44), ("#9C96C2", 24)):
+        c.move_to(60, -60); c.curve_to(140, -300, 260, -230, 300, 90); stroke(c, col, w)
+    rrect(c, 215, 80, 190, 50, 16); fill_keep(c, NAVY); stroke(c, NAVY, 8)
+    rrect(c, -190, -110, 300, 200, 80); fill_keep(c, RED); stroke(c, NAVY, 13)
+    for wx in (-120, 50):
+        c.arc(wx, 95, 42, 0, 2 * math.pi); fill_keep(c, "#4A4480"); stroke(c, NAVY, 10)
+    _face(c, -40, -30, 42, "froh")
+    c.restore()

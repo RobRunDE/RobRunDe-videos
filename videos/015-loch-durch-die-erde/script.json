@@ -1,0 +1,52 @@
+{
+ "id": "015-loch-durch-die-erde",
+ "model": "eleven_v3",
+ "mood": "geheimnisvoll",
+ "musik": "m08_wissenschaft",
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "[curious] Was passiert eigentlich, wenn du ein Loch durch die ganze Erde bohrst und reinspringst? Kommst du auf der anderen Seite wieder raus?"
+  },
+  {
+   "scene": "bohren",
+   "text": "Erst mal bohren. Das tiefste Bohrloch der Welt ist gut zwölf Kilometer tief. Unten war es rund hundertachtzig Grad heiß. Dir fehlen noch über zwölftausend Kilometer."
+  },
+  {
+   "scene": "kern",
+   "text": "Und in der Mitte sind es über fünftausend Grad. Etwa so heiß wie auf der Sonne."
+  },
+  {
+   "scene": "magie",
+   "text": "Also stell dir einen Zaubertunnel vor: hitzefest und ohne Luft."
+  },
+  {
+   "scene": "fall",
+   "text": "Du springst und wirst immer schneller. In der Erdmitte rast du mit fast acht Kilometern pro Sekunde."
+  },
+  {
+   "scene": "loop",
+   "text": "[whispers] Und dann passiert etwas Verrücktes."
+  },
+  {
+   "scene": "bremse",
+   "text": "Ab der Mitte bremst dich die Schwerkraft wieder ab. Auf der anderen Seite bleibst du genau an der Oberfläche kurz stehen. Nach nur achtunddreißig Minuten."
+  },
+  {
+   "scene": "pendel",
+   "text": "Hältst du dich nicht fest, fällst du zurück. Hin und her, wie ein Pendel."
+  },
+  {
+   "scene": "luft",
+   "text": "Und mit Luft im Tunnel? Forscher haben gerechnet: Dann dauert es allein bis zur Mitte über ein Jahr."
+  },
+  {
+   "scene": "urteil",
+   "text": "Urteil: Gefährlich. Und zum Glück unmöglich."
+  },
+  {
+   "scene": "cta",
+   "text": "Folg mir für mehr Was-wenn!"
+  }
+ ]
+}

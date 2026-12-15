@@ -1,0 +1,48 @@
+{
+ "id": "014-alle-menschen-springen",
+ "model": "eleven_v3",
+ "mood": "verspielt",
+ "musik": "m02_verspielt",
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "[excited] Was passiert eigentlich, wenn alle Menschen der Welt gleichzeitig springen? Über acht Milliarden. Auf drei. Geht dann die Erde kaputt?"
+  },
+  {
+   "scene": "verteilt",
+   "text": "Erster Versuch: Jeder springt da, wo er gerade steht. Ergebnis: fast nichts. Rund um die Erde heben sich die Sprünge gegenseitig auf."
+  },
+  {
+   "scene": "ort",
+   "text": "Also alle an einen Ort! Dicht gedrängt passen wir ungefähr auf die Fläche von Los Angeles. Drei, zwei, eins …"
+  },
+  {
+   "scene": "atom",
+   "text": "Die Erde bewegt sich! Aber um weniger als die Breite eines Atoms. Und wenn alle landen, rückt sie wieder zurück."
+  },
+  {
+   "scene": "warum",
+   "text": "Der Grund: Die Erde ist mehr als zehn Billionen Mal schwerer als wir alle zusammen."
+  },
+  {
+   "scene": "loop",
+   "text": "[whispers] Aber ganz ohne Beben geht's nicht."
+  },
+  {
+   "scene": "beben",
+   "text": "Bei einem Experiment sprangen fünfzigtausend Festivalbesucher gleichzeitig. Messgeräte zeigten ein Mini-Beben, Stärke null Komma sechs."
+  },
+  {
+   "scene": "danach",
+   "text": "Das echte Problem käme wohl erst danach: Milliarden Menschen wollen gleichzeitig nach Hause. Vermutlich der größte Stau der Geschichte."
+  },
+  {
+   "scene": "urteil",
+   "text": "Urteil: Harmlos. Der Erde ist dein Hüpfer völlig egal."
+  },
+  {
+   "scene": "cta",
+   "text": "Teil das mit jemandem, der sofort mitspringen würde!"
+  }
+ ]
+}
