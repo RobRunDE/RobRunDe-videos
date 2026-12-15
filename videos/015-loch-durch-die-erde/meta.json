@@ -7,12 +7,14 @@
   "verdict": "GEFÄHRLICH",
   "mood": "geheimnisvoll",
   "caption": "Was wenn du durch die Erde fällst? 🕳️🌍 Ein Tunnel bis auf die andere Seite – und du wärst in nur 38 Minuten da. Würdest du springen? #waswenn #wusstestdu #fakten #wissenschaft #lernenmittiktok #physik #erde",
-  "status": "scheduled",
+  "status": "sent",
   "slot": "2026-12-15T18:37:00+01:00",
   "tts": "elevenlabs-connector",
   "duration_s": 58.7,
   "musik": "m08_wissenschaft",
   "lufs": -14.2,
   "credits": 501,
-  "buffer_post_id": "6b2100e48c694ca8126fb5ec"
+  "buffer_post_id": "6b2100e48c694ca8126fb5ec",
+  "tiktok_url": "https://tiktok.com/@waswenn_de/video/7719586210959691047",
+  "sent_at": "2026-12-15T18:38:46+01:00"
 }
