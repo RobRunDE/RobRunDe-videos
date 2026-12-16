@@ -1,0 +1,17 @@
+{
+  "id": "018-weihnachtsbaum-ganzes-jahr",
+  "title": "Was wenn dein Weihnachtsbaum das ganze Jahr stehen bleibt?",
+  "hook_col": "BLUE",
+  "hook_bg": "BG_SUN",
+  "main_object": "Weihnachtsbaum",
+  "verdict": "GEFÄHRLICH",
+  "mood": "gemuetlich",
+  "caption": "Was wenn dein Weihnachtsbaum das ganze Jahr steht? 🎄🔥 Erst rieselt es – dann wird es richtig gefährlich. Bitte nicht ausprobieren! Wie lange bleibt euer Baum stehen? #waswenn #wusstestdu #fakten #alltagswissen #lernenmittiktok #weihnachten #weihnachtsbaum",
+  "status": "rendered",
+  "slot": "2026-12-17T14:33:00+01:00",
+  "tts": "elevenlabs-connector",
+  "duration_s": 56.0,
+  "musik": "m10_morgen",
+  "lufs": -14.3,
+  "credits": 499
+}

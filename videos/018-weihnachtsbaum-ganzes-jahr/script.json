@@ -1,0 +1,52 @@
+{
+ "id": "018-weihnachtsbaum-ganzes-jahr",
+ "model": "eleven_v3",
+ "mood": "gemuetlich",
+ "musik": "m10_morgen",
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "[playfully] Was passiert eigentlich, wenn dein Weihnachtsbaum das ganze Jahr stehen bleibt? Spoiler: Das wird brenzlig."
+  },
+  {
+   "scene": "durst",
+   "text": "Tag eins: Dein Baum hat Durst. Zwei Meter Tanne trinken rund zwei Liter Wasser am Tag."
+  },
+  {
+   "scene": "gaeste",
+   "text": "Und er bringt Gäste mit. Laut einer norwegischen Uni stecken bis zu fünfundzwanzigtausend Insekten drin. Keine Sorge: Die sind harmlos und überleben drinnen nur kurz."
+  },
+  {
+   "scene": "wochen",
+   "text": "Nach ein, zwei Wochen trinkt er immer weniger. Und nach etwa vier Wochen ist meistens Schluss."
+  },
+  {
+   "scene": "nadeln",
+   "text": "Er trocknet aus und die Nadeln rieseln. Bei zwei Metern sind das rund vierhunderttausend Stück."
+  },
+  {
+   "scene": "loop",
+   "text": "[whispers] Aber das ist nicht das Schlimmste."
+  },
+  {
+   "scene": "feuer",
+   "text": "In einem Test einer US-Behörde stand ein trockener Baum nach weniger als sieben Sekunden in Flammen. Nach gut einer Minute war er verbrannt."
+  },
+  {
+   "scene": "vergleich",
+   "text": "Und ein gut gegossener Baum? Da ging die Flamme wieder aus."
+  },
+  {
+   "scene": "tipp",
+   "text": "Also: jeden Tag gießen, weg von der Heizung, und raus damit, sobald er trocken ist."
+  },
+  {
+   "scene": "urteil",
+   "text": "Urteil: Gefährlich. Bitte nicht ausprobieren!"
+  },
+  {
+   "scene": "cta",
+   "text": "Teil das mit jemandem, dessen Baum noch an Ostern steht!"
+  }
+ ]
+}

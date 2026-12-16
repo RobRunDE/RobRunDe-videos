@@ -35,7 +35,7 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | # | Was wenn … | Hauptobjekt | Quellen-Basis | Status |
 |---|---|---|---|---|
 | 24 | die Erde aufhört, sich zu drehen? | Erdkugel | NASA, ESA, Physik-Unis | produziert (002) |
-| 25 | alle Insekten verschwinden? | Biene | NABU, UBA, Studien (Krefeld-Studie) | offen |
+| 25 | alle Insekten verschwinden? | Biene | NABU, UBA, Studien (Krefeld-Studie) | produziert (019) |
 | 26 | der Mond verschwindet? | Mond | NASA, ESA | produziert (009) |
 | 27 | die Sonne 1 Minute ausgeht? | Sonne | NASA (8 Minuten Licht-Laufzeit), ESA | produziert (006) |
 | 28 | es einen Tag lang nicht regnet – weltweit? | Wolke | DWD, WMO | offen |
@@ -81,10 +81,12 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 64 | du auf dem Jupiter landen willst? | Jupiter | NASA, ESA | offen |
 | 65 | ein Blitz ins Flugzeug einschlägt? | Flugzeug (markenlos) | FAA, DLR, VDE | offen |
 | 66 | das GPS weltweit ausfällt? | Satellit + Karte | ESA (Galileo), NASA, BSI | offen |
-| 67 | dein Weihnachtsbaum das ganze Jahr stehen bleibt? | Weihnachtsbaum | Feuerwehrverbände (DFV), Forst-Unis | offen |
+| 67 | dein Weihnachtsbaum das ganze Jahr stehen bleibt? | Weihnachtsbaum | Feuerwehrverbände (DFV), Forst-Unis | produziert (018) |
 | 68 | alle Gletscher der Erde schmelzen? | Gletscher | AWI, IPCC, WGMS | offen |
 | 69 | es auf der Erde keinen Sauerstoff für 5 Sekunden gäbe? | Erdkugel + O2 | NASA, Chemie-Unis | offen |
 | 70 | Regentropfen so groß wie Fußbälle wären? | Regentropfen | DWD, NASA (GPM) | offen |
+| 71 | du eine Silvesterrakete auf dem Mond zündest? | Rakete + Mond | NASA, Chemie-Unis | offen |
+| 72 | der Weihnachtsmann alle Kinder in einer Nacht besucht? | Schlitten (generisch) | Physik-Unis, Scientific American | offen |
 
 ## Verworfen (nicht produzieren)
 - Fasten/„eine Woche nichts essen“ (Diät/Hungern), Energydrinks-Challenges, Luft anhalten, Schlafentzug als Challenge-Aufruf.

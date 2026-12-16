@@ -170,3 +170,27 @@ Format je Video: Aussage → Quelle 1, Quelle 2 (Abrufdatum). Nur was hier steht
 - **Ereignishorizont: nichts entkommt, nicht mal Licht.** → MPG 04.11.2022; ESO es1205.
 - **Kleine (stellare) zerreißen einen vor dem Horizont; bei 4,3 Mio. Sonnenmassen 12,8 s nach dem Horizont.** → NASA 06.05.2024; Universe Today 07.05.2024. Im Video: „laut NASA keine dreizehn Sekunden“.
 - **Nächstes bekanntes: Gaia BH21, ~650 Lichtjahre (neu seit 02.12.2026, Gaia DR4).** → ESA Cosmos „Gaia DR4: Black holes“ („the new closest known black hole to Earth“, „650 light-years“); Techlicious 03.12.2026; Futurism 08.12.2026. ACHTUNG: alte Angabe Gaia BH1 (~1.560 Lj) ist überholt. Gaia BH27 (~420 Lj) ist nur ein unbegutachteter Kandidat → nicht verwendet.
+
+## 018 – Was wenn dein Weihnachtsbaum das ganze Jahr stehen bleibt? (recherchiert 16.12.2026)
+- **~2 m hoher Baum trinkt rund 2 Liter Wasser am Tag.** → Öko-Test („Ein etwa zwei Meter hoher Baum braucht rund zwei Liter Wasser am Tag“, https://www.oekotest.de/bauen-wohnen/Mit-diesen-Tipps-haelt-Ihr-Weihnachtsbaum-bis-nach-Weihnachten-durch_13404_1.html); Purdue Extension FNR-423-W („two quarts of water a day for the first week“, 7-Fuß-Baum).
+- **Nach 1–2 Wochen trinkt er weniger.** → Purdue („take a lot of water the first week or two, then slow down“); Oregon State Extension; AccuWeather 23.11.2026.
+- **Hält etwa bis zu vier Wochen.** → Uni Ulm, idw 18.12.2017 („bis zu vier Wochen“); gartenjournal.net („bis zu vier Wochen frisch“).
+- **Bis zu 25.000 Insekten (Biologe Bjarte Jordal, Uni Bergen).** → Salzburg24 16.12.2024; leinetal24/Berliner Kurier (gleiche Zahl, nur Suchtreffer). Andere Quellen nennen weniger (Iowa State: einzelne bis mehrere Hundert bei Befall) → im Video „laut einer norwegischen Uni … bis zu“.
+- **Harmlos, überleben drinnen nur kurz.** → Iowa State Extension („harmless“, „quickly die of starvation or desiccation“); Illinois Extension 04.12.2026 („will likely be harmless“); Salzburg24.
+- **Baum trocknet aus, Nadeln fallen.** → nau.ch/Keystone-SDA 06.12.2024; South Dakota State Extension.
+- **2-m-Baum hat rund 400.000 Nadeln.** → Salzburg24 20.12.2018 („durchschnittlich 400.000 Nadeln“); ZDFheute 07.01.2026 („über 400.000 Nadeln“).
+- **Trockener Baum: in < 7 s in Flammen, nach gut 1 Minute verbrannt; gut gegossener: Flamme geht aus.** → NIST 2010 („less than 7 seconds“, „slightly more than a minute“, „the flame soon dies“); NIST Holiday Fire Safety 2017 (gegossener Baum „did not ignite when exposed to the same ignition source“). Vergleichbar: Salzburg24 17.12.2024 (BVS OÖ: ca. 10 s bis Vollbrand), ZDFheute (nach 2 Min. heruntergebrannt).
+- **Tipps: täglich gießen, weg von der Heizung, raus, wenn trocken.** → Uni Ulm; Purdue; NIST („Get rid of the tree after Christmas or when it is dry“); AccuWeather.
+- Sicherheitsthema → „Bitte nicht ausprobieren“ gesprochen + eingeblendet. Urteil GEFÄHRLICH.
+
+## 019 – Was wenn alle Insekten verschwinden? (recherchiert 16.12.2026)
+- **Weizen, Reis, Mais brauchen keine Insekten.** → Our World in Data „Pollinator dependence“ („do not rely on bees and butterflies at all“); Insektenatlas 2020, S. 44 („Mais, Reis und Weizen nicht in Gefahr“).
+- **Kirschen, Mandeln, Melonen: starke Einbußen.** → Insektenatlas 2020/Böll (Kirschen −40 %, Mandeln > −90 %); NABU (Kirschen, Wassermelonen); OWID (Melonen voll abhängig). Prozentzahlen nur eine Ursprungsquelle → nicht im Video. Gesamtmenge fiele nur um ~5–8 % (OWID) bzw. ~6 % (Insektenatlas).
+- **Kakao braucht Insekten → ohne sie keine Früchte.** → Uni Göttingen 28.09.2020 („benötigt Fremdbestäubung durch Insekten, um Früchte zu produzieren“); Uni Göttingen 14.09.2022 („Ohne Insekten geht es nicht“); OWID („a world without chocolate“). Welche Art bestäubt, ist umstritten (Gnitzen/Ameisen/Fliegen) → nicht genannt.
+- **Insekten beseitigen Kot und tote Tiere.** → Live Science („from leaf litter to corpses“); BASF-Magazin („Kot, verwelkte Pflanzen … oder tote Tiere“); WWF-Magazin 03/23; Insektenatlas („mit Dungplatten übersät“).
+- **Australien: heimische Käfer kamen mit Rinderdung nicht klar, Fladen blieben Monate liegen, neue Mistkäfer eingeführt.** → CSIRO Dung beetles; CSIROpedia („remain for many months, even years“); National Museum of Australia; Discover Wildlife.
+- **Vögeln, Fröschen, Eidechsen fehlt Futter.** → National Geographic; WEF 02/2019 („insect-eating frogs, lizards and birds“); Live Science.
+- **Etwa drei Viertel der Blütenpflanzen von Insekten bestäubt.** → National Geographic („About three-fourths“); Spektrum 14.10.2021 (~80 % der Wild- und Nutzpflanzen); WWF (vier Fünftel). Im Video „etwa drei Viertel“.
+- **Fluginsekten-Biomasse in 63 deutschen Schutzgebieten in 27 Jahren um > 75 % gesunken (Krefeld-Studie, PLOS ONE 2017).** → National Geographic; BASF-Magazin. Kritik: viele Standorte nur einmal untersucht → im Video „laut einer Studie“.
+- **Tipp: seltener mähen, wilde Ecke.** → Öko-Test („Seltener mähen“, „wilde Ecke“); Spektrum 16.04.2019 („Lieber seltener mähen“); BASF-Magazin (Sverdrup-Thygeson).
+- Gedankenexperiment. Urteil GEFÄHRLICH.

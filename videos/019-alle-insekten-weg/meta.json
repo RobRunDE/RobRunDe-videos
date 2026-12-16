@@ -1,0 +1,17 @@
+{
+  "id": "019-alle-insekten-weg",
+  "title": "Was wenn alle Insekten verschwinden?",
+  "hook_col": "ORA",
+  "hook_bg": "BG_MINT",
+  "main_object": "Biene + Mistkäfer",
+  "verdict": "GEFÄHRLICH",
+  "mood": "verspielt",
+  "caption": "Was wenn alle Insekten verschwinden? 🐝 Keine Mückenstiche mehr – aber auch keine Schokolade. Auf welches Insekt könntest du trotzdem verzichten? #waswenn #wusstestdu #fakten #wissenschaft #lernenmittiktok #insekten #natur",
+  "status": "rendered",
+  "slot": "2026-12-17T18:37:00+01:00",
+  "tts": "elevenlabs-connector",
+  "duration_s": 59.2,
+  "musik": "m07_lofi",
+  "lufs": -13.9,
+  "credits": 496
+}

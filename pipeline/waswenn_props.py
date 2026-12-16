@@ -1765,3 +1765,297 @@ def vacuum_cleaner(c, x, y, s, t=0.0):
         c.arc(wx, 95, 42, 0, 2 * math.pi); fill_keep(c, "#4A4480"); stroke(c, NAVY, 10)
     _face(c, -40, -30, 42, "froh")
     c.restore()
+
+
+# ---------- Weihnachtsbaum (ab Video 018) ----------
+BAUBLES = [RED, SUN, BLUE, ORA, LILA, WHITE]
+
+
+def flame(c, x, y, s, t=0.0, ph=0.0, face=None):
+    """Comic-Flamme, Ursprung unten Mitte, ca. 260*s hoch."""
+    if s <= .01: return
+    c.save(); c.translate(x, y); c.scale(s * (1 + .05 * math.sin(t * 11 + ph)), s * (1 + .10 * math.sin(t * 9 + ph * 2))); _lj(c)
+    for k, col in ((1.0, RED), (.70, ORA), (.42, SUN)):
+        w = math.sin(t * 8 + ph) * 16 * k
+        c.new_path(); c.move_to(0, 0)
+        c.curve_to(-130 * k, 0, -120 * k, -120 * k, -70 * k, -165 * k); c.curve_to(-62 * k, -130 * k, -44 * k, -120 * k, -36 * k, -125 * k)
+        c.curve_to(-40 * k, -190 * k, -5 * k + w, -230 * k, 14 * k + w, -270 * k); c.curve_to(20 * k, -200 * k, 60 * k, -180 * k, 66 * k, -130 * k)
+        c.curve_to(80 * k, -135 * k, 88 * k, -150 * k, 88 * k, -165 * k); c.curve_to(130 * k, -110 * k, 120 * k, 0, 0, 0); c.close_path()
+        fill_keep(c, col)
+        stroke(c, NAVY, 12) if k == 1.0 else c.new_path()
+    if face: _face(c, 0, -70, 40, face)
+    c.restore()
+
+
+def xmas_tree(c, x, y, s, t=0.0, dry=0.0, bare=0.0, deco=1.0, face="froh", look=(0, 0), water=1.0, stand=True):
+    """Weihnachtsbaum (Standfuß bei y, ca. 820*s hoch). dry 0..1 grün→braun, bare 0..1 Nadeln weg (Gerippe)."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    c.rotate(math.sin(t * 1.8) * .012)
+    g1 = _mix("#1FA85A", "#B5793A", dry); g2 = _mix("#36CC77", "#D39A55", dry)
+    rrect(c, -26, -190 - 520 * bare, 52, 170 + 520 * bare, 10); fill_keep(c, "#8B5A3C"); stroke(c, NAVY, 10)
+    if bare > .02:
+        for k in range(7):
+            yy = -200 - k * 72; L = (250 - k * 30) * clamp(bare * 1.6)
+            for sx in (-1, 1):
+                for col, w in ((NAVY, 26), ("#8B5A3C", 11)): c.move_to(0, yy); c.line_to(sx * L, yy + 55 - k * 4); stroke(c, col, w)
+    al = 1 - bare
+    if al > .02:
+        c.push_group()
+        for (top, bot, w) in ((-430, -140, 290), (-600, -320, 235), (-760, -500, 175)):
+            def tri(dx=0, dy=0):
+                c.new_path(); c.move_to(dx, top + dy); c.line_to(w + dx, bot + dy)
+                n = 5
+                for k in range(n):
+                    xa = w - (k + .5) * 2 * w / n; xb = w - (k + 1) * 2 * w / n
+                    c.curve_to(xa + w / n * .5 + dx, bot + 44 + dy, xa - w / n * .5 + dx, bot + 44 + dy, xb + dx, bot + dy)
+                c.close_path()
+            tri(10, 12); fill(c, NAVY); tri(); fill_keep(c, g1); stroke(c, NAVY, 13)
+            c.move_to(-w * .12, top + 70); c.line_to(-w * .52, bot - 34); stroke(c, g2, 18)
+        if deco > 0:
+            for k, (bx, by) in enumerate(((-190, -150), (-70, -120), (90, -135), (205, -165), (-120, -330), (130, -335), (-95, -505), (80, -515))):
+                r = 30 * deco; sw = math.sin(t * 2.5 + k) * 5
+                c.arc(bx + sw, by + 14, r, 0, 2 * math.pi); fill_keep(c, BAUBLES[k % 6]); stroke(c, NAVY, 8)
+                c.arc(bx + sw - r * .3, by + 14 - r * .3, r * .2, 0, 2 * math.pi); fill(c, WHITE)
+        if face: _face(c, 0, -285, 62, face, look)
+        c.pop_group_to_source(); c.paint_with_alpha(clamp(al * 1.4))
+    if deco > 0: star(c, 0, -775, 72 * deco, t)
+    if stand:
+        rrect(c, -130, -58, 260, 100, 26); fill_keep(c, RED); stroke(c, NAVY, 12)
+        if water > 0: rrect(c, -108, -40 + 60 * (1 - water), 216, max(8, 62 * water), 12); fill(c, "#7FC8FF")
+    c.restore()
+
+
+def needles(c, x, y, w, h, t, n=40, col="#B5793A", seed=0):
+    """Rieselnde Nadeln im Rechteck (x = Mitte, y = oben)."""
+    _lj(c)
+    for k in range(n):
+        ph = (t * (.35 + (k % 5) * .06) + k * .618 + seed) % 1
+        nx = x - w / 2 + (k * 137 + seed * 53) % w + math.sin(t * 3 + k) * 12; ny = y + h * ph; a = k * 1.3 + t * 2
+        for cc, ww in ((NAVY, 13), (col, 7)): c.move_to(nx, ny); c.line_to(nx + 26 * math.cos(a), ny + 26 * math.sin(a)); stroke(c, cc, ww)
+
+
+def needle_pile(c, x, y, w, h, col="#B5793A"):
+    if h < 3: return
+    _lj(c); c.new_path(); c.move_to(x - w / 2, y); c.curve_to(x - w * .3, y - h * .5, x - w * .15, y - h, x, y - h); c.curve_to(x + w * .15, y - h, x + w * .3, y - h * .5, x + w / 2, y); c.close_path()
+    fill_keep(c, col); stroke(c, NAVY, 11)
+    for k in range(26):
+        u = (k * .618) % 1; px = x + (u - .5) * w * .8; py = y - 8 - (1 - abs(u - .5) * 2) * h * .75 * ((k * .37) % 1); a = k * 1.9
+        c.move_to(px, py); c.line_to(px + 22 * math.cos(a), py - abs(9 * math.sin(a))); stroke(c, "#7A4A20", 6)
+
+
+def watering_can(c, x, y, s, t=0.0, pour=0.0, col=BLUE):
+    """Gießkanne, Tülle nach links; pour 0..1 gießt."""
+    c.save(); c.translate(x, y); c.rotate(-.5 * pour); c.scale(s, s); _lj(c)
+    c.new_sub_path(); c.arc(110, -20, 80, -1.4, 1.4); stroke(c, NAVY, 40); c.new_sub_path(); c.arc(110, -20, 80, -1.4, 1.4); stroke(c, col, 18)
+    for cc, w in ((NAVY, 52), (col, 28)): c.move_to(-80, 60); c.line_to(-240, -80); stroke(c, cc, w)
+    c.save(); c.translate(-250, -92); c.rotate(-.85); rrect(c, -52, -22, 104, 44, 14); fill_keep(c, SUN); stroke(c, NAVY, 10); c.restore()
+    rrect(c, -110, -110, 220, 220, 34); fill_keep(c, col); stroke(c, NAVY, 13)
+    _face(c, 0, -20, 44, "froh")
+    c.restore()
+
+
+def tannin_drops(c, x, y0, y1, t, n=6):
+    """Wassertropfen-Strahl von y0 nach y1."""
+    for k in range(n):
+        ph = (t * 1.6 + k / n) % 1; tear_drop(c, x + math.sin(k * 2.4) * 22, y0 + (y1 - y0) * ph, 17)
+
+
+def radiator(c, x, y, s, t=0.0):
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    for k in range(5): rrect(c, -190 + k * 78, -130, 64, 260, 28); fill_keep(c, WHITE); stroke(c, NAVY, 11)
+    for k in range(3):
+        xx = -110 + k * 110
+        for cc, w in ((NAVY, 24), (ORA, 12)):
+            c.move_to(xx, -165)
+            for i in range(1, 14): c.line_to(xx + math.sin(i * .7 + t * 6) * 16, -165 - i * 9)
+            stroke(c, cc, w)
+    c.restore()
+
+
+# ---------- Insekten (ab Video 019) ----------
+def bee(c, x, y, s, t=0.0, ph=0.0, mood="froh", flip=False, a=1.0):
+    """Biene (Seitenansicht), schwirrt."""
+    if a <= .01 or s <= .01: return
+    c.push_group()
+    c.save(); c.translate(x, y + math.sin(t * 6 + ph) * 10 * s); c.scale(-s if flip else s, s); c.rotate(math.sin(t * 3 + ph) * .08); _lj(c)
+    f = .55 + .45 * abs(math.sin(t * 26 + ph))
+    for dx, r in ((-30, -.35), (25, .15)):
+        c.save(); c.translate(dx, -62); c.rotate(r); c.scale(.55, f); c.arc(0, -62, 68, 0, 2 * math.pi); c.restore(); fill_keep(c, hexc("#DDF3FF", .9)); stroke(c, NAVY, 8)
+    c.move_to(-105, 5); c.line_to(-142, 12); stroke(c, NAVY, 13)
+    def body(): c.save(); c.scale(1.45, 1); c.new_sub_path(); c.arc(0, 0, 75, 0, 2 * math.pi); c.restore()
+    body(); fill(c, SUN); c.save(); body(); c.clip()
+    for bx in (-70, -18): c.rectangle(bx - 14, -90, 28, 180); fill(c, NAVY)
+    c.restore(); body(); stroke(c, NAVY, 12)
+    for sx in (0, 26):
+        c.move_to(60 + sx, -62); c.curve_to(70 + sx, -100, 92 + sx, -108, 104 + sx, -100); stroke(c, NAVY, 8); c.arc(106 + sx, -100, 9, 0, 2 * math.pi); fill(c, NAVY)
+    _face(c, 58, -12, 32, mood, (1, 0))
+    c.restore(); c.pop_group_to_source(); c.paint_with_alpha(clamp(a))
+
+
+def mosquito(c, x, y, s, t=0.0, ph=0.0, flip=False, a=1.0):
+    if a <= .01 or s <= .01: return
+    c.push_group()
+    c.save(); c.translate(x + math.sin(t * 5 + ph) * 10, y + math.cos(t * 7 + ph) * 8); c.scale(-s if flip else s, s); _lj(c)
+    for k in range(3): c.move_to(-10 + k * 16, 20); c.line_to(-30 + k * 26, 62); c.line_to(-44 + k * 34, 100); stroke(c, NAVY, 7)
+    f = .5 + .5 * abs(math.sin(t * 30 + ph))
+    c.save(); c.translate(-12, -30); c.rotate(-.5); c.scale(.4, f); c.arc(0, -62, 64, 0, 2 * math.pi); c.restore(); fill_keep(c, hexc("#DDF3FF", .9)); stroke(c, NAVY, 7)
+    c.save(); c.rotate(.2); c.scale(2.1, .75); c.arc(-14, 0, 34, 0, 2 * math.pi); c.restore(); fill_keep(c, "#9C96C2"); stroke(c, NAVY, 9)
+    c.move_to(78, 6); c.line_to(138, 46); stroke(c, NAVY, 8)
+    c.arc(52, -8, 36, 0, 2 * math.pi); fill_keep(c, "#9C96C2"); stroke(c, NAVY, 9)
+    c.arc(60, -14, 13, 0, 2 * math.pi); fill_keep(c, WHITE); stroke(c, NAVY, 5); c.arc(63, -13, 6, 0, 2 * math.pi); fill(c, NAVY)
+    c.restore(); c.pop_group_to_source(); c.paint_with_alpha(clamp(a))
+
+
+def butterfly(c, x, y, s, t=0.0, ph=0.0, col=LILA, a=1.0):
+    if a <= .01 or s <= .01: return
+    c.push_group()
+    c.save(); c.translate(x, y + math.sin(t * 4 + ph) * 12); c.scale(s, s); _lj(c); f = .35 + .65 * abs(math.sin(t * 7 + ph))
+    for sx in (-1, 1):
+        c.save(); c.scale(sx * f, 1)
+        c.arc(62, -38, 56, 0, 2 * math.pi); fill_keep(c, col); stroke(c, NAVY, 10); c.arc(48, 42, 40, 0, 2 * math.pi); fill_keep(c, ORA); stroke(c, NAVY, 10)
+        c.arc(64, -40, 18, 0, 2 * math.pi); fill(c, SUN); c.restore()
+        c.move_to(0, -62); c.curve_to(sx * 8, -90, sx * 24, -100, sx * 34, -98); stroke(c, NAVY, 7)
+    rrect(c, -14, -66, 28, 136, 14); fill_keep(c, "#4A4480"); stroke(c, NAVY, 8)
+    c.restore(); c.pop_group_to_source(); c.paint_with_alpha(clamp(a))
+
+
+def flower(c, x, y, s, t=0.0, col=RED, wilt=0.0, stem=240, face="froh", ph=0.0):
+    """Blume, Stielfuß bei y. wilt 0..1 lässt sie hängen und ausbleichen."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    b = math.sin(t * 2 + ph) * 8 + wilt * 55; hy = -stem + wilt * 90
+    for cc, w in ((NAVY, 26), (_mix(GRN, "#9A8A4A", wilt), 12)): c.move_to(0, 0); c.curve_to(0, -stem * .5, 0, -stem * 1.05, b, hy); stroke(c, cc, w)
+    c.save(); c.translate(30, -stem * .4); c.rotate(-.5 + wilt); c.scale(1.6, .7); c.arc(10, 0, 26, 0, 2 * math.pi); c.restore(); fill_keep(c, _mix(GRN, "#9A8A4A", wilt)); stroke(c, NAVY, 8)
+    c.translate(b, hy); c.rotate(wilt * 1.1 + math.sin(t * 2 + ph) * .05)
+    for k in range(7):
+        a = k * 2 * math.pi / 7; c.arc(62 * math.cos(a), 62 * math.sin(a), 38, 0, 2 * math.pi); fill_keep(c, _mix(col, "#B9AFA0", wilt)); stroke(c, NAVY, 9)
+    c.arc(0, 0, 52, 0, 2 * math.pi); fill_keep(c, SUN); stroke(c, NAVY, 9); _face(c, 0, -8, 27, face if wilt < .5 else "schock")
+    c.restore()
+
+
+def bread(c, x, y, s, t=0.0, face="froh"):
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    rrect(c, -150, -80, 300, 170, 75); fill_keep(c, "#D9934A"); stroke(c, NAVY, 13)
+    for k in (-1, 0, 1): c.move_to(k * 78 - 18, -62); c.line_to(k * 78 + 18, -22); stroke(c, "#FFE2AE", 16)
+    _face(c, 0, 22, 40, face); c.restore()
+
+
+def corn(c, x, y, s, t=0.0, face="froh"):
+    c.save(); c.translate(x, y); c.rotate(.15); c.scale(s, s); _lj(c)
+    rrect(c, -62, -165, 124, 290, 60); fill_keep(c, SUN); stroke(c, NAVY, 12)
+    for i in range(3):
+        for j in range(6): c.arc(-34 + i * 34, -125 + j * 36, 11, 0, 2 * math.pi); fill(c, "#F0AE1B")
+    for sx in (-1, 1):
+        c.new_path(); c.move_to(0, 150); c.curve_to(sx * 130, 110, sx * 120, -10, sx * 84, -70); c.curve_to(sx * 60, 20, sx * 30, 70, 0, 150); c.close_path(); fill_keep(c, GRN); stroke(c, NAVY, 11)
+    _face(c, 0, -60, 34, face); c.restore()
+
+
+def rice_bowl(c, x, y, s, t=0.0, face="froh"):
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    c.new_path(); c.arc(0, -10, 128, math.pi, 2 * math.pi); c.close_path(); fill_keep(c, WHITE); stroke(c, NAVY, 12)
+    for k in range(14): q = k * 1.7; c.move_to(-90 + (k * 53) % 180, -24 - (k * 29) % 62); c.rel_line_to(12 * math.cos(q), 8 * math.sin(q)); stroke(c, "#C9D2E6", 8)
+    c.new_path(); c.move_to(-150, -14); c.line_to(150, -14); c.curve_to(140, 80, 80, 120, 0, 120); c.curve_to(-80, 120, -140, 80, -150, -14); c.close_path(); fill_keep(c, BLUE); stroke(c, NAVY, 13)
+    _face(c, 0, 34, 38, face); c.restore()
+
+
+def cherries(c, x, y, s, t=0.0, face="froh"):
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    for sx in (-1, 1): c.move_to(20, -170); c.curve_to(sx * 40, -120, sx * 70, -80, sx * 72, -20); stroke(c, NAVY, 13)
+    c.save(); c.translate(70, -170); c.rotate(.2); c.scale(1.8, .8); c.arc(0, 0, 34, 0, 2 * math.pi); c.restore(); fill_keep(c, GRN); stroke(c, NAVY, 10)
+    for sx in (-1, 1): c.arc(sx * 74, 40, 74, 0, 2 * math.pi); fill_keep(c, RED); stroke(c, NAVY, 12); _face(c, sx * 74, 34, 32, face)
+    c.restore()
+
+
+def almond(c, x, y, s, t=0.0, face="froh"):
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    c.new_path(); c.move_to(0, -135); c.curve_to(120, -50, 115, 110, 0, 125); c.curve_to(-115, 110, -120, -50, 0, -135); c.close_path(); fill_keep(c, "#B8703A"); stroke(c, NAVY, 12)
+    for k in (-1, 0, 1): c.move_to(k * 14, -92); c.curve_to(k * 62, -30, k * 62, 60, k * 24, 102); stroke(c, hexc("#8A4B20", .8), 7)
+    _face(c, 0, 10, 40, face); c.restore()
+
+
+def melon(c, x, y, s, t=0.0, face="froh"):
+    """Wassermelonen-Scheibe."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    for r, col in ((165, GRN), (138, "#E9FFD9"), (120, RED)):
+        c.new_path(); c.arc(0, -60, r, 0, math.pi); c.close_path(); fill(c, col)
+    c.new_path(); c.arc(0, -60, 165, 0, math.pi); c.close_path(); stroke(c, NAVY, 13)
+    for sx, sy in ((-80, -30), (80, -30), (-62, 22), (62, 22), (0, 42)): c.save(); c.translate(sx, sy); c.scale(.6, 1); c.arc(0, 0, 11, 0, 2 * math.pi); c.restore(); fill(c, NAVY)
+    _face(c, 0, -22, 36, face); c.restore()
+
+
+def choc_bar(c, x, y, s, t=0.0, face="froh", a=1.0):
+    """Schokoladentafel (markenlos)."""
+    if a <= .01: return
+    c.push_group(); c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    rrect(c, -138, -188, 300, 400, 22); fill(c, NAVY); rrect(c, -150, -200, 300, 400, 22); fill_keep(c, "#7A4526"); stroke(c, NAVY, 13)
+    for i in range(3):
+        for j in range(4): rrect(c, -136 + i * 93, -186 + j * 94, 85, 86, 12); fill_keep(c, "#935632"); stroke(c, "#5A2F17", 6)
+    _face(c, 0, -20, 62, face); c.restore(); c.pop_group_to_source(); c.paint_with_alpha(clamp(a))
+
+
+def cow(c, x, y, s, t=0.0, flip=False, mood="froh"):
+    """Comic-Kuh (Seitenansicht)."""
+    c.save(); c.translate(x, y); c.scale(-s if flip else s, s); _lj(c)
+    c.move_to(-170, -70); c.curve_to(-215, -40, -205, 20, -198 + math.sin(t * 4) * 16, 50); stroke(c, NAVY, 13)
+    for lx in (-130, -85, 70, 115): rrect(c, lx - 19, 30, 38, 115, 12); fill_keep(c, WHITE); stroke(c, NAVY, 10); rrect(c, lx - 19, 122, 38, 26, 8); fill(c, NAVY)
+    def b(): rrect(c, -175, -110, 340, 180, 70)
+    b(); fill(c, WHITE); c.save(); b(); c.clip()
+    for px, py, r in ((-110, -70, 58), (20, 20, 50), (80, -95, 48)): c.arc(px, py, r, 0, 2 * math.pi); fill(c, "#4A4480")
+    c.restore(); b(); stroke(c, NAVY, 13)
+    for sx in (-1, 1): c.move_to(195 + sx * 48, -195); c.curve_to(195 + sx * 66, -220, 195 + sx * 62, -240, 195 + sx * 50, -250); stroke(c, NAVY, 18)
+    rrect(c, 115, -215, 160, 150, 60); fill_keep(c, WHITE); stroke(c, NAVY, 12)
+    _face(c, 195, -165, 42, "neutral" if mood == "froh" else mood)
+    rrect(c, 125, -125, 140, 74, 34); fill_keep(c, "#FFB3C4"); stroke(c, NAVY, 10)
+    for sx in (-1, 1): c.arc(195 + sx * 28, -90, 8, 0, 2 * math.pi); fill(c, NAVY)
+    c.restore()
+
+
+def cow_pat(c, x, y, s, t=0.0, face=None):
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    for yy, w, h in ((0, 130, 46), (-32, 92, 40), (-60, 52, 34)):
+        c.save(); c.translate(0, yy); c.scale(w / h, 1); c.arc(0, 0, h, 0, 2 * math.pi); c.restore(); fill_keep(c, "#8B5A2B"); stroke(c, NAVY, 10)
+    if face: _face(c, 0, -14, 30, face)
+    c.restore()
+
+
+def dung_beetle(c, x, y, s, t=0.0, flip=False):
+    """Mistkäfer rollt eine Kugel (nach rechts)."""
+    c.save(); c.translate(x, y); c.scale(-s if flip else s, s); _lj(c)
+    c.save(); c.translate(120, -20); c.rotate(t * 2.4); c.arc(0, 0, 88, 0, 2 * math.pi); fill_keep(c, "#8B5A2B"); stroke(c, NAVY, 12)
+    for k in range(5): c.arc(48 * math.cos(k * 1.3), 48 * math.sin(k * 1.3), 10, 0, 2 * math.pi); fill(c, "#6A411C")
+    c.restore()
+    for k in range(3): c.move_to(-60 + k * 34, 30); c.line_to(-78 + k * 44 + math.sin(t * 12 + k * 2) * 10, 68); stroke(c, NAVY, 9)
+    c.save(); c.translate(-40, 0); c.rotate(-.12); c.scale(1.35, .9); c.arc(0, 0, 58, 0, 2 * math.pi); c.restore(); fill_keep(c, "#3D57B8"); stroke(c, NAVY, 11)
+    c.move_to(-100, -24); c.curve_to(-60, -46, -20, -44, 10, -30); stroke(c, "#7F97EE", 9)
+    c.arc(38, -8, 32, 0, 2 * math.pi); fill_keep(c, "#2E4391"); stroke(c, NAVY, 9); _face(c, 36, -14, 18, "froh", (1, 0))
+    c.restore()
+
+
+def frog(c, x, y, s, t=0.0, mood="schock"):
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    for sx in (-1, 1): c.save(); c.translate(sx * 92, 62); c.scale(1.5, .8); c.arc(0, 0, 36, 0, 2 * math.pi); c.restore(); fill_keep(c, GRN); stroke(c, NAVY, 10)
+    c.save(); c.scale(1.2, 1); c.arc(0, 0, 92, 0, 2 * math.pi); c.restore(); fill_keep(c, "#4FD487"); stroke(c, NAVY, 12)
+    for sx in (-1, 1):
+        c.arc(sx * 54, -82, 38, 0, 2 * math.pi); fill_keep(c, "#4FD487"); stroke(c, NAVY, 11); c.arc(sx * 54, -84, 22, 0, 2 * math.pi); fill_keep(c, WHITE); stroke(c, NAVY, 6); c.arc(sx * 54, -82, 9, 0, 2 * math.pi); fill(c, NAVY)
+    if mood == "schock": c.save(); c.translate(0, 18); c.scale(1.2, 1); c.arc(0, 0, 20, 0, 2 * math.pi); c.restore(); fill_keep(c, "#8B1E3F"); stroke(c, NAVY, 8)
+    else: c.arc(0, -6, 52, .15 * math.pi, .85 * math.pi); stroke(c, NAVY, 10)
+    c.restore()
+
+
+def lizard(c, x, y, s, t=0.0, flip=False):
+    c.save(); c.translate(x, y); c.scale(-s if flip else s, s); _lj(c); w = math.sin(t * 4) * 18
+    for cc, ww in ((NAVY, 54), (ORA, 32)): c.move_to(-90, 10); c.curve_to(-170, 30, -190, -40 + w, -260, -20 + w); stroke(c, cc, ww)
+    for lx in (-70, 60):
+        for cc, ww in ((NAVY, 32), (ORA, 14)): c.move_to(lx, 25); c.line_to(lx + 22, 78); stroke(c, cc, ww)
+    rrect(c, -120, -38, 230, 80, 38); fill_keep(c, ORA); stroke(c, NAVY, 11)
+    for k in range(4): c.arc(-80 + k * 42, -14, 9, 0, 2 * math.pi); fill(c, RED)
+    c.save(); c.translate(135, -28); c.scale(1.25, 1); c.arc(0, 0, 54, 0, 2 * math.pi); c.restore(); fill_keep(c, ORA); stroke(c, NAVY, 11); _face(c, 142, -42, 28, "schock", (1, 0))
+    c.restore()
+
+
+def mower(c, x, y, s, t=0.0, col=RED):
+    """Rasenmäher (markenlos)."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c)
+    for cc, w in ((NAVY, 34), ("#9C96C2", 15)): c.move_to(-90, -30); c.line_to(-250, -230); c.line_to(-300, -230); stroke(c, cc, w)
+    rrect(c, -70, -120, 140, 90, 22); fill_keep(c, "#4A4480"); stroke(c, NAVY, 11); rrect(c, -150, -60, 300, 100, 34); fill_keep(c, col); stroke(c, NAVY, 13)
+    for wx in (-100, 100): c.arc(wx, 46, 42, 0, 2 * math.pi); fill_keep(c, WHITE); stroke(c, NAVY, 15); c.arc(wx, 46, 10, 0, 2 * math.pi); fill(c, NAVY)
+    c.restore()
