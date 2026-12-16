@@ -130,5 +130,16 @@
     "behebung": null,
     "details": "sent 14:34:45 (+1:45 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 54,4 s = Repo 54,4 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
     "tiktok_url": "https://tiktok.com/@waswenn_de/video/7719894446136904993"
+  },
+  {
+    "zeit": "2026-12-16T18:52:51+01:00",
+    "post_id": "6b2100e5e8a49a7f8b84ae80",
+    "slot": "2026-12-16T18:37:00+01:00",
+    "video": "017-schwarzes-loch",
+    "ok": true,
+    "fehler": null,
+    "behebung": null,
+    "details": "sent 18:38:47 (+1:47 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 65,2 s = Repo 65,2 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
+    "tiktok_url": "https://tiktok.com/@waswenn_de/video/7719957340400717095"
   }
 ]

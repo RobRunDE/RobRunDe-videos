@@ -7,12 +7,14 @@
   "verdict": "GEFÄHRLICH",
   "mood": "geheimnisvoll",
   "caption": "Was wenn du in ein Schwarzes Loch fällst? 🕳️🚀 Du wirst zur Nudel – und deine Freunde sehen etwas ganz anderes. Was hättest du erwartet? #waswenn #wusstestdu #wissenschaft #fakten #lernenmittiktok #weltall #schwarzesloch",
-  "status": "scheduled",
+  "status": "sent",
   "slot": "2026-12-16T18:37:00+01:00",
   "tts": "elevenlabs-connector",
   "duration_s": 65.2,
   "musik": "m03_geheimnisvoll",
   "lufs": -14.3,
   "credits": 534,
-  "buffer_post_id": "6b2100e5e8a49a7f8b84ae80"
+  "buffer_post_id": "6b2100e5e8a49a7f8b84ae80",
+  "tiktok_url": "https://tiktok.com/@waswenn_de/video/7719957340400717095",
+  "sent_at": "2026-12-16T18:38:47+01:00"
 }
