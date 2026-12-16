@@ -120,5 +120,19 @@
     "buffer_post_id": "6b2100e5e8a49a7f8b84ae80",
     "title": "Was wenn du in ein Schwarzes Loch fällst?",
     "status": "scheduled"
+  },
+  {
+    "id": "018-weihnachtsbaum-ganzes-jahr",
+    "slot": "2026-12-17T14:33:00+01:00",
+    "buffer_post_id": "6b22521f3f3ab671213123e2",
+    "title": "Was wenn dein Weihnachtsbaum das ganze Jahr stehen bleibt?",
+    "status": "scheduled"
+  },
+  {
+    "id": "019-alle-insekten-weg",
+    "slot": "2026-12-17T18:37:00+01:00",
+    "buffer_post_id": "6b22521f5fb06e4363d53ec3",
+    "title": "Was wenn alle Insekten verschwinden?",
+    "status": "scheduled"
   }
 ]

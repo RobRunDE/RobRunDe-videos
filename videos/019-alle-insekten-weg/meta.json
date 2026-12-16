@@ -7,11 +7,12 @@
   "verdict": "GEFÄHRLICH",
   "mood": "verspielt",
   "caption": "Was wenn alle Insekten verschwinden? 🐝 Keine Mückenstiche mehr – aber auch keine Schokolade. Auf welches Insekt könntest du trotzdem verzichten? #waswenn #wusstestdu #fakten #wissenschaft #lernenmittiktok #insekten #natur",
-  "status": "rendered",
+  "status": "scheduled",
   "slot": "2026-12-17T18:37:00+01:00",
   "tts": "elevenlabs-connector",
   "duration_s": 59.2,
   "musik": "m07_lofi",
   "lufs": -13.9,
-  "credits": 496
+  "credits": 496,
+  "buffer_post_id": "6b22521f5fb06e4363d53ec3"
 }
