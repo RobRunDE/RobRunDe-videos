@@ -119,5 +119,16 @@
     "behebung": null,
     "details": "sent 18:38:46 (+1:46 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 58,7 s = Repo 58,7 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
     "tiktok_url": "https://tiktok.com/@waswenn_de/video/7719586210959691047"
+  },
+  {
+    "zeit": "2026-12-16T14:49:11+01:00",
+    "post_id": "6b2100e4e8a49a7f8b84ae7d",
+    "slot": "2026-12-16T14:33:00+01:00",
+    "video": "016-schnee-essen",
+    "ok": true,
+    "fehler": null,
+    "behebung": null,
+    "details": "sent 14:34:45 (+1:45 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 54,4 s = Repo 54,4 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
+    "tiktok_url": "https://tiktok.com/@waswenn_de/video/7719894446136904993"
   }
 ]
