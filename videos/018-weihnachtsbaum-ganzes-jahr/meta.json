@@ -7,12 +7,14 @@
   "verdict": "GEFÄHRLICH",
   "mood": "gemuetlich",
   "caption": "Was wenn dein Weihnachtsbaum das ganze Jahr steht? 🎄🔥 Erst rieselt es – dann wird es richtig gefährlich. Bitte nicht ausprobieren! Wie lange bleibt euer Baum stehen? #waswenn #wusstestdu #fakten #alltagswissen #lernenmittiktok #weihnachten #weihnachtsbaum",
-  "status": "scheduled",
+  "status": "sent",
   "slot": "2026-12-17T14:33:00+01:00",
   "tts": "elevenlabs-connector",
   "duration_s": 56.0,
   "musik": "m10_morgen",
   "lufs": -14.3,
   "credits": 499,
-  "buffer_post_id": "6b22521f3f3ab671213123e2"
+  "buffer_post_id": "6b22521f3f3ab671213123e2",
+  "tiktok_url": "https://tiktok.com/@waswenn_de/video/7720265546230549793",
+  "sent_at": "2026-12-17T14:34:45+01:00"
 }

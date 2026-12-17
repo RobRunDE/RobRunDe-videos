@@ -141,5 +141,16 @@
     "behebung": null,
     "details": "sent 18:38:47 (+1:47 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 65,2 s = Repo 65,2 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
     "tiktok_url": "https://tiktok.com/@waswenn_de/video/7719957340400717095"
+  },
+  {
+    "zeit": "2026-12-17T14:49:09+01:00",
+    "post_id": "6b22521f3f3ab671213123e2",
+    "slot": "2026-12-17T14:33:00+01:00",
+    "video": "018-weihnachtsbaum-ganzes-jahr",
+    "ok": true,
+    "fehler": null,
+    "behebung": null,
+    "details": "sent 14:34:45 (+1:45 min), kein error, TikTok-Link vorhanden, 1 Video-Asset 56,0 s = Repo 56,0 s, Caption vollständig mit #waswenn, isAiGenerated true, Raw-Link 200",
+    "tiktok_url": "https://tiktok.com/@waswenn_de/video/7720265546230549793"
   }
 ]
