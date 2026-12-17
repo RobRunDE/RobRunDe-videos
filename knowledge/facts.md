@@ -194,3 +194,23 @@ Format je Video: Aussage → Quelle 1, Quelle 2 (Abrufdatum). Nur was hier steht
 - **Fluginsekten-Biomasse in 63 deutschen Schutzgebieten in 27 Jahren um > 75 % gesunken (Krefeld-Studie, PLOS ONE 2017).** → National Geographic; BASF-Magazin. Kritik: viele Standorte nur einmal untersucht → im Video „laut einer Studie“.
 - **Tipp: seltener mähen, wilde Ecke.** → Öko-Test („Seltener mähen“, „wilde Ecke“); Spektrum 16.04.2019 („Lieber seltener mähen“); BASF-Magazin (Sverdrup-Thygeson).
 - Gedankenexperiment. Urteil GEFÄHRLICH.
+
+## 020 – Was wenn du dir einen Monat lang die Haare nicht wäschst? (recherchiert 17.12.2026)
+- **Talg legt sich als Schutzfilm auf Kopfhaut und Haare.** → Apotheken Umschau 31.10.2024 („schützenden Fettfilm“, https://www.apotheken-umschau.de/mein-koerper/haut-und-haare/fettige-kopfhaut-ursachen-und-richtige-pflege-1182435.html); web.de (Dermatologin Dr. Yael Adler: „auf das Haar legt und es schützt“, https://web.de/magazine/ratgeber/beauty-lifestyle/no-poo-methode-bringt-verzicht-shampoo-35006738).
+- **Talg, Hautschüppchen, Schmutz aus der Luft sammeln sich an.** → Punyani et al. 2021, Skin Appendage Disord (Talg, Hautabschuppung, „airborne pollution, and pollen“, https://pmc.ncbi.nlm.nih.gov/articles/PMC8138261; Autoren teils P&G!); Mayo Clinic 09.04.2024 (tote Haut + Ölreste, https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-minute-how-often-should-you-wash-your-hair/).
+- **Es riecht irgendwann.** → Healthline („This can cause odor on the scalp and hair“); Punyani 2021 (Geruch bei täglichem Waschen besser).
+- **Hefepilze (Malassezia) auf jeder Kopfhaut, vermehren sich bei viel Fett rasant.** → Apotheken Umschau (bei allen vorhanden); web.de/Adler („vermehren sich die Hefepilze rasant“).
+- **16 Personen, 3 Monate Antarktis ohne Baden/Duschen: 96,7- bis 916,9-fach mehr Malassezia auf der Kopfhaut, Juckreiz, viele Schuppen.** → PubMed 26129888 (https://pubmed.ncbi.nlm.nih.gov/26129888/); Punyani 2021 (gleiche Beobachtung: „2–3 order of magnitude increase“, „itch and flakes increased dramatically“). Große Streuung → im Video „rund hundert bis neunhundert Mal“.
+- **Haare „gewöhnen“ sich nicht: Talgdrüsen arbeiten unabhängig vom Waschen.** → Apotheken Umschau (Prof. Bayerl: „überhaupt keinen Einfluss auf die Talgproduktion“); web.de/Adler („unabhängig vom Haare waschen immer gleich viel Hauttalg“); Healthline („no scientific proof … “reset” oil glands“). Im Video „eher ein Mythos“, „laut Hautärztinnen“.
+- **Häufiger waschen fettet nicht schneller nach.** → Apotheken Umschau/Bayerl; web.de/Adler.
+- Ein Monat selbst ist nicht genau untersucht (Healthline) → im Video keine Zeitangaben zu einzelnen Wochen.
+- Gesundheitsthema → „Bitte nicht ausprobieren“ gesprochen + eingeblendet. Urteil UNANGENEHM.
+
+## 021 – Was wenn ein Oktopus einen Arm verliert? (recherchiert 17.12.2026)
+- **In mehreren Studien hatte mehr als die Hälfte der Tiere verletzte/fehlende Arme.** → Alupay & Caldwell, SICB („More than 50% of the 48 individuals“, Philippinen, https://sicb.org/abstracts/the-costs-and-benefits-of-losing-an-arm-autotomy-in-the-octopus-abdopus-aculeatus/); Andrade et al. 2023, Animals 13:3021 („More than half of the individuals analyzed had arm loss“, https://pubmed.ncbi.nlm.nih.gov/37835627/); Voss 2022, UC Santa Cruz (verletzte Arme häufig).
+- **Manche Arten werfen den Arm selbst ab; er zappelt weiter und lenkt Räuber ab.** → SICB P3.1 („nearly an hour, likely functioning as predator distraction“, https://sicb.org/?p=25079); Norman & Finn 2001, CSIRO („writhing severed arm acting as a decoy to predators“, https://publish.csiro.au/IS/IT99018).
+- **Mehr als die Hälfte der Nervenzellen in den Armen.** → Spektrum 18.06.2026 („mehr als die Hälfte“); Scientific American 27.08.2013 („Some two thirds“); OIST 2020.
+- **Abgetrennte Arme reagieren noch nach einer Stunde.** → Nature News 2014 („active for more than an hour after amputation“); Scientific American 2013; PBS NOVA 2014.
+- **Nachwachsen: Tag 3 Knubbel, ~3. Woche neue Saugnäpfe, Tag 130 Armspitze vollständig.** → Scientific American („How Octopus Arms Regenerate With Ease“); Mental Floss 20.04.2021 (3 Tage, ~130 Tage). Versuch mit 1–2 cm Armspitze → im Video „Armspitze“.
+- **Oktopus vor Ibiza mit neun Armen nach Verletzung.** → IFLScience 03.06.2025; Soule et al. 2025, Animals 15(7):1034 („in situ videos of nine-armed O. vulgaris“).
+- NICHT verwendet: Arm reicht Futter zum „Phantom-Mund“ (Quelle schwach), absolute Neuronenzahlen (widersprüchlich). Urteil HARMLOS (für den Oktopus).

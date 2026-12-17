@@ -1,0 +1,52 @@
+{
+ "id": "020-haare-nicht-waschen",
+ "model": "eleven_v3",
+ "mood": "verspielt",
+ "musik": "m02_verspielt",
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "[playfully] Was passiert eigentlich, wenn du dir einen Monat lang die Haare nicht wäschst? Spoiler: Da oben wird es voll."
+  },
+  {
+   "scene": "talg",
+   "text": "Am Anfang ist alles gut. Deine Kopfhaut macht Talg, und der legt sich wie ein Schutzfilm auf deine Haare."
+  },
+  {
+   "scene": "fettig",
+   "text": "Aber es wird immer mehr. Dazu kommen Hautschüppchen und Dreck aus der Luft. Alles bleibt liegen."
+  },
+  {
+   "scene": "geruch",
+   "text": "Und irgendwann riecht man das auch."
+  },
+  {
+   "scene": "loop",
+   "text": "[whispers] Aber jetzt kommen erst die Mitbewohner."
+  },
+  {
+   "scene": "pilze",
+   "text": "Auf jeder Kopfhaut leben Hefepilze. Und wenn es richtig fettig wird, vermehren die sich rasant."
+  },
+  {
+   "scene": "antarktis",
+   "text": "Sechzehn Leute konnten in der Antarktis drei Monate lang nicht duschen. Danach hatten sie rund hundert bis neunhundert Mal so viele Hefepilze auf dem Kopf. Dazu Juckreiz und ganz viele Schuppen."
+  },
+  {
+   "scene": "mythos",
+   "text": "Und der Trick, dass sich deine Haare dran gewöhnen? Eher ein Mythos. Deine Talgdrüsen machen laut Hautärztinnen einfach weiter wie vorher."
+  },
+  {
+   "scene": "tipp",
+   "text": "Also: Waschen, wenn es fettig ist. Davon fetten die Haare auch nicht schneller nach."
+  },
+  {
+   "scene": "urteil",
+   "text": "Urteil: Unangenehm. Bitte nicht ausprobieren!"
+  },
+  {
+   "scene": "cta",
+   "text": "Was soll ich als Nächstes testen?"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "020-haare-nicht-waschen",
+  "title": "Was wenn du dir einen Monat lang die Haare nicht wäschst?",
+  "hook_col": "RED",
+  "hook_bg": "BG_LILA",
+  "main_object": "Kopf mit Haaren + Hefepilze",
+  "verdict": "UNANGENEHM",
+  "mood": "verspielt",
+  "caption": "Was wenn du 1 Monat deine Haare nicht wäschst? 🧴 Deine Kopfhaut bekommt ziemlich viele Mitbewohner. Bitte nicht ausprobieren! Wie oft wäschst du deine Haare? #waswenn #wusstestdu #fakten #alltagswissen #lernenmittiktok #haare #haarpflege",
+  "status": "rendered",
+  "slot": "2026-12-18T14:33:00+01:00",
+  "tts": "elevenlabs-connector",
+  "duration_s": 54.5,
+  "musik": "m02_verspielt",
+  "lufs": -14.0,
+  "credits": 503
+}

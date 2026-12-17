@@ -1,0 +1,17 @@
+{
+  "id": "021-oktopus-verliert-arm",
+  "title": "Was wenn ein Oktopus einen Arm verliert?",
+  "hook_col": "MINT",
+  "hook_bg": "BG_BLUE",
+  "main_object": "Oktopus",
+  "verdict": "HARMLOS",
+  "mood": "energisch",
+  "caption": "Was wenn ein Oktopus einen Arm verliert? 🐙 Der Arm macht einfach weiter – und dann wird es noch verrückter. Was würdest du mit neun Armen machen? #waswenn #wusstestdu #fakten #wissenschaft #lernenmittiktok #oktopus #tiere",
+  "status": "rendered",
+  "slot": "2026-12-18T18:37:00+01:00",
+  "tts": "elevenlabs-connector",
+  "duration_s": 55.7,
+  "musik": "m08_wissenschaft",
+  "lufs": -14.1,
+  "credits": 481
+}

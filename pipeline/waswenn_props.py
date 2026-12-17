@@ -433,7 +433,7 @@ def seabed(c, y, t=0.0):
     """Sandiger Meeresgrund mit Seegras."""
     from anim import W
     _lj(c)
-    c.new_sub_path(); c.move_to(0, y)
+    c.new_sub_path(); c.move_to(-20, y); c.line_to(0, y)
     for k in range(9): c.curve_to(k * 135 + 40, y - 30, k * 135 + 95, y + 20, (k + 1) * 135, y)
     c.line_to(W + 20, 2000); c.line_to(-20, 2000); c.close_path(); fill_keep(c, SAND); stroke(c, NAVY, 10)
     for k, sx in enumerate((90, 160, 870, 950, 1010)):
@@ -2059,3 +2059,178 @@ def mower(c, x, y, s, t=0.0, col=RED):
     rrect(c, -70, -120, 140, 90, 22); fill_keep(c, "#4A4480"); stroke(c, NAVY, 11); rrect(c, -150, -60, 300, 100, 34); fill_keep(c, col); stroke(c, NAVY, 13)
     for wx in (-100, 100): c.arc(wx, 46, 42, 0, 2 * math.pi); fill_keep(c, WHITE); stroke(c, NAVY, 15); c.arc(wx, 46, 10, 0, 2 * math.pi); fill(c, NAVY)
     c.restore()
+
+
+# ---------- 020 Haare nicht waschen ----------
+HAIR = "#8A4B2A"; SCALP = "#FFC9A3"
+
+def _tube(c, pts, r0, r1, col, ow=11):
+    """Verjüngter Schlauch entlang pts (Radius r0 → r1) mit Navy-Kontur."""
+    _lj(c); n = len(pts)
+    for cc, extra in ((NAVY, ow), (col, 0)):
+        for i in range(n - 1):
+            r = r0 + (r1 - r0) * i / max(1, n - 1)
+            c.move_to(*pts[i]); c.line_to(*pts[i + 1]); stroke(c, cc, 2 * (r + extra))
+
+
+def oil_drop(c, x, y, r, a=1.0, col="#FFC21A"):
+    """Talg-/Öltropfen."""
+    if a <= .01 or r < 1: return
+    c.save(); _lj(c); c.new_path(); c.move_to(x, y - 1.7 * r); c.curve_to(x + .5 * r, y - .8 * r, x + r, y - .4 * r, x + r, y + .1 * r)
+    c.arc(x, y + .1 * r, r, 0, math.pi); c.curve_to(x - r, y - .4 * r, x - .5 * r, y - .8 * r, x, y - 1.7 * r); c.close_path()
+    fill_keep(c, hexc(col, a)); stroke(c, hexc(NAVY, a), max(4, r * .2)); c.arc(x - r * .35, y + .1 * r, r * .2, 0, 2 * math.pi); fill(c, hexc(WHITE, a)); c.restore()
+
+
+def head(c, x, y, s, t=0.0, grease=0.0, mood="froh", hair=HAIR, look=(0, 0), shine=0.0, shirt=BLUE, flakes=0.0):
+    """Anonyme Comic-Person (Kopf + Schultern), Ursprung = Gesichtsmitte. grease 0..1: volle Haare → fettige, platte Strähnen."""
+    g = clamp(grease); col = _mix(hair, "#4E3118", g * .75)
+    c.save(); c.translate(x, y + math.sin(t * 2.6) * 5 * s); c.scale(s, s); _lj(c)
+    rrect(c, -185, 235, 370, 190, 90); fill_keep(c, shirt); stroke(c, NAVY, 13); rrect(c, -48, 150, 96, 125, 34); fill_keep(c, SCALP); stroke(c, NAVY, 11)
+    vol = 1 - .22 * g; w = 205 * vol
+    c.new_path(); c.move_to(-w, 225); c.curve_to(-w - 45 * (1 - g), 60, -w - 25 * (1 - g), -215 * vol, 0, -222 * vol); c.curve_to(w + 25 * (1 - g), -215 * vol, w + 45 * (1 - g), 60, w, 225)
+    n = 8
+    for k in range(n): xx = w - 2 * w * (k + .5) / n; c.line_to(xx, 225 + (14 + 34 * g) + 5 * math.sin(t * 3 + k)); c.line_to(w - 2 * w * (k + 1) / n, 222 - 44 * g)
+    c.close_path(); fill_keep(c, col); stroke(c, NAVY, 13)
+    c.save(); c.scale(1, 1.12); c.arc(0, 5, 142, 0, 2 * math.pi); c.restore(); fill_keep(c, SCALP); stroke(c, NAVY, 12)
+    # Pony
+    c.new_path(); c.move_to(-148 * (1 - .04 * g), 10); c.curve_to(-165, -120, -90, -196 * vol, 0, -200 * vol); c.curve_to(90, -196 * vol, 165, -120, 148 * (1 - .04 * g), 10)
+    m = 7
+    for k in range(1, m): xx = 148 - 296 * k / m; c.line_to(xx + 18, -66 + (k % 2) * 8 + 40 * g * (k % 2)); c.line_to(xx, -92 - 22 * g)
+    c.close_path(); fill_keep(c, col); stroke(c, NAVY, 11)
+    for k in range(3): c.arc(0, -40 * vol, 150 * vol - k * 2, -2.2 + k * .55, -1.95 + k * .55); stroke(c, hexc("#FFE9A8" if g > .4 else WHITE, .35 + .5 * max(g, shine)), 15)
+    if g > .3:
+        for k in range(5):
+            ph = (t * .35 + k * .23) % 1; xx = -w + 2 * w * k / 4; oil_drop(c, xx * .98, -60 + 270 * ph, 13 * g, a=clamp(3 * ph) * clamp(4 * (1 - ph)))
+    if shine > 0:
+        for k, (sx, sy) in enumerate(((-210, -130), (215, -90), (150, -225))):
+            from anim import sparkle
+            sparkle(c, sx, sy, 34 * shine * (.7 + .3 * math.sin(t * 6 + k * 2)), WHITE)
+    if flakes > 0:
+        for k in range(int(22 * flakes)):
+            ph = (t * .4 + k * .137) % 1; xx = -210 + (k * 97) % 420; c.save(); c.translate(xx + 12 * math.sin(t * 3 + k), -140 + 440 * ph); c.rotate(k + t); c.rectangle(-9, -6, 18, 12); fill_keep(c, WHITE); stroke(c, NAVY, 4); c.restore()
+    for sx in (-1, 1): c.save(); c.translate(sx * 88, 62); c.scale(1.4, 1); c.arc(0, 0, 17, 0, 2 * math.pi); c.restore(); fill(c, hexc(RED, .35))
+    _face(c, 0, 22, 78, mood, look)
+    c.restore()
+
+
+def scalp_cut(c, y, t=0.0, oil=0.0, dirt=0.0, n=5, bottom=1330, hair=HAIR):
+    """Kopfhaut-Querschnitt: Haut ab y, n Haare mit Talgdrüsen, Talgfilm (oil 0..1), Schuppen/Dreck (dirt 0..1)."""
+    c.save(); _lj(c); gap = 1080 / n; xs = [gap * (k + .5) for k in range(n)]
+    c.rectangle(-20, y, 1120, bottom - y); fill_keep(c, SCALP); stroke(c, NAVY, 13)
+    c.rectangle(-14, y + 190, 1108, bottom - y - 190); fill(c, "#FF9E8A")
+    for k, x in enumerate(xs):
+        sw = math.sin(t * 1.6 + k) * 22
+        for cc, ww in ((NAVY, 46), (_mix(hair, "#4E3118", oil * .6), 24)): c.move_to(x, y + 230); c.curve_to(x, y - 100, x + 10, y - 500, x + 60 + sw, y - 1150); stroke(c, cc, ww)
+        c.arc(x, y + 236, 34, 0, 2 * math.pi); fill_keep(c, "#E86A5C"); stroke(c, NAVY, 10)
+        for i, (dx, dy, r) in enumerate(((44, 92, 30), (74, 116, 26), (48, 136, 28))): c.arc(x + dx, y + dy + 2 * math.sin(t * 4 + i), r, 0, 2 * math.pi); fill_keep(c, "#FFD45A"); stroke(c, NAVY, 8)
+        for j in range(2):
+            ph = (t * .5 + j * .5 + k * .2) % 1
+            if oil > .02: oil_drop(c, x + 26 - 14 * ph, y + 70 - 85 * ph, 15, a=clamp(4 * ph) * clamp(4 * (1 - ph)))
+    if oil > .02:
+        h = 16 + 62 * oil; c.new_path(); c.move_to(-20, y + 6)
+        for i in range(28): xx = -20 + i * 41.5; c.line_to(xx, y - h + 9 * math.sin(xx * .014 + t * 2) - 26 * oil * sum(math.exp(-((xx - q) / 40) ** 2) for q in xs))
+        c.line_to(1101, y + 6); c.close_path(); fill_keep(c, hexc("#FFC21A", .9)); stroke(c, NAVY, 10)
+    m = int(26 * dirt)
+    for k in range(m):
+        xx = 30 + (k * .618034 % 1) * 1020; yy = y - 28 - 60 * oil * ((k * 37) % 10) / 10
+        c.save(); c.translate(xx, yy); c.rotate(k)
+        if k % 3: c.rectangle(-17, -11, 34, 22); fill_keep(c, WHITE)
+        else: c.arc(0, 0, 13, 0, 2 * math.pi); fill_keep(c, "#6B5A52")
+        stroke(c, NAVY, 6); c.restore()
+    c.restore()
+
+
+def yeast(c, x, y, r, t=0.0, ph=0.0, col="#C58BFF", mood="froh", a=1.0):
+    """Hefepilz: runde Zelle mit Knospe und Gesicht."""
+    if r < 2: return
+    c.save(); c.translate(x, y + math.sin(t * 5 + ph) * r * .12); c.rotate(math.sin(t * 2.5 + ph) * .18); _lj(c)
+    c.arc(r * .78, -r * .72, r * .46, 0, 2 * math.pi); fill_keep(c, _mix(col, WHITE, .25)); stroke(c, NAVY, max(4, r * .15))
+    c.save(); c.scale(1, 1.14); c.arc(0, 0, r, 0, 2 * math.pi); c.restore(); fill_keep(c, col); stroke(c, NAVY, max(4, r * .16))
+    c.arc(-r * .4, -r * .55, r * .16, 0, 2 * math.pi); fill(c, hexc(WHITE, .8))
+    _face(c, 0, 0, r * .62, mood); c.restore()
+
+
+def shampoo(c, x, y, s, t=0.0, ang=0.0, col=MINT):
+    """Shampooflasche (markenlos) mit Gesicht."""
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); _lj(c)
+    rrect(c, -36, -235, 72, 70, 14); fill_keep(c, WHITE); stroke(c, NAVY, 11); rrect(c, -105, -175, 210, 350, 56); fill_keep(c, col); stroke(c, NAVY, 13)
+    rrect(c, -74, -60, 148, 150, 26); fill_keep(c, WHITE); stroke(c, NAVY, 8); _face(c, 0, 2, 46, "froh")
+    c.move_to(-76, -120); c.line_to(-76, -95); stroke(c, hexc(WHITE, .8), 13); c.restore()
+
+
+def foam(c, x, y, w, t=0.0, n=14, a=1.0):
+    """Schaumhaube aus Blasen."""
+    for k in range(n):
+        q = k / max(1, n - 1) - .5; r = w * (.11 + .035 * math.sin(k * 2.1)) * (1 + .06 * math.sin(t * 4 + k))
+        c.new_sub_path(); c.arc(x + w * q, y - w * .16 * math.cos(q * 3) + 10 * math.sin(k * 3), r, 0, 2 * math.pi); fill_keep(c, hexc(WHITE, a)); stroke(c, hexc(NAVY, a), 8)
+    for k in range(n): q = k / max(1, n - 1) - .5; c.new_sub_path(); c.arc(x + w * q, y - w * .16 * math.cos(q * 3) + 12, w * .085, 0, 2 * math.pi); fill(c, hexc(WHITE, a))
+
+
+def penguin(c, x, y, s, t=0.0, ph=0.0, mood="froh"):
+    c.save(); c.translate(x, y); c.rotate(.07 * math.sin(t * 5 + ph)); c.scale(s, s); _lj(c)
+    for sx in (-1, 1):
+        c.save(); c.translate(sx * 40, 128); c.scale(1.5, .7); c.arc(0, 0, 26, 0, 2 * math.pi); c.restore(); fill_keep(c, ORA); stroke(c, NAVY, 9)
+        c.save(); c.translate(sx * 92, 12); c.rotate(-sx * (.35 + .15 * math.sin(t * 8 + ph))); c.scale(.4, 1); c.arc(0, 0, 66, 0, 2 * math.pi); c.restore(); fill_keep(c, "#3A3470"); stroke(c, NAVY, 10)
+    c.save(); c.scale(.8, 1.12); c.arc(0, 0, 118, 0, 2 * math.pi); c.restore(); fill_keep(c, "#3A3470"); stroke(c, NAVY, 12)
+    c.save(); c.translate(0, 26); c.scale(.72, 1); c.arc(0, 0, 88, 0, 2 * math.pi); c.restore(); fill(c, WHITE)
+    c.save(); c.translate(0, -52); c.scale(1.25, .9); c.arc(0, 0, 50, 0, 2 * math.pi); c.restore(); fill(c, WHITE)
+    _face(c, 0, -58, 44, "neutral" if mood == "froh" else mood); c.move_to(-17, -40); c.line_to(17, -40); c.line_to(0, -14); c.close_path(); fill_keep(c, ORA); stroke(c, NAVY, 7); c.restore()
+
+
+# ---------- 021 Oktopus ----------
+OCTO = "#FF7A3D"; OCTO_L = "#FFD0B0"
+
+def _octo_curve(x, y, a0, L, curl, t, ph, amp=.35, n=26):
+    pts = [(x, y)]; st = L / n
+    for i in range(1, n + 1):
+        u = i / n; a = a0 + curl * u ** 1.6 + amp * u * math.sin(t * 2.6 - u * 4 + ph); x += st * math.cos(a); y += st * math.sin(a); pts.append((x, y))
+    return pts
+
+def _suckers(c, pts, r0, r1, side=1):
+    n = len(pts)
+    for i in range(2, n - 2, 3):
+        r = r0 + (r1 - r0) * i / n; dx, dy = pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]; d = math.hypot(dx, dy) or 1
+        c.new_sub_path(); c.arc(pts[i][0] - side * dy / d * r * .45, pts[i][1] + side * dx / d * r * .45, max(2.5, r * .34), 0, 2 * math.pi); fill(c, OCTO_L)
+
+# Arme 0–3 links (außen → innen), 4–7 rechts (innen → außen)
+_OARM = [(-92, 70, 168, 330, 1.7), (-70, 92, 142, 340, 1.5), (-44, 106, 116, 320, 1.2), (-16, 112, 98, 300, .8),
+         (16, 112, 82, 300, -.8), (44, 106, 64, 320, -1.2), (70, 92, 38, 340, -1.5), (92, 70, 12, 330, -1.7)]
+
+def octopus(c, x, y, s, t=0.0, mood="froh", look=(0, 0), cut=None, fork=None, col=OCTO, knob=0.0, highlight=None, glow=0.0):
+    """Comic-Oktopus, Ursprung = Kopfmitte. cut = {Arm: Anteil 0..1 der Armlänge}, knob = Knubbel am Stumpf,
+    fork = Arm-Index, der sich gabelt (Neun-Arm-Tier), highlight = {Arm: Farbe}, glow = Nerven in den Armen leuchten."""
+    cut = cut or {}; highlight = highlight or {}
+    c.save(); c.translate(x, y + math.sin(t * 2.2) * 8 * s); c.scale(s, s); _lj(c)
+    for k in (3, 4, 2, 5, 1, 6, 0, 7):
+        ax, ay, a, L, curl = _OARM[k]; side = 1 if k < 4 else -1; f = cut.get(k, 1.0); pts = _octo_curve(ax, ay, math.radians(a), L, curl, t, k * .9)
+        cc = highlight.get(k, col); m = max(2, int(len(pts) * f)); r1 = 34 + (8 - 34) * f
+        if fork == k:
+            i = 11; q = pts[i]; p2 = _octo_curve(q[0], q[1], math.radians(a) + (.9 if side > 0 else -.9), L * .72, -curl * .25, t, k + 2); _tube(c, p2, 21, 8, highlight.get("fork", cc)); _suckers(c, p2, 21, 8, side)
+        _tube(c, pts[:m], 34, r1, cc); _suckers(c, pts[:m], 34, r1, side)
+        if f < .98 and knob > 0: e = pts[m - 1]; c.arc(e[0], e[1], r1 * (1.0 + .35 * knob), 0, 2 * math.pi); fill_keep(c, "#FF9EB8"); stroke(c, NAVY, 9)
+        if glow > 0:
+            for i in range(1, m, 3): c.new_sub_path(); c.arc(pts[i][0], pts[i][1], 9 + 5 * math.sin(t * 9 - i * .8 + k), 0, 2 * math.pi); fill(c, hexc("#FFF27A", glow))
+    c.new_path(); c.move_to(-118, 70); c.curve_to(-120, 20, -160, -30, -150, -110); c.curve_to(-135, -250, 135, -250, 150, -110); c.curve_to(160, -30, 120, 20, 118, 70); c.curve_to(90, 140, -90, 140, -118, 70); c.close_path()
+    fill_keep(c, col); stroke(c, NAVY, 13)
+    for px, py, r in ((-80, -150, 17), (-45, -182, 11), (92, -140, 14)): c.arc(px, py, r, 0, 2 * math.pi); fill(c, hexc(WHITE, .38))
+    _face(c, 0, -18, 86, mood, look)
+    for sx in (-1, 1): c.save(); c.translate(sx * 92, 30); c.scale(1.3, 1); c.arc(0, 0, 14, 0, 2 * math.pi); c.restore(); fill(c, hexc(RED, .45))
+    c.restore()
+
+
+def octo_arm(c, x, y, s, t=0.0, ang=0.0, L=520, speed=1.0, face=None, col=OCTO, amp=.9, glow=0.0, curl=.6):
+    """Einzelner Arm, zappelt allein weiter. Ursprung = dickes Ende."""
+    c.save(); c.translate(x, y); c.scale(s, s); _lj(c); pts = _octo_curve(0, 0, ang, L, curl * math.sin(t * 1.7 * speed), t * 2.2 * speed, 0, amp, 34)
+    _tube(c, pts, 46, 9, col, 12); _suckers(c, pts, 46, 9)
+    c.arc(0, 0, 38, 0, 2 * math.pi); fill(c, "#FF9EB8")
+    if glow > 0:
+        for i in range(2, len(pts), 3): c.new_sub_path(); c.arc(*pts[i], 10 + 5 * math.sin(t * 9 - i * .7), 0, 2 * math.pi); fill(c, hexc("#FFF27A", glow))
+    if face: p = pts[5]; _face(c, p[0], p[1] - 4, 36, face)
+    c.restore()
+
+
+def tank(c, x, y, w, h, t=0.0):
+    """Labor-Wasserbecken (x,y = oben links)."""
+    c.save(); _lj(c); rrect(c, x, y, w, h, 26); fill(c, hexc("#BDE8FF", .85)); c.rectangle(x + 8, y + 70, w - 16, h - 78); fill(c, hexc("#5CC3FF", .85))
+    c.move_to(x, y); c.line_to(x, y + h - 26); c.arc_negative(x + 26, y + h - 26, 26, math.pi, math.pi / 2); c.line_to(x + w - 26, y + h); c.arc_negative(x + w - 26, y + h - 26, 26, math.pi / 2, 0); c.line_to(x + w, y); stroke(c, NAVY, 16)
+    c.move_to(x + 40, y + 110); c.line_to(x + 40, y + h * .5); stroke(c, hexc(WHITE, .8), 14); c.restore()

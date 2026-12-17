@@ -15,4 +15,5 @@
 | 15.12.2026 | 014 Alle Menschen springen | 015 Loch durch die Erde |
 | 16.12.2026 | 016 Schnee essen | 017 Schwarzes Loch |
 | 17.12.2026 | 018 Weihnachtsbaum ganzes Jahr | 019 Alle Insekten verschwinden |
-| 18.12.2026 | frei (Lauf 17.12. füllt) | frei (Lauf 17.12. füllt) |
+| 18.12.2026 | 020 Haare 1 Monat nicht waschen | 021 Oktopus verliert einen Arm |
+| 19.12.2026 | frei (Lauf 18.12. füllt) | frei (Lauf 18.12. füllt) |

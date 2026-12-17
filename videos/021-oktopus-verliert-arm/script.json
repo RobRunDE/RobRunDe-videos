@@ -1,0 +1,48 @@
+{
+ "id": "021-oktopus-verliert-arm",
+ "model": "eleven_v3",
+ "mood": "energisch",
+ "musik": "m08_wissenschaft",
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "[curious] Was passiert eigentlich, wenn ein Oktopus einen Arm verliert? Spoiler: Der Arm macht einfach weiter."
+  },
+  {
+   "scene": "haeufig",
+   "text": "So selten ist das gar nicht. In mehreren Studien war bei mehr als der Hälfte der Tiere schon mal ein Arm verletzt oder ab."
+  },
+  {
+   "scene": "trick",
+   "text": "Manche werfen den Arm sogar selbst ab! Der zappelt dann weiter und kann den Räuber ablenken."
+  },
+  {
+   "scene": "nerven",
+   "text": "Wie geht das ohne Kopf? Mehr als die Hälfte der Nervenzellen sitzt beim Oktopus nicht im Gehirn, sondern in den Armen."
+  },
+  {
+   "scene": "labor",
+   "text": "Im Labor haben abgetrennte Arme noch nach einer Stunde reagiert."
+  },
+  {
+   "scene": "loop",
+   "text": "[whispers] Und jetzt wird es richtig verrückt."
+  },
+  {
+   "scene": "wachsen",
+   "text": "Der Arm wächst nämlich nach! Nach drei Tagen sitzt da ein kleiner Knubbel. Nach etwa drei Wochen kommen neue Saugnäpfe. Und nach rund hundertdreißig Tagen war im Versuch die Armspitze wieder komplett."
+  },
+  {
+   "scene": "neun",
+   "text": "Manchmal geht dabei was schief. Vor Ibiza wurde ein Oktopus gefilmt, der hatte danach neun Arme."
+  },
+  {
+   "scene": "urteil",
+   "text": "Urteil: Harmlos. Zumindest, wenn man ein Oktopus ist."
+  },
+  {
+   "scene": "cta",
+   "text": "Teil das mit jemandem, der immer zu wenig Hände hat!"
+  }
+ ]
+}

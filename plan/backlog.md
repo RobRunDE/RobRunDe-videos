@@ -26,7 +26,7 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 17 | du 1 Woche nur noch flüsterst? | Kehlkopf | DGPP, HNO-Fachgesellschaft | offen |
 | 18 | du nie wieder Sonnencreme benutzt? | Sonne/Haut | Deutsche Krebshilfe, BfS | offen |
 | 19 | du eine Stunde lang Kopfstand machst? | Kopf/Blut | Physiologie-Lehrbücher, Kliniken (nur erklären, Warnung) | offen |
-| 20 | du dir 1 Monat die Haare nicht wäschst? | Haare | Dermatologen (DDG), AAD | offen |
+| 20 | du dir 1 Monat die Haare nicht wäschst? | Haare | Dermatologen (DDG), AAD | produziert (020) |
 | 21 | du Schnee isst? | Schneeflocke | Umweltbundesamt, Uni-Studien zu Schnee-Partikeln | produziert (016) |
 | 22 | du jeden Tag nur 4 Stunden schläfst? | Batterie-Anzeige | DGSM, NIH | offen |
 | 23 | du nie wieder Zucker isst (ohne Diät-Fokus: Geschmack & Zähne)? | Zuckerwürfel | DGE, Bundeszahnärztekammer | prüfen (Diät-Nähe) |
@@ -63,7 +63,7 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 46 | du jeden Tag 1 Stunde Lesen statt Scrollen machst? | Buch | Stiftung Lesen, Uni-Studien | offen |
 | 47 | Strom für eine Woche ausfällt? | Glühbirne | BBK (Bevölkerungsschutz), TAB-Bericht Bundestag | produziert (013) |
 | 48 | du in ein schwarzes Loch fällst? | Schwarzes Loch | NASA, ESA, MPI | produziert (017) |
-| 49 | ein Oktopus seine Arme verliert? | Oktopus | Meeresbiologie-Unis, Smithsonian Ocean | offen |
+| 49 | ein Oktopus seine Arme verliert? | Oktopus | Meeresbiologie-Unis, Smithsonian Ocean | produziert (021) |
 | 50 | Faultiere schnell wären? | Faultier | Zoologie (Unis), Smithsonian Zoo | offen |
 | 51 | Pinguine fliegen könnten? | Pinguin | AWI, Zoologie-Unis | offen |
 | 52 | du einen Tag lang nur rückwärts gehst? | Fußspuren | Sportmedizin-Unis, Physiotherapie-Verbände | offen |
@@ -87,6 +87,9 @@ Status: offen / produziert (NNN) / verworfen (Grund). Immer ≥ 40 offene Ideen.
 | 70 | Regentropfen so groß wie Fußbälle wären? | Regentropfen | DWD, NASA (GPM) | offen |
 | 71 | du eine Silvesterrakete auf dem Mond zündest? | Rakete + Mond | NASA, Chemie-Unis | offen |
 | 72 | der Weihnachtsmann alle Kinder in einer Nacht besucht? | Schlitten (generisch) | Physik-Unis, Scientific American | offen |
+| 73 | alle Schneeflocken gleich aussehen würden? | Schneeflocke | DWD, Caltech (Schneekristalle) | offen |
+| 74 | ein Faultier ins Wasser fällt? | Faultier im Wasser | Smithsonian Zoo, Zoologie-Unis | offen |
+| 75 | es auf der Erde keine Pilze gäbe? | Pilz | Kew Gardens, BfN, Unis | offen |
 
 ## Verworfen (nicht produzieren)
 - Fasten/„eine Woche nichts essen“ (Diät/Hungern), Energydrinks-Challenges, Luft anhalten, Schlafentzug als Challenge-Aufruf.
