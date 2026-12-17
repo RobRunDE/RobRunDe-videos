@@ -7,11 +7,12 @@
   "verdict": "UNANGENEHM",
   "mood": "verspielt",
   "caption": "Was wenn du 1 Monat deine Haare nicht wäschst? 🧴 Deine Kopfhaut bekommt ziemlich viele Mitbewohner. Bitte nicht ausprobieren! Wie oft wäschst du deine Haare? #waswenn #wusstestdu #fakten #alltagswissen #lernenmittiktok #haare #haarpflege",
-  "status": "rendered",
+  "status": "scheduled",
   "slot": "2026-12-18T14:33:00+01:00",
   "tts": "elevenlabs-connector",
   "duration_s": 54.5,
   "musik": "m02_verspielt",
   "lufs": -14.0,
-  "credits": 503
+  "credits": 503,
+  "buffer_post_id": "6b23a2c139e4a5cb3fdc42e3"
 }

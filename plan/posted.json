@@ -134,5 +134,19 @@
     "buffer_post_id": "6b22521f5fb06e4363d53ec3",
     "title": "Was wenn alle Insekten verschwinden?",
     "status": "scheduled"
+  },
+  {
+    "id": "020-haare-nicht-waschen",
+    "slot": "2026-12-18T14:33:00+01:00",
+    "buffer_post_id": "6b23a2c139e4a5cb3fdc42e3",
+    "title": "Was wenn du dir einen Monat lang die Haare nicht wäschst?",
+    "status": "scheduled"
+  },
+  {
+    "id": "021-oktopus-verliert-arm",
+    "slot": "2026-12-18T18:37:00+01:00",
+    "buffer_post_id": "6b23a2c192ff9b69bfb2f2b8",
+    "title": "Was wenn ein Oktopus einen Arm verliert?",
+    "status": "scheduled"
   }
 ]
